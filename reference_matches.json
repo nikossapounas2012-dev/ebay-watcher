@@ -7022,7 +7022,7 @@
  "Sorcery | Death Dealer | Alpha | Foil | alpha/frazetta -beta | 77/23335/521665 | 25/910843": {
   "tcgplayer": {
    "product": 521665,
-   "note": ""
+   "note": "no TCGplayer price"
   },
   "cardmarket": {
    "product": 910843,
@@ -10516,6 +10516,648 @@
   },
   "cardmarket": {
    "product": 840415,
+   "note": ""
+  }
+ },
+ "Kai'Sa, Daughter of the Void | OGN-299/298 | Legend | 89/24344/653093": {
+  "tcgplayer": {
+   "product": 653093,
+   "note": ""
+  }
+ },
+ "Volibear, Relentless Storm | OGN-300/298 | Legend | 89/24344/653095": {
+  "tcgplayer": {
+   "product": 653095,
+   "note": ""
+  }
+ },
+ "Jinx, Loose Cannon | OGN-301/298 | Legend | 89/24344/653097": {
+  "tcgplayer": {
+   "product": 653097,
+   "note": ""
+  }
+ },
+ "Darius, Hand of Noxus | OGN-302/298 | Legend | 89/24344/653099": {
+  "tcgplayer": {
+   "product": 653099,
+   "note": ""
+  }
+ },
+ "Ahri, Nine-Tailed Fox | OGN-303/298 | Legend | 89/24344/653101": {
+  "tcgplayer": {
+   "product": 653101,
+   "note": ""
+  }
+ },
+ "Lee Sin, Blind Monk | OGN-304/298 | Legend | 89/24344/653103": {
+  "tcgplayer": {
+   "product": 653103,
+   "note": ""
+  }
+ },
+ "Yasuo, Unforgiven | OGN-305/298 | Legend | 89/24344/653105": {
+  "tcgplayer": {
+   "product": 653105,
+   "note": ""
+  }
+ },
+ "Leona, Radiant Dawn | OGN-306/298 | Legend | 89/24344/653107": {
+  "tcgplayer": {
+   "product": 653107,
+   "note": ""
+  }
+ },
+ "Teemo, Swift Scout | OGN-307/298 | Legend | 89/24344/653109": {
+  "tcgplayer": {
+   "product": 653109,
+   "note": ""
+  }
+ },
+ "Viktor, Herald of the Arcane | OGN-308/298 | Legend | 89/24344/653111": {
+  "tcgplayer": {
+   "product": 653111,
+   "note": ""
+  }
+ },
+ "Miss Fortune, Bounty Hunter | OGN-309/298 | Legend | 89/24344/653113": {
+  "tcgplayer": {
+   "product": 653113,
+   "note": ""
+  }
+ },
+ "Sett, The Boss | OGN-310/298 | Legend | 89/24344/653115": {
+  "tcgplayer": {
+   "product": 653115,
+   "note": ""
+  }
+ },
+ "Seal of Rage | SFD-222/221 | Gear | 89/24519/666789": {
+  "tcgplayer": {
+   "product": 666789,
+   "note": ""
+  }
+ },
+ "Vayne, Hunter | SFD-223/221 | Champion | 89/24519/664937": {
+  "tcgplayer": {
+   "product": 664937,
+   "note": ""
+  }
+ },
+ "Aphelios, Exalted | SFD-224/221 | Champion | 89/24519/666788": {
+  "tcgplayer": {
+   "product": 666788,
+   "note": ""
+  }
+ },
+ "Irelia, Fervent | SFD-225/221 | Champion | 89/24519/664929": {
+  "tcgplayer": {
+   "product": 664929,
+   "note": ""
+  }
+ },
+ "Seal of Focus | SFD-226/221 | Gear | 89/24519/664942": {
+  "tcgplayer": {
+   "product": 664942,
+   "note": ""
+  }
+ },
+ "Ahri, Inquisitive | SFD-227/221 | Champion | 89/24519/664881": {
+  "tcgplayer": {
+   "product": 664881,
+   "note": ""
+  }
+ },
+ "Bard, Mercurial | SFD-228/221 | Champion | 89/24519/668214": {
+  "tcgplayer": {
+   "product": 668214,
+   "note": ""
+  }
+ },
+ "Seal of Insight | SFD-229/221 | Gear | 89/24519/666786": {
+  "tcgplayer": {
+   "product": 666786,
+   "note": ""
+  }
+ },
+ "Teemo, Strategist | SFD-230/221 | Champion | 89/24519/668212": {
+  "tcgplayer": {
+   "product": 668212,
+   "note": ""
+  }
+ },
+ "Seal of Strength | SFD-231/221 | Gear | 89/24519/664944": {
+  "tcgplayer": {
+   "product": 664944,
+   "note": ""
+  }
+ },
+ "Sett, Brawler | SFD-232/221 | Champion | 89/24519/664940": {
+  "tcgplayer": {
+   "product": 664940,
+   "note": ""
+  }
+ },
+ "Yone, Blademaster | SFD-233/221 | Champion | 89/24519/666468": {
+  "tcgplayer": {
+   "product": 666468,
+   "note": ""
+  }
+ },
+ "Seal of Discord | SFD-234/221 | Gear | 89/24519/664931": {
+  "tcgplayer": {
+   "product": 664931,
+   "note": ""
+  }
+ },
+ "Yasuo, Windrider | SFD-235/221 | Champion | 89/24519/668210": {
+  "tcgplayer": {
+   "product": 668210,
+   "note": ""
+  }
+ },
+ "Darius, Executioner | SFD-236/221 | Champion | 89/24519/665644": {
+  "tcgplayer": {
+   "product": 665644,
+   "note": ""
+  }
+ },
+ "Karma, Channeler | SFD-237/221 | Champion | 89/24519/668209": {
+  "tcgplayer": {
+   "product": 668209,
+   "note": ""
+  }
+ },
+ "Seal of Unity | SFD-238/221 | Gear | 89/24519/666785": {
+  "tcgplayer": {
+   "product": 666785,
+   "note": ""
+  }
+ },
+ "Soraka, Wanderer | SFD-239/221 | Champion | 89/24519/666784": {
+  "tcgplayer": {
+   "product": 666784,
+   "note": ""
+  }
+ },
+ "Rumble, Mechanized Menace | SFD-240/221 | Legend | 89/24519/664932": {
+  "tcgplayer": {
+   "product": 664932,
+   "note": ""
+  }
+ },
+ "Lucian, Purifier | SFD-241/221 | Legend | 89/24519/666467": {
+  "tcgplayer": {
+   "product": 666467,
+   "note": ""
+  }
+ },
+ "Draven, Glorious Executioner | SFD-242/221 | Legend | 89/24519/665133": {
+  "tcgplayer": {
+   "product": 665133,
+   "note": ""
+  }
+ },
+ "Rek'sai, Void Burrower | SFD-243/221 | Legend | 89/24519/666465": {
+  "tcgplayer": {
+   "product": 666465,
+   "note": ""
+  }
+ },
+ "Ornn, Fire Below the Mountain | SFD-244/221 | Legend | 89/24519/664933": {
+  "tcgplayer": {
+   "product": 664933,
+   "note": ""
+  }
+ },
+ "Jax, Grandmaster At Arms | SFD-245/221 | Legend | 89/24519/666782": {
+  "tcgplayer": {
+   "product": 666782,
+   "note": ""
+  }
+ },
+ "Irelia, Blade Dancer | SFD-246/221 | Legend | 89/24519/664882": {
+  "tcgplayer": {
+   "product": 664882,
+   "note": ""
+  }
+ },
+ "Azir, Emperor of the Sands | SFD-247/221 | Legend | 89/24519/666781": {
+  "tcgplayer": {
+   "product": 666781,
+   "note": ""
+  }
+ },
+ "Ezreal, Prodigal Explorer | SFD-248/221 | Legend | 89/24519/666780": {
+  "tcgplayer": {
+   "product": 666780,
+   "note": ""
+  }
+ },
+ "Renata Glasc, Chem-Baroness | SFD-249/221 | Legend | 89/24519/664883": {
+  "tcgplayer": {
+   "product": 664883,
+   "note": ""
+  }
+ },
+ "Sivir, Battle Mistress | SFD-250/221 | Legend | 89/24519/666779": {
+  "tcgplayer": {
+   "product": 666779,
+   "note": ""
+  }
+ },
+ "Fiora, Grand Duelist | SFD-251/221 | Legend | 89/24519/665134": {
+  "tcgplayer": {
+   "product": 665134,
+   "note": ""
+  }
+ },
+ "Pouty Poro | UNL-220/219 | Unit | 89/24560/684628": {
+  "tcgplayer": {
+   "product": 684628,
+   "note": ""
+  }
+ },
+ "Lonely Poro | UNL-221/219 | Unit | 89/24560/684632": {
+  "tcgplayer": {
+   "product": 684632,
+   "note": ""
+  }
+ },
+ "Plundering Poro | UNL-222/219 | Unit | 89/24560/684633": {
+  "tcgplayer": {
+   "product": 684633,
+   "note": ""
+  }
+ },
+ "Veteran Poro | UNL-223/219 | Unit | 89/24560/684635": {
+  "tcgplayer": {
+   "product": 684635,
+   "note": ""
+  }
+ },
+ "Mystic Poro | UNL-224/219 | Unit | 89/24560/684636": {
+  "tcgplayer": {
+   "product": 684636,
+   "note": ""
+  }
+ },
+ "Daring Poro | UNL-225/219 | Unit | 89/24560/684638": {
+  "tcgplayer": {
+   "product": 684638,
+   "note": ""
+  }
+ },
+ "Jhin, Virtuoso | UNL-226/219 | Legend | 89/24560/685602": {
+  "tcgplayer": {
+   "product": 685602,
+   "note": ""
+  }
+ },
+ "Rengar, Pridestalker | UNL-227/219 | Legend | 89/24560/685603": {
+  "tcgplayer": {
+   "product": 685603,
+   "note": ""
+  }
+ },
+ "Pyke, Bloodharbor Ripper | UNL-228/219 | Legend | 89/24560/685604": {
+  "tcgplayer": {
+   "product": 685604,
+   "note": ""
+  }
+ },
+ "Vi, Piltover Enforcer | UNL-229/219 | Legend | 89/24560/685521": {
+  "tcgplayer": {
+   "product": 685521,
+   "note": ""
+  }
+ },
+ "Lillia, Bashful Bloom | UNL-230/219 | Legend | 89/24560/684501": {
+  "tcgplayer": {
+   "product": 684501,
+   "note": ""
+  }
+ },
+ "Master Yi, Wuju Master | UNL-231/219 | Legend | 89/24560/685527": {
+  "tcgplayer": {
+   "product": 685527,
+   "note": ""
+  }
+ },
+ "Vex, Gloomist | UNL-232/219 | Legend | 89/24560/685606": {
+  "tcgplayer": {
+   "product": 685606,
+   "note": ""
+  }
+ },
+ "Ivern, Green Father | UNL-233/219 | Legend | 89/24560/684503": {
+  "tcgplayer": {
+   "product": 684503,
+   "note": ""
+  }
+ },
+ "Diana, Scorn of the Moon | UNL-234/219 | Legend | 89/24560/684505": {
+  "tcgplayer": {
+   "product": 684505,
+   "note": ""
+  }
+ },
+ "LeBlanc, Deceiver | UNL-235/219 | Legend | 89/24560/685608": {
+  "tcgplayer": {
+   "product": 685608,
+   "note": ""
+  }
+ },
+ "Kha'Zix, Voidreaver | UNL-236/219 | Legend | 89/24560/684507": {
+  "tcgplayer": {
+   "product": 684507,
+   "note": ""
+  }
+ },
+ "Poppy, Keeper of the Hammer | UNL-237/219 | Legend | 89/24560/684517": {
+  "tcgplayer": {
+   "product": 684517,
+   "note": ""
+  }
+ },
+ "Vi, Destructive | VEN-167/166 | Champion | 89/24698/706118": {
+  "tcgplayer": {
+   "product": 706118,
+   "note": ""
+  }
+ },
+ "Jinx, Demolitionist | VEN-168/166 | Champion | 89/24698/706047": {
+  "tcgplayer": {
+   "product": 706047,
+   "note": ""
+  }
+ },
+ "Zed, From the Shadows | VEN-169/166 | Champion | 89/24698/706123": {
+  "tcgplayer": {
+   "product": 706123,
+   "note": ""
+  }
+ },
+ "Shen, Scourge of Shadows | VEN-170/166 | Champion | 89/24698/707687": {
+  "tcgplayer": {
+   "product": 707687,
+   "note": ""
+  }
+ },
+ "Riven, Shattered | VEN-171/166 | Champion | 89/24698/707678": {
+  "tcgplayer": {
+   "product": 707678,
+   "note": ""
+  }
+ },
+ "Draven, Showboat | VEN-172/166 | Champion | 89/24698/707631": {
+  "tcgplayer": {
+   "product": 707631,
+   "note": ""
+  }
+ },
+ "Swain, Visionary | VEN-173/166 | Champion | 89/24698/707693": {
+  "tcgplayer": {
+   "product": 707693,
+   "note": ""
+  }
+ },
+ "Irelia, Fervent | VEN-174/166 | Champion | 89/24698/707646": {
+  "tcgplayer": {
+   "product": 707646,
+   "note": ""
+  }
+ },
+ "Jayce, Man of Progress | VEN-175/166 | Champion | 89/24698/706046": {
+  "tcgplayer": {
+   "product": 706046,
+   "note": ""
+  }
+ },
+ "Viktor, Innovator | VEN-176/166 | Champion | 89/24698/706119": {
+  "tcgplayer": {
+   "product": 706119,
+   "note": ""
+  }
+ },
+ "Renekton, Brute | VEN-177/166 | Champion | 89/24698/707675": {
+  "tcgplayer": {
+   "product": 707675,
+   "note": ""
+  }
+ },
+ "Nasus, Guardian of Knowledge | VEN-178/166 | Champion | 89/24698/707662": {
+  "tcgplayer": {
+   "product": 707662,
+   "note": ""
+  }
+ },
+ "Rengar, Trophy Hunter | VEN-179/166 | Champion | 89/24698/706091": {
+  "tcgplayer": {
+   "product": 706091,
+   "note": ""
+  }
+ },
+ "Kha'Zix, Evolving Hunter | VEN-180/166 | Champion | 89/24698/706052": {
+  "tcgplayer": {
+   "product": 706052,
+   "note": ""
+  }
+ },
+ "Gangplank, Naval | VEN-181/166 | Champion | 89/24698/706029": {
+  "tcgplayer": {
+   "product": 706029,
+   "note": ""
+  }
+ },
+ "Illaoi, Prophet of the Great Kraken | VEN-182/166 | Champion | 89/24698/706039": {
+  "tcgplayer": {
+   "product": 706039,
+   "note": ""
+  }
+ },
+ "Diana, No Longer Human | VEN-183/166 | Champion | 89/24698/707627": {
+  "tcgplayer": {
+   "product": 707627,
+   "note": ""
+  }
+ },
+ "Leona, Determined | VEN-184/166 | Champion | 89/24698/707655": {
+  "tcgplayer": {
+   "product": 707655,
+   "note": ""
+  }
+ },
+ "Kayle, Justified | VEN-185/166 | Champion | 89/24698/707650": {
+  "tcgplayer": {
+   "product": 707650,
+   "note": ""
+  }
+ },
+ "Morgana, Vindictive | VEN-186/166 | Champion | 89/24698/707660": {
+  "tcgplayer": {
+   "product": 707660,
+   "note": ""
+  }
+ },
+ "Ambessa, Respected and Feared | VEN-187/166 | Champion | 89/24698/707607": {
+  "tcgplayer": {
+   "product": 707607,
+   "note": ""
+  }
+ },
+ "Mel, Defiant Soul | VEN-188/166 | Champion | 89/24698/707658": {
+  "tcgplayer": {
+   "product": 707658,
+   "note": ""
+  }
+ },
+ "Akali, Rogue Assassin | VEN-189/166 | Legend | 89/24698/706095": {
+  "tcgplayer": {
+   "product": 706095,
+   "note": ""
+  }
+ },
+ "Renekton, Butcher of the Sands | VEN-190/166 | Legend | 89/24698/706009": {
+  "tcgplayer": {
+   "product": 706009,
+   "note": ""
+  }
+ },
+ "Zed, Master of Shadows | VEN-191/166 | Legend | 89/24698/706059": {
+  "tcgplayer": {
+   "product": 706059,
+   "note": ""
+  }
+ },
+ "Nasus, Curator of the Sands | VEN-192/166 | Legend | 89/24698/706014": {
+  "tcgplayer": {
+   "product": 706014,
+   "note": ""
+  }
+ },
+ "Shen, Eye of Twilight | VEN-193/166 | Legend | 89/24698/706024": {
+  "tcgplayer": {
+   "product": 706024,
+   "note": ""
+  }
+ },
+ "Jayce, Defender of Tomorrow | VEN-194/166 | Legend | 89/24698/707626": {
+  "tcgplayer": {
+   "product": 707626,
+   "note": ""
+  }
+ },
+ "Mel, Soul's Reflection | VEN-195/166 | Legend | 89/24698/706111": {
+  "tcgplayer": {
+   "product": 706111,
+   "note": ""
+  }
+ },
+ "Ambessa, Matriarch of War | VEN-196/166 | Legend | 89/24698/706061": {
+  "tcgplayer": {
+   "product": 706061,
+   "note": ""
+  }
+ },
+ "Kennen, Heart of the Tempest | VEN-197/166 | Legend | 89/24698/706033": {
+  "tcgplayer": {
+   "product": 706033,
+   "note": ""
+  }
+ },
+ "Ekko, Boy Who Shattered Time | RAD-168/167 | Legend | 89/24819/722856": {
+  "tcgplayer": {
+   "product": 722856,
+   "note": ""
+  }
+ },
+ "Ziggs, Hexplosives Expert | RAD-169/167 | Legend | 89/24819/722345": {
+  "tcgplayer": {
+   "product": 722345,
+   "note": ""
+  }
+ },
+ "Mordekaiser, Iron Revenant | RAD-170/167 | Legend | 89/24819/722887": {
+  "tcgplayer": {
+   "product": 722887,
+   "note": ""
+  }
+ },
+ "Orianna, Lady of Clockwork | RAD-171/167 | Legend | 89/24819/722323": {
+  "tcgplayer": {
+   "product": 722323,
+   "note": ""
+  }
+ },
+ "K'Sante, Pride of Nazumah | RAD-172/167 | Legend | 89/24819/722312": {
+  "tcgplayer": {
+   "product": 722312,
+   "note": ""
+  }
+ },
+ "Riven, The Exile | RAD-173/167 | Legend | 89/24819/723435": {
+  "tcgplayer": {
+   "product": 723435,
+   "note": ""
+  }
+ },
+ "Seraphine, Starry-Eyed Songstress | RAD-174/167 | Legend | 89/24819/722338": {
+  "tcgplayer": {
+   "product": 722338,
+   "note": ""
+  }
+ },
+ "Evelynn, Agony's Embrace | RAD-175/167 | Legend | 89/24819/722843": {
+  "tcgplayer": {
+   "product": 722843,
+   "note": ""
+  }
+ },
+ "Jarvan IV, Exemplar of Demacia | RAD-176/167 | Legend | 89/24819/722306": {
+  "tcgplayer": {
+   "product": 722306,
+   "note": ""
+  }
+ },
+ "Ekko, Revolutionary | RAD-177/167 | Champion | 89/24819/723382": {
+  "tcgplayer": {
+   "product": 723382,
+   "note": ""
+  }
+ },
+ "K'Sante, Courageous | RAD-178/167 | Heartsteel Champion | 89/24819/721346": {
+  "tcgplayer": {
+   "product": 721346,
+   "note": ""
+  }
+ },
+ "Aphelios, Exalted | RAD-179/167 | Heartsteel Champion | 89/24819/721350": {
+  "tcgplayer": {
+   "product": 721350,
+   "note": ""
+  }
+ },
+ "Ezreal, Dashing | RAD-180/167 | Heartsteel Champion | 89/24819/721352": {
+  "tcgplayer": {
+   "product": 721352,
+   "note": ""
+  }
+ },
+ "Yone, Blademaster | RAD-181/167 | Heartsteel Champion | 89/24819/721354": {
+  "tcgplayer": {
+   "product": 721354,
+   "note": ""
+  }
+ },
+ "Kayn, Unleashed | RAD-182/167 | Heartsteel Champion | 89/24819/721356": {
+  "tcgplayer": {
+   "product": 721356,
+   "note": ""
+  }
+ },
+ "Sett, Kingpin | RAD-183/167 | Heartsteel Champion | 89/24819/721357": {
+  "tcgplayer": {
+   "product": 721357,
    "note": ""
   }
  }
