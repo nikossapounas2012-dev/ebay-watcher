@@ -164,8 +164,10 @@ td.r, th.r { text-align: right; }
       <option value="num">Sort: list order</option>
       <option value="deal">Sort: best deal vs market</option>
       <option value="drop">Sort: biggest drop</option>
-      <option value="asc">Sort: cheapest first</option>
-      <option value="desc">Sort: dearest first</option>
+      <option value="asc">Sort: cheapest on eBay</option>
+      <option value="desc">Sort: dearest on eBay</option>
+      <option value="mktasc">Sort: cheapest market price</option>
+      <option value="mktdesc">Sort: dearest market price</option>
     </select>
   </div>
   <div class="legend" id="legend"></div>
@@ -694,6 +696,10 @@ function render() {
   const price = (c) => (c.current ? c.current.price : Infinity);
   if (sort === "asc") rows.sort((a, b) => price(a) - price(b));
   if (sort === "desc") rows.sort((a, b) => (b.current ? b.current.price : -1) - (a.current ? a.current.price : -1));
+  // market price: Cardmarket trend, else TCGplayer (the "Market" column); items without one go last
+  const mkt = (c) => (c.market && c.market.price ? c.market.price : null);
+  if (sort === "mktasc") rows.sort((a, b) => (mkt(a) ?? Infinity) - (mkt(b) ?? Infinity));
+  if (sort === "mktdesc") rows.sort((a, b) => (mkt(b) ?? -1) - (mkt(a) ?? -1));
   if (sort === "drop") rows.sort((a, b) => (a.drop ?? Infinity) - (b.drop ?? Infinity));
   if (sort === "deal") rows.sort((a, b) => (a.vsMarket ?? Infinity) - (b.vsMarket ?? Infinity));
 
@@ -864,6 +870,9 @@ function setMode(m) {
 
 for (const t of document.querySelectorAll(".tabs button")) t.addEventListener("click", () => setMode(t.dataset.mode));
 for (const id of ["q", "section", "show", "sort"]) $(id).addEventListener("input", render);
+// remember the chosen sort between visits
+try { const saved = localStorage.getItem("sort"); if (saved && $("sort").querySelector(`option[value="${saved}"]`)) $("sort").value = saved; } catch (e) {}
+$("sort").addEventListener("input", () => { try { localStorage.setItem("sort", $("sort").value); } catch (e) {} });
 let rt, lastW = innerWidth;
 addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(render, 150); });
 load();
