@@ -59,7 +59,8 @@ W, H, FPS = 1080, 1920, 30
 BG, PANEL, TEXT, MUTED = "#111317", "#1a1d22", "#e8eaed", "#a0a6b0"
 EBAY, CM, TCG, LOW, NOW, UP = "#6b9ff5", "#b195f5", "#4cc3bf", "#4cc584", "#f29a45", "#f07070"
 GAME = {"card": "Yu-Gi-Oh!", "box": "MTG booster box", "sorcery": "Sorcery: Contested Realm",
-        "opcard": "One Piece", "opgraded": "One Piece · PSA 10", "opbox": "One Piece booster box"}
+        "opcard": "One Piece", "opgraded": "One Piece · PSA 10", "opbox": "One Piece booster box",
+        "rbcard": "Riftbound · Overnumbered"}
 
 
 # ---------------- data ----------------

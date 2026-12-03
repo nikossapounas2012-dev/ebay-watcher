@@ -9,8 +9,8 @@ on:
       what:
         description: "Which list to search"
         type: choice
-        options: [onepiece, opboxes, collection, frazetta, boxes, sorcery, cards, all]
-        default: onepiece
+        options: [riftbound, onepiece, opboxes, collection, frazetta, boxes, sorcery, cards, all]
+        default: riftbound
 
 jobs:
   dry-run:

@@ -1,7 +1,8 @@
 name: eBay price watch
 
 # Started every 2 hours at :17 by cron-job.org (GitHub's own schedule skipped most runs).
-# ~260 card + ~50 box + ~20 Sorcery searches x 12 runs = ~4,000 eBay searches a day (eBay allows 5,000),
+# ~260 card + ~50 box + ~20 Sorcery + ~37 One Piece + ~10 Riftbound searches x 12 runs = ~4,600 eBay
+# searches a day (eBay allows 5,000),
 # so don't add a GitHub schedule as well - late duplicate runs would go over the limit.
 on:
   workflow_dispatch:          # cron-job.org calls this; also the "Run workflow" button

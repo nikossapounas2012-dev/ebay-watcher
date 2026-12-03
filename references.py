@@ -8,7 +8,8 @@ Reference prices for each watched printing, saved once a day next to the eBay hi
 - TCGplayer (US, dollars) via tcgcsv.com: market price (from recent sales) and lowest listing.
   Products there have exact set codes and rarities, so these match automatically.
 
-Frank Frazetta artwork (frazetta.txt) lists its exact TCGplayer and Cardmarket products, so it is not matched.
+Frank Frazetta artwork (frazetta.txt) lists its exact TCGplayer and Cardmarket products, so it is not matched;
+so do One Piece (op_cards.txt, op_boxes.txt) and Riftbound overnumbered cards (riftbound_cards.txt, TCGplayer only).
 Sorcery Uniques (sorcery_uniques.txt) are matched by set and card name on both sites.
 MTG booster boxes (mtg_boxes.txt) are matched by set code on TCGplayer and by product name
 ("<set> Play Booster Box") on Cardmarket. Cardmarket's lowest price covers every language.
@@ -479,7 +480,8 @@ def update_sorcery(entries, state, matches, rates, log, tcg_updated):
 # ---------------- Frank Frazetta artwork ----------------
 def update_frazetta(entries, state, matches, rates, log, tcg_updated, name="frazetta", title="Frazetta"):
     """Prices for the exact products named on each line ("1/2576/456562" and "1/688249").
-    Also used for One Piece (name="onepiece"): foil None = whichever TCGplayer price exists."""
+    Also used for One Piece (name="onepiece") and Riftbound (name="riftbound"): foil None = whichever
+    TCGplayer price exists."""
     rows = []
 
     # TCGplayer: category/group/product; foil lines use the Foil price
@@ -547,7 +549,7 @@ def update_frazetta(entries, state, matches, rates, log, tcg_updated, name="fraz
 
 
 # ---------------- entry point ----------------
-def update(cards, data_dir, overrides_file, log, boxes=(), sorcery=(), frazetta=(), onepiece=()):
+def update(cards, data_dir, overrides_file, log, boxes=(), sorcery=(), frazetta=(), onepiece=(), riftbound=()):
     """Save today's Cardmarket and TCGplayer prices, if they changed since the last save."""
     history = data_dir / "reference_history.csv"
     state_file = data_dir / "reference_state.json"
@@ -581,7 +583,10 @@ def update(cards, data_dir, overrides_file, log, boxes=(), sorcery=(), frazetta=
                                                              tcg_updated) if frazetta else []),
                         ("One Piece", lambda: update_frazetta(list(onepiece), state, matches, rates, log,
                                                               tcg_updated, "onepiece", "One Piece")
-                                              if onepiece else [])):
+                                              if onepiece else []),
+                        ("Riftbound", lambda: update_frazetta(list(riftbound), state, matches, rates, log,
+                                                              tcg_updated, "riftbound", "Riftbound")
+                                              if riftbound else [])):
         try:
             rows += run()
         except Exception as e:     # one source failing should not stop the other
@@ -590,7 +595,8 @@ def update(cards, data_dir, overrides_file, log, boxes=(), sorcery=(), frazetta=
         return
 
     data_dir.mkdir(parents=True, exist_ok=True)
-    keys = {c["key"] for c in list(cards) + list(boxes) + list(sorcery) + list(frazetta) + list(onepiece)}
+    keys = {c["key"] for c in list(cards) + list(boxes) + list(sorcery) + list(frazetta) + list(onepiece)
+            + list(riftbound)}
     matches = {k: v for k, v in matches.items() if k in keys}
     new_file = not history.exists()
     with history.open("a", newline="", encoding="utf-8") as f:

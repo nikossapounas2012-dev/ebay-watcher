@@ -1,6 +1,6 @@
 # My collection: what I own and what I paid, one item per line:
 #   Kind | the item's line from its list | £paid | date bought
-#   Kinds: Yu-Gi-Oh, MTG box, Sorcery, Frazetta, One Piece, One Piece PSA 10, One Piece box
+#   Kinds: Yu-Gi-Oh, MTG box, Sorcery, Frazetta, One Piece, One Piece PSA 10, One Piece box, Riftbound
 #   e.g.  Sorcery | Aino | Gothic | Foil | £40 | 2026-11-05
 #         One Piece box | Two Legends | OP08 | Two Legends | 68/23462/542504 | 18/753001 | £230 | 2026-11-05
 #   - easiest from Telegram: 'own S12 £40' (any watched number) adds the right line for you

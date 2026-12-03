@@ -4,6 +4,8 @@ eBay UK card price watcher (official eBay Browse API, no browser needed)
   and Magic: The Gathering booster boxes from mtg_boxes.txt (Telegram numbers B1, B2...)
   and Sorcery: Contested Realm Unique cards from sorcery_uniques.txt (Telegram numbers S1, S2...)
   and Frank Frazetta artwork in MTG and Sorcery from frazetta.txt (Telegram numbers F1, F2...)
+  and One Piece cards and boxes from op_cards.txt / op_boxes.txt (P1, G1, PB1...)
+  and Riftbound overnumbered cards from riftbound_cards.txt (Telegram numbers R1, R2...)
 - Searches eBay UK for Buy It Now Yu-Gi-Oh! singles located in the United Kingdom
 - Only counts listings whose title contains the exact card name
 - Records the cheapest total price (item + postage), keeps a history of every change,
@@ -54,6 +56,7 @@ SORCERY_FILE = BASE_DIR / "sorcery_uniques.txt"
 FRAZETTA_FILE = BASE_DIR / "frazetta.txt"
 OP_CARDS_FILE = BASE_DIR / "op_cards.txt"
 OP_BOXES_FILE = BASE_DIR / "op_boxes.txt"
+RB_CARDS_FILE = BASE_DIR / "riftbound_cards.txt"
 COLLECTION_FILE = BASE_DIR / "collection.txt"
 # saved prices + history go in DATA_DIR (GitHub Actions points this at the "data" branch folder)
 DATA_DIR = Path(os.getenv("DATA_DIR", BASE_DIR))
@@ -138,6 +141,15 @@ OP_CODE_RE = re.compile(r"(?<![a-z0-9])(?:(op|eb|st|prb)\s*-?\s*(\d{1,2})|(p))\s
 OP_BOX_EXCLUDE_WORDS = BOX_EXCLUDE_WORDS | {"double", "sleeved", "tin", "tins", "illustration", "gift",
                                            "asia", "asian"}
 
+# ---- Riftbound overnumbered cards (riftbound_cards.txt) ----
+# Like One Piece: a few broad searches split by price, then every line is matched by its card number.
+RB_QUERY = "riftbound"
+RB_PRICE_BANDS = [(15, 60), (60, None)]   # £ from..to (the cheapest overnumbered cards are ~£20)
+RB_MAX_RESULTS = 1000                     # per band (5 pages of 200)
+RB_SETS = {"OGN": "origins", "SFD": "spiritforged", "UNL": "unleashed", "VEN": "vendetta", "RAD": "radiance"}
+RB_SIGNATURE_WORDS = {"signature", "signatures", "signed", "sig", "autograph", "autographed"}
+RB_EXCLUDE_WORDS = OP_EXCLUDE_WORDS | {"deck", "decks", "precon", "token", "tokens"}
+
 # "25th Anniversary Edition" reprints reuse the original set code (e.g. MRD-EN138, PSV-EN000).
 # A 4th column in ebay_cards.txt keeps them apart: "original" skips titles with these words,
 # "25th" only counts titles that have one of them.
@@ -179,7 +191,7 @@ DEAL = 0.8                       # 0.8 = 20% or more under the market price
 LOWEST_MIN_DROP = 0.10           # 10% under the lowest ever (so a few pence cheaper doesn't alert)
 ALERT_MIN_PRICE = 10.0           # £
 
-# eBay allows 5,000 searches a day and one check uses ~330, so a check started less than this long after
+# eBay allows 5,000 searches a day and one check uses ~385, so a check started less than this long after
 # the last one is skipped (e.g. a duplicate cron-job.org job). --force runs it anyway.
 MIN_GAP_MIN = 100
 LAST_CHECK_FILE = DATA_DIR / "last_check.txt"
@@ -376,12 +388,50 @@ def load_op_boxes():
     return boxes
 
 
+def load_rb_cards():
+    """Riftbound overnumbered cards: "Card name | OGN-299/298 | Card type | TCGplayer"."""
+    if not RB_CARDS_FILE.exists():
+        return []
+    entries, section = [], ""
+    for line in RB_CARDS_FILE.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+            continue
+        line, target = split_target(line)   # "| £90" = alert at or under £90
+        parts = [p.strip() for p in line.split("|")] + ["", "", ""]
+        m = re.fullmatch(r"([A-Za-z]{3})-0*(\d+)/0*(\d+)", parts[1])
+        if not m or m[1].upper() not in RB_SETS:
+            sys.exit(f"Check this line in {RB_CARDS_FILE.name}: {line}  (number like OGN-299/298; set one of: "
+                     f"{', '.join(RB_SETS)})")
+        set_code, number, size = m[1].upper(), m[2], m[3]
+        first = words_of(parts[0].split(",")[0])
+        code, num = set_code.lower(), re.escape(number)
+        entries.append({
+            "kind": "rbcard", "num": f"R{len(entries) + 1}", "section": section, "name": parts[0],
+            "set": set_code, "rb_number": number, "card_type": parts[2],
+            # the first word of the name, spaces ignored ("Kai Sa" and "KaiSa" are both Kai'Sa)
+            "rb_name": first[0] if first else "",
+            # "299/298", "OGN-299", "OGN 299", "ogn#299"
+            "rb_code_re": re.compile(rf"(?<![0-9])0*{num}\s*/\s*0*{size}(?![0-9])"
+                                     rf"|(?<![a-z0-9]){code}\s*[-#]?\s*0*{num}(?![0-9])"),
+            "rb_bare_re": re.compile(rf"(?<![0-9/]){num}(?![0-9/])"),     # "299" with the set's name
+            "rb_star_re": re.compile(rf"(?<![0-9])0*{num}\s*\*"),          # "299*/298" = signature
+            "foil": None, "tcgplayer": parts[3], "cardmarket": "",
+            "code": "", "rarity": "", "edition": "", "key": line, "target": target,
+            "label": f"{parts[0]} {set_code}-{number} Overnumbered"})
+    return entries
+
+
 # ---------------- collection (collection.txt) ----------------
 COLLECTION_HEADER = """# My collection: what I own and what I paid, one item per line:
 #   Kind | the item's line from its list | £paid | date bought
-#   Kinds: Yu-Gi-Oh, MTG box, Sorcery, Frazetta, One Piece, One Piece PSA 10, One Piece box
+#   Kinds: Yu-Gi-Oh, MTG box, Sorcery, Frazetta, One Piece, One Piece PSA 10, One Piece box, Riftbound
 #   e.g.  Sorcery | Aino | Gothic | Foil | £40 | 2026-11-05
 #         One Piece box | Two Legends | OP08 | Two Legends | 68/23462/542504 | 18/753001 | £230 | 2026-11-05
+#         Riftbound | Jinx, Loose Cannon | OGN-301/298 | Legend | 89/24344/653097 | £60 | 2026-12-03
 #   - easiest from Telegram: 'own S12 £40' (any watched number) adds the right line for you
 #   - Sorcery lines can be any card from Alpha, Beta, Arthurian Legends, Gothic or Dragonlord
 #     ('own Sorcery | Death Dealer | Beta | Standard | £25'); the price check then watches it too
@@ -392,9 +442,11 @@ COLLECTION_HEADER = """# My collection: what I own and what I paid, one item per
 
 # "Kind | <the line from its list> | £paid | date": the kind names the list the line comes from
 COLLECTION_KINDS = {"yu-gi-oh": "card", "mtg box": "box", "sorcery": "sorcery", "frazetta": "frazetta",
-                    "one piece": "opcard", "one piece psa 10": "opgraded", "one piece box": "opbox"}
+                    "one piece": "opcard", "one piece psa 10": "opgraded", "one piece box": "opbox",
+                    "riftbound": "rbcard"}
 COLLECTION_TAGS = {"card": "Yu-Gi-Oh", "box": "MTG box", "sorcery": "Sorcery", "frazetta": "Frazetta",
-                   "opcard": "One Piece", "opgraded": "One Piece PSA 10", "opbox": "One Piece box"}
+                   "opcard": "One Piece", "opgraded": "One Piece PSA 10", "opbox": "One Piece box",
+                   "rbcard": "Riftbound"}
 
 
 def parse_collection_line(line):
@@ -447,7 +499,8 @@ def load_collection(watched):
 
 
 def load_all():
-    watched = load_cards() + load_boxes() + load_sorcery() + load_frazetta() + load_op_cards() + load_op_boxes()
+    watched = (load_cards() + load_boxes() + load_sorcery() + load_frazetta() + load_op_cards() + load_op_boxes()
+               + load_rb_cards())
     keys = {e["key"] for e in watched}
     extra = {}
     for item in load_collection(watched):
@@ -998,6 +1051,60 @@ def op_box_results(entries):
     return [(cheapest_of(items, lambda t: op_box_matches(t, e)), None) for e in entries]
 
 
+RB_NUMBER_RE = re.compile(r"(?<![0-9])0*(\d{1,3})(?![0-9])")
+
+
+def rb_listings():
+    """Every UK Buy It Now Riftbound single from the price-band searches, indexed by every number in the
+    title: ({'299': [items]}, None) or (None, error text)."""
+    try:
+        by_number, seen = {}, set()
+        for low, high in RB_PRICE_BANDS:
+            items, total = paged(RB_QUERY, RB_MAX_RESULTS, min_price=low, max_price=high)
+            log(f"Riftbound £{low}-{high or ''}: {len(items)} of {total} listings read")
+            for item in items:
+                if item.get("itemId") in seen:
+                    continue
+                seen.add(item.get("itemId"))
+                for number in set(RB_NUMBER_RE.findall(item.get("title", ""))):
+                    by_number.setdefault(number, []).append(item)
+        log(f"Riftbound: {len(seen)} UK listings read")
+        return by_number, None
+    except urllib.error.HTTPError as e:
+        log(f"Riftbound: eBay error {e.code} — {e.read().decode(errors='ignore')[:300]}")
+        return None, f"eBay error {e.code}"
+    except Exception as e:
+        log(f"Riftbound: error — {e}")
+        return None, "error"
+
+
+def rb_card_matches(title, entry):
+    """Card number (299/298, OGN-299, or the set's name and 299) and the card's first name; not a signature,
+    graded, foreign-language or multi-card listing."""
+    words = words_of(title)
+    found = set(words)
+    low = title.lower()
+    if (OP_LANGUAGE_WORDS | RB_EXCLUDE_WORDS | RB_SIGNATURE_WORDS) & found:
+        return False
+    if OP_GRADED_WORDS & found or any(w.startswith(("psa", "bgs", "cgc", "sgc")) for w in found):
+        return False
+    if entry["rb_star_re"].search(low):
+        return False     # 299*/298: the signature copy
+    if not (entry["rb_code_re"].search(low)
+            or (RB_SETS[entry["set"]] in found and entry["rb_bare_re"].search(low))):
+        return False
+    return entry["rb_name"] in "".join(words)
+
+
+def rb_results(entries, pool):
+    """(offer, error) for each Riftbound line, from the shared listings."""
+    by_number, error = pool
+    if error:
+        return [(None, error)] * len(entries)
+    return [(cheapest_of(by_number.get(e["rb_number"], []), lambda t: rb_card_matches(t, e)), None)
+            for e in entries]
+
+
 def search_all(entries):
     """{key: (offer, error)} for every entry: single searches in parallel, then the shared ones."""
     single = [e for e in entries if e["kind"] in ("card", "box")]
@@ -1014,6 +1121,9 @@ def search_all(entries):
     boxes = [e for e in entries if e["kind"] == "opbox"]
     if boxes:
         found.update(zip((e["key"] for e in boxes), op_box_results(boxes)))
+    rift = [e for e in entries if e["kind"] == "rbcard"]
+    if rift:
+        found.update(zip((e["key"] for e in rift), rb_results(rift, rb_listings())))
     return found
 
 
@@ -1140,13 +1250,13 @@ def answer_replies(state):
             send_list(cards, state, text[4:].strip())
             log(f"Answered reply: {text}")
             continue
-        numbers = [n.upper() for n in re.findall(r"\b(?:pb|[bsfpgc])?\d+\b", text, re.I)]
+        numbers = [n.upper() for n in re.findall(r"\b(?:pb|[bsfpgcr])?\d+\b", text, re.I)]
         if not numbers:
             send_telegram("Reply with a number (e.g. 12, or 3 7 15, B4 for a booster box, S20 for a Sorcery Unique, "
                           "F3 for Frazetta art, P5 for a One Piece card, G5 for its PSA 10, PB2 for a One Piece box, "
-                          "C1 for your collection) "
+                          "R7 for a Riftbound overnumbered card, C1 for your collection) "
                           "to get the eBay link.\nReply 'list' for everything, 'list cards', 'list boxes', "
-                          "'list sorcery', 'list frazetta', or e.g. 'list goat' for one section.\n"
+                          "'list sorcery', 'list frazetta', 'list riftbound', or e.g. 'list goat' for one section.\n"
                           "Reply 'deals' for everything at/under its target price or 20%+ under market.\n"
                           "Collection: 'own S12 £40' (any number), 'own Sorcery | Aino | Beta | Foil | £25' "
                           "(any Sorcery card), 'sold C3', 'collection' for what it's worth now.")
@@ -1181,7 +1291,7 @@ def send_list(cards, state, section_filter=""):
     kinds = {"cards": "card", "card": "card", "yugioh": "card", "boxes": "box", "box": "box", "mtg": "box",
              "sorcery": "sorcery", "uniques": "sorcery", "frazetta": "frazetta", "onepiece": "opcard",
              "one piece": "opcard", "op": "opcard", "graded": "opgraded", "psa": "opgraded",
-             "opboxes": "opbox", "op boxes": "opbox"}
+             "opboxes": "opbox", "op boxes": "opbox", "riftbound": "rbcard", "rb": "rbcard"}
     for entry in cards:
         if word in kinds:
             if entry["kind"] != kinds[word]:
@@ -1210,7 +1320,7 @@ def value_of(entry, state, markets):
 
 def add_to_collection(text, cards, by_num, state):
     """'S12 £40' (any watched number) or 'Sorcery | Aino | Beta | Foil | £25' (any Sorcery card)."""
-    m = re.fullmatch(r"\s*((?:pb|[bsfpgc])?\d+)\s+£?\s*(\d+(?:\.\d+)?)\s*", text, re.I)
+    m = re.fullmatch(r"\s*((?:pb|[bsfpgcr])?\d+)\s+£?\s*(\d+(?:\.\d+)?)\s*", text, re.I)
     today = datetime.now().strftime("%Y-%m-%d")
     if m:
         entry = by_num.get(m[1].upper())
@@ -1399,7 +1509,8 @@ def run_pass(state):
                               boxes=[c for c in cards if c["kind"] == "box"],
                               sorcery=[c for c in cards if c["kind"] == "sorcery"],
                               frazetta=[c for c in cards if c["kind"] == "frazetta"],
-                              onepiece=[c for c in cards if c["kind"] in ("opcard", "opbox")])
+                              onepiece=[c for c in cards if c["kind"] in ("opcard", "opbox")],
+                              riftbound=[c for c in cards if c["kind"] == "rbcard"])
         except Exception as e:     # reference prices are extra - never stop the eBay check
             log(f"references: failed - {e}")
 
@@ -1424,13 +1535,13 @@ def main():
     ap.add_argument("--replies", action="store_true", help="only answer Telegram replies and exit")
     ap.add_argument("--force", action="store_true", help="check even if the last check was recent")
     ap.add_argument("--dry-run", choices=["cards", "boxes", "sorcery", "frazetta", "onepiece", "opboxes",
-                                          "collection", "all"],
+                                          "riftbound", "collection", "all"],
                     help="search eBay and print the cheapest match for each line; saves and sends nothing")
     args = ap.parse_args()
 
     if args.dry_run:
         entries = {"cards": load_cards, "boxes": load_boxes, "sorcery": load_sorcery, "frazetta": load_frazetta,
-                   "onepiece": load_op_cards, "opboxes": load_op_boxes, "all": load_all,
+                   "onepiece": load_op_cards, "opboxes": load_op_boxes, "riftbound": load_rb_cards, "all": load_all,
                    "collection": lambda: [i["entry"] for i in load_collection(load_all()) if i["entry"]]
                    }[args.dry_run]()
         entries = list({e["key"]: e for e in entries}.values())

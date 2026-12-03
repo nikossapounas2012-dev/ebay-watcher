@@ -1,0 +1,131 @@
+# Riftbound (League of Legends TCG) overnumbered cards (English), one card per line:
+#   Card name | Set-number/set size | Card type | TCGplayer category/group/product
+#   - overnumbered = numbered above the set size (OGN-299/298); all are foil full-art showcase cards
+#   - signature copies (gold signature, numbered with a star: 299*/298) are NOT watched: titles saying
+#     signature / signed or a starred number are skipped. The Ultimate cards (Baron Nashor, Packed
+#     Amphitheater) are left out too.
+#   - a listing counts if its title has the card number (299/298, OGN-299, OGN 299, or "Origins ... 299")
+#     and the card's first name (Kai'Sa, Jinx...); English, ungraded copies only (Chinese, PSA... skipped)
+#   - TCGplayer only: Cardmarket lists the normal, overnumbered and signature copy under the same name
+# Alert price (optional): add "| £90" at the end of a line and Telegram messages you when it is listed
+#   at or under £90. Adding or changing it keeps the line's history and number.
+# The number in Telegram is R + the line's position (R1, R2...) - add new lines at the END to keep numbers.
+# Generated from TCGplayer (via tcgcsv.com) on 2026-12-03: every overnumbered card from Origins up to and
+#   including Radiance.
+
+[OGN Origins]
+Kai'Sa, Daughter of the Void | OGN-299/298 | Legend | 89/24344/653093
+Volibear, Relentless Storm | OGN-300/298 | Legend | 89/24344/653095
+Jinx, Loose Cannon | OGN-301/298 | Legend | 89/24344/653097
+Darius, Hand of Noxus | OGN-302/298 | Legend | 89/24344/653099
+Ahri, Nine-Tailed Fox | OGN-303/298 | Legend | 89/24344/653101
+Lee Sin, Blind Monk | OGN-304/298 | Legend | 89/24344/653103
+Yasuo, Unforgiven | OGN-305/298 | Legend | 89/24344/653105
+Leona, Radiant Dawn | OGN-306/298 | Legend | 89/24344/653107
+Teemo, Swift Scout | OGN-307/298 | Legend | 89/24344/653109
+Viktor, Herald of the Arcane | OGN-308/298 | Legend | 89/24344/653111
+Miss Fortune, Bounty Hunter | OGN-309/298 | Legend | 89/24344/653113
+Sett, The Boss | OGN-310/298 | Legend | 89/24344/653115
+
+[SFD Spiritforged]
+Seal of Rage | SFD-222/221 | Gear | 89/24519/666789
+Vayne, Hunter | SFD-223/221 | Champion | 89/24519/664937
+Aphelios, Exalted | SFD-224/221 | Champion | 89/24519/666788
+Irelia, Fervent | SFD-225/221 | Champion | 89/24519/664929
+Seal of Focus | SFD-226/221 | Gear | 89/24519/664942
+Ahri, Inquisitive | SFD-227/221 | Champion | 89/24519/664881
+Bard, Mercurial | SFD-228/221 | Champion | 89/24519/668214
+Seal of Insight | SFD-229/221 | Gear | 89/24519/666786
+Teemo, Strategist | SFD-230/221 | Champion | 89/24519/668212
+Seal of Strength | SFD-231/221 | Gear | 89/24519/664944
+Sett, Brawler | SFD-232/221 | Champion | 89/24519/664940
+Yone, Blademaster | SFD-233/221 | Champion | 89/24519/666468
+Seal of Discord | SFD-234/221 | Gear | 89/24519/664931
+Yasuo, Windrider | SFD-235/221 | Champion | 89/24519/668210
+Darius, Executioner | SFD-236/221 | Champion | 89/24519/665644
+Karma, Channeler | SFD-237/221 | Champion | 89/24519/668209
+Seal of Unity | SFD-238/221 | Gear | 89/24519/666785
+Soraka, Wanderer | SFD-239/221 | Champion | 89/24519/666784
+Rumble, Mechanized Menace | SFD-240/221 | Legend | 89/24519/664932
+Lucian, Purifier | SFD-241/221 | Legend | 89/24519/666467
+Draven, Glorious Executioner | SFD-242/221 | Legend | 89/24519/665133
+Rek'sai, Void Burrower | SFD-243/221 | Legend | 89/24519/666465
+Ornn, Fire Below the Mountain | SFD-244/221 | Legend | 89/24519/664933
+Jax, Grandmaster At Arms | SFD-245/221 | Legend | 89/24519/666782
+Irelia, Blade Dancer | SFD-246/221 | Legend | 89/24519/664882
+Azir, Emperor of the Sands | SFD-247/221 | Legend | 89/24519/666781
+Ezreal, Prodigal Explorer | SFD-248/221 | Legend | 89/24519/666780
+Renata Glasc, Chem-Baroness | SFD-249/221 | Legend | 89/24519/664883
+Sivir, Battle Mistress | SFD-250/221 | Legend | 89/24519/666779
+Fiora, Grand Duelist | SFD-251/221 | Legend | 89/24519/665134
+
+[UNL Unleashed]
+Pouty Poro | UNL-220/219 | Unit | 89/24560/684628
+Lonely Poro | UNL-221/219 | Unit | 89/24560/684632
+Plundering Poro | UNL-222/219 | Unit | 89/24560/684633
+Veteran Poro | UNL-223/219 | Unit | 89/24560/684635
+Mystic Poro | UNL-224/219 | Unit | 89/24560/684636
+Daring Poro | UNL-225/219 | Unit | 89/24560/684638
+Jhin, Virtuoso | UNL-226/219 | Legend | 89/24560/685602
+Rengar, Pridestalker | UNL-227/219 | Legend | 89/24560/685603
+Pyke, Bloodharbor Ripper | UNL-228/219 | Legend | 89/24560/685604
+Vi, Piltover Enforcer | UNL-229/219 | Legend | 89/24560/685521
+Lillia, Bashful Bloom | UNL-230/219 | Legend | 89/24560/684501
+Master Yi, Wuju Master | UNL-231/219 | Legend | 89/24560/685527
+Vex, Gloomist | UNL-232/219 | Legend | 89/24560/685606
+Ivern, Green Father | UNL-233/219 | Legend | 89/24560/684503
+Diana, Scorn of the Moon | UNL-234/219 | Legend | 89/24560/684505
+LeBlanc, Deceiver | UNL-235/219 | Legend | 89/24560/685608
+Kha'Zix, Voidreaver | UNL-236/219 | Legend | 89/24560/684507
+Poppy, Keeper of the Hammer | UNL-237/219 | Legend | 89/24560/684517
+
+[VEN Vendetta]
+Vi, Destructive | VEN-167/166 | Champion | 89/24698/706118
+Jinx, Demolitionist | VEN-168/166 | Champion | 89/24698/706047
+Zed, From the Shadows | VEN-169/166 | Champion | 89/24698/706123
+Shen, Scourge of Shadows | VEN-170/166 | Champion | 89/24698/707687
+Riven, Shattered | VEN-171/166 | Champion | 89/24698/707678
+Draven, Showboat | VEN-172/166 | Champion | 89/24698/707631
+Swain, Visionary | VEN-173/166 | Champion | 89/24698/707693
+Irelia, Fervent | VEN-174/166 | Champion | 89/24698/707646
+Jayce, Man of Progress | VEN-175/166 | Champion | 89/24698/706046
+Viktor, Innovator | VEN-176/166 | Champion | 89/24698/706119
+Renekton, Brute | VEN-177/166 | Champion | 89/24698/707675
+Nasus, Guardian of Knowledge | VEN-178/166 | Champion | 89/24698/707662
+Rengar, Trophy Hunter | VEN-179/166 | Champion | 89/24698/706091
+Kha'Zix, Evolving Hunter | VEN-180/166 | Champion | 89/24698/706052
+Gangplank, Naval | VEN-181/166 | Champion | 89/24698/706029
+Illaoi, Prophet of the Great Kraken | VEN-182/166 | Champion | 89/24698/706039
+Diana, No Longer Human | VEN-183/166 | Champion | 89/24698/707627
+Leona, Determined | VEN-184/166 | Champion | 89/24698/707655
+Kayle, Justified | VEN-185/166 | Champion | 89/24698/707650
+Morgana, Vindictive | VEN-186/166 | Champion | 89/24698/707660
+Ambessa, Respected and Feared | VEN-187/166 | Champion | 89/24698/707607
+Mel, Defiant Soul | VEN-188/166 | Champion | 89/24698/707658
+Akali, Rogue Assassin | VEN-189/166 | Legend | 89/24698/706095
+Renekton, Butcher of the Sands | VEN-190/166 | Legend | 89/24698/706009
+Zed, Master of Shadows | VEN-191/166 | Legend | 89/24698/706059
+Nasus, Curator of the Sands | VEN-192/166 | Legend | 89/24698/706014
+Shen, Eye of Twilight | VEN-193/166 | Legend | 89/24698/706024
+Jayce, Defender of Tomorrow | VEN-194/166 | Legend | 89/24698/707626
+Mel, Soul's Reflection | VEN-195/166 | Legend | 89/24698/706111
+Ambessa, Matriarch of War | VEN-196/166 | Legend | 89/24698/706061
+Kennen, Heart of the Tempest | VEN-197/166 | Legend | 89/24698/706033
+
+[RAD Radiance]
+Ekko, Boy Who Shattered Time | RAD-168/167 | Legend | 89/24819/722856
+Ziggs, Hexplosives Expert | RAD-169/167 | Legend | 89/24819/722345
+Mordekaiser, Iron Revenant | RAD-170/167 | Legend | 89/24819/722887
+Orianna, Lady of Clockwork | RAD-171/167 | Legend | 89/24819/722323
+K'Sante, Pride of Nazumah | RAD-172/167 | Legend | 89/24819/722312
+Riven, The Exile | RAD-173/167 | Legend | 89/24819/723435
+Seraphine, Starry-Eyed Songstress | RAD-174/167 | Legend | 89/24819/722338
+Evelynn, Agony's Embrace | RAD-175/167 | Legend | 89/24819/722843
+Jarvan IV, Exemplar of Demacia | RAD-176/167 | Legend | 89/24819/722306
+Ekko, Revolutionary | RAD-177/167 | Champion | 89/24819/723382
+K'Sante, Courageous | RAD-178/167 | Heartsteel Champion | 89/24819/721346
+Aphelios, Exalted | RAD-179/167 | Heartsteel Champion | 89/24819/721350
+Ezreal, Dashing | RAD-180/167 | Heartsteel Champion | 89/24819/721352
+Yone, Blademaster | RAD-181/167 | Heartsteel Champion | 89/24819/721354
+Kayn, Unleashed | RAD-182/167 | Heartsteel Champion | 89/24819/721356
+Sett, Kingpin | RAD-183/167 | Heartsteel Champion | 89/24819/721357

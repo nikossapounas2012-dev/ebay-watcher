@@ -145,6 +145,7 @@ td.r, th.r { text-align: right; }
     <button role="tab" data-mode="frazetta">Frank Frazetta</button>
     <button role="tab" data-mode="onepiece">One Piece cards</button>
     <button role="tab" data-mode="opboxes">One Piece boxes</button>
+    <button role="tab" data-mode="riftbound">Riftbound overnumbered</button>
     <button role="tab" data-mode="collection">My collection</button>
   </div>
 
@@ -184,12 +185,12 @@ const SOURCES = {
 };
 const DEAL = 0.8;   // an eBay price at or under 80% of the market price counts as a deal
 const SVG = "http://www.w3.org/2000/svg";
-const data = { cards: [], boxes: [], sorcery: [], frazetta: [], onepiece: [], opboxes: [], collection: [] };
-const MODES = ["cards", "boxes", "sorcery", "frazetta", "onepiece", "opboxes", "collection"];
+const data = { cards: [], boxes: [], sorcery: [], frazetta: [], onepiece: [], opboxes: [], riftbound: [], collection: [] };
+const MODES = ["cards", "boxes", "sorcery", "frazetta", "onepiece", "opboxes", "riftbound", "collection"];
 const GRADED = "PSA 10";   // OP_GRADED in ebay_watch.py
 let mode = MODES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "cards";
 // boxes and Sorcery Uniques compare the lowest listing on each site; cards compare with the market price
-// boxes, Sorcery, Frazetta: each site's lowest listing; Yu-Gi-Oh! and One Piece singles: the market price
+// boxes, Sorcery, Frazetta: each site's lowest listing; Yu-Gi-Oh!, One Piece and Riftbound singles: the market price
 const compare = (c) => ["box", "sorcery", "frazetta", "opbox"].includes(c.kind);
 let cards = [];          // the list being shown
 const open = new Set();
@@ -320,11 +321,26 @@ function parseOpBoxes(text) {
   return out;
 }
 
+// same rules as load_rb_cards() in ebay_watch.py: R1, R2...
+function parseRbCards(text) {
+  const out = []; let section = "";
+  for (let line of (text || "").split(/\r?\n/)) {
+    line = line.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("[") && line.endsWith("]")) { section = line.slice(1, -1).trim(); continue; }
+    let target; [line, target] = splitTarget(line);
+    const p = line.split("|").map((s) => s.trim()).concat(["", "", ""]);
+    out.push({ n: "R" + (out.length + 1), kind: "rbcard", section, name: p[0], code: p[1].toUpperCase(),
+               rarity: p[2], edition: "", key: line, meta: withTarget(`${p[1].toUpperCase()} · ${p[2]} · Overnumbered`, target) });
+  }
+  return out;
+}
+
 // same rules as parse_collection_line() in ebay_watch.py: "Kind | line from its list | £paid | date"
 const COLLECTION_KINDS = { "yu-gi-oh": "card", "mtg box": "box", "sorcery": "sorcery", "frazetta": "frazetta",
-  "one piece": "opcard", "one piece psa 10": "opgraded", "one piece box": "opbox" };
+  "one piece": "opcard", "one piece psa 10": "opgraded", "one piece box": "opbox", "riftbound": "rbcard" };
 const KIND_LABEL = { card: "Yu-Gi-Oh!", box: "MTG box", sorcery: "Sorcery", frazetta: "Frazetta",
-  opcard: "One Piece", opgraded: "One Piece", opbox: "One Piece box" };
+  opcard: "One Piece", opgraded: "One Piece", opbox: "One Piece box", rbcard: "Riftbound" };
 function parseCollection(text) {
   const out = [];
   for (let line of (text || "").split(/\r?\n/)) {
@@ -642,7 +658,7 @@ function refHTML(c, s) {
   const extra = [r.avg30 !== null ? `30-day avg ${gbp(r.avg30)}` : "", r.low !== null ? `lowest listing ${gbp(r.low)}` : ""]
     .filter(Boolean).join(" · ");
   const game = c.kind === "frazetta" ? (c.game === "MTG" ? "Magic" : "Sorcery")
-    : { box: "Magic", sorcery: "Sorcery", card: "YuGiOh", opcard: "OnePiece", opgraded: "OnePiece", opbox: "OnePiece" }[c.kind];
+    : { box: "Magic", sorcery: "Sorcery", card: "YuGiOh", opcard: "OnePiece", opgraded: "OnePiece", opbox: "OnePiece", rbcard: "Riftbound" }[c.kind];
   const query = c.kind === "box" ? `${c.name} ${c.rarity} Booster Box` : c.kind === "opbox" ? `${c.name} Booster Box`
     : c.kind.startsWith("op") ? `${c.name} ${c.code}` : c.name;
   const url = s === "tcgplayer" ? `https://www.tcgplayer.com/product/${encodeURIComponent(r.product)}`
@@ -737,7 +753,8 @@ function stats() {
   const firstSeen = cards.flatMap((c) => c.points.map((p) => p.t)).reduce((m, t) => (!m || t < m ? t : m), null);
   $("stats").innerHTML = [
     [cards.length, { cards: "printings watched", boxes: "boxes watched", sorcery: "Uniques watched",
-                     frazetta: "Frazetta printings", onepiece: "cards + PSA 10 copies", opboxes: "boxes watched" }[mode]],
+                     frazetta: "Frazetta printings", onepiece: "cards + PSA 10 copies", opboxes: "boxes watched",
+                     riftbound: "overnumbered cards" }[mode]],
     [listed.length, "listed now"],
     [atLow, "at their lowest now"],
     [deals, `${pct(1 - DEAL)}+ under market`],
@@ -746,6 +763,8 @@ function stats() {
   $("foot").textContent = (firstSeen ? `eBay prices recorded since ${fmt(firstSeen, true)}. Lowest found is the cheapest listing seen at any check — it may have sold since. ` : "")
     + (mode === "onepiece"
       ? "Every English One Piece card worth about £30+ on TCGplayer, by version (Alt Art, SP, Manga…), plus its PSA 10 copy (G numbers). eBay: UK Buy It Now listings with the card number and the version's words, postage included; Japanese and other graders skipped. Market: TCGplayer market price of that exact version (Cardmarket lists every version under one name). Graded copies: eBay only."
+      : mode === "riftbound"
+      ? "Every Riftbound overnumbered card (numbered above the set size, e.g. OGN-299/298) from Origins up to Radiance; signature copies (299*/298) and the Ultimate cards left out. eBay: UK Buy It Now listings with the card number and the card's name, postage included; signature, graded and Chinese copies skipped. Market: TCGplayer market price of that exact card (Cardmarket lists the normal, overnumbered and signature copies under one name), converted to pounds at that day's ECB rate."
       : mode === "opboxes"
       ? "eBay: sealed (New) English booster boxes, postage included; cases, Japanese/Asian boxes and double packs skipped. Cardmarket and TCGplayer: lowest listing of the English box, without postage. Converted to pounds at that day's ECB rate."
       : mode === "frazetta"
@@ -759,10 +778,11 @@ function stats() {
 
 async function load() {
   try {
-    const [cardText, boxText, sorceryText, frazettaText, opCardText, opBoxText, collectionText,
+    const [cardText, boxText, sorceryText, frazettaText, opCardText, opBoxText, rbText, collectionText,
            historyText, pricesText, refText, matchesText] = await Promise.all([
       getText("main/ebay_cards.txt"), getText("main/mtg_boxes.txt"), getText("main/sorcery_uniques.txt"),
       getText("main/frazetta.txt"), getText("main/op_cards.txt"), getText("main/op_boxes.txt"),
+      getText("main/riftbound_cards.txt"),
       getText("main/collection.txt"),
       getText("data/ebay_history.csv"),
       getText("data/ebay_prices.json"), getText("data/reference_history.csv"), getText("data/reference_matches.json")]);
@@ -774,6 +794,7 @@ async function load() {
     data.frazetta = build(parseFrazetta(frazettaText), parsed);
     data.onepiece = build(parseOpCards(opCardText), parsed);
     data.opboxes = build(parseOpBoxes(opBoxText), parsed);
+    data.riftbound = build(parseRbCards(rbText), parsed);
     // collection: each line points at a watched item; Sorcery cards outside the Uniques list get their own
     const byKey = new Map(Object.entries(data).filter(([m]) => m !== "collection").flatMap(([, l]) => l.map((c) => [c.key, c])));
     data.collection = parseCollection(collectionText).map((it) => {
@@ -816,6 +837,10 @@ LEGENDS.onepiece = `<span><i style="background:var(--now)"></i>Current lowest</s
     <span><i class="ln" style="color:var(--tcg)"></i>TCGplayer market</span>
     <span>G rows: PSA 10 copies (eBay only)</span>
     <span>Tap a card for its full chart</span>`;
+LEGENDS.riftbound = `<span><i style="background:var(--now)"></i>Current lowest</span>
+    <span><i style="background:var(--low)"></i>Lowest found</span>
+    <span><i class="ln" style="color:var(--tcg)"></i>TCGplayer market</span>
+    <span>Tap a card for its full chart</span>`;
 LEGENDS.collection = `<span><b>Worth</b>: Cardmarket, else TCGplayer, else eBay now</span>
     <span><b>Gain</b>: worth − paid</span><span>Tap an item for its full chart</span>`;
 
@@ -830,6 +855,7 @@ function setMode(m) {
                          frazetta: "Search card, MTG / Sorcery, foil or number (F1…)",
                          onepiece: "Search card, number (OP05-119), version or P1 / G1…",
                          opboxes: "Search set, set code or number (PB1…)",
+                         riftbound: "Search card, set (OGN, Radiance…), type or number (R1…)",
                          collection: "Search your collection" }[mode];
   const secs = [...new Set(cards.map((c) => c.section))].filter(Boolean);
   $("section").innerHTML = '<option value="">All sections</option>' + secs.map((s) => `<option>${esc(s)}</option>`).join("");
