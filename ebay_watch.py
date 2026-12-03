@@ -144,11 +144,16 @@ OP_BOX_EXCLUDE_WORDS = BOX_EXCLUDE_WORDS | {"double", "sleeved", "tin", "tins", 
 # ---- Riftbound overnumbered cards (riftbound_cards.txt) ----
 # Like One Piece: a few broad searches split by price, then every line is matched by its card number.
 RB_QUERY = "riftbound"
-RB_PRICE_BANDS = [(15, 60), (60, None)]   # £ from..to (the cheapest overnumbered cards are ~£20)
+# £ from..to: the cheapest overnumbered cards are ~£20, the dearest ~£450 (signatures, £150-£5,000, mostly
+# fall above the top band). Bands of under 1,000 listings each, so none is cut off - check the dry run's
+# "N of M listings read" lines as more cards get listed.
+RB_PRICE_BANDS = [(15, 35), (35, 65), (65, 600)]
 RB_MAX_RESULTS = 1000                     # per band (5 pages of 200)
 RB_SETS = {"OGN": "origins", "SFD": "spiritforged", "UNL": "unleashed", "VEN": "vendetta", "RAD": "radiance"}
 RB_SIGNATURE_WORDS = {"signature", "signatures", "signed", "sig", "autograph", "autographed"}
-RB_EXCLUDE_WORDS = OP_EXCLUDE_WORDS | {"deck", "decks", "precon", "token", "tokens"}
+RB_EXCLUDE_WORDS = OP_EXCLUDE_WORDS | {"deck", "decks", "precon", "token", "tokens", "chn", "zh"}
+# graders: also the UK's ACE ("ACE 10"), TAG, AGS and PCA
+RB_GRADED_WORDS = OP_GRADED_WORDS | {"ace", "tag", "ags", "pca"}
 
 # "25th Anniversary Edition" reprints reuse the original set code (e.g. MRD-EN138, PSV-EN000).
 # A 4th column in ebay_cards.txt keeps them apart: "original" skips titles with these words,
@@ -1086,7 +1091,7 @@ def rb_card_matches(title, entry):
     low = title.lower()
     if (OP_LANGUAGE_WORDS | RB_EXCLUDE_WORDS | RB_SIGNATURE_WORDS) & found:
         return False
-    if OP_GRADED_WORDS & found or any(w.startswith(("psa", "bgs", "cgc", "sgc")) for w in found):
+    if RB_GRADED_WORDS & found or any(w.startswith(("psa", "bgs", "cgc", "sgc", "ace")) for w in found):
         return False
     if entry["rb_star_re"].search(low):
         return False     # 299*/298: the signature copy
