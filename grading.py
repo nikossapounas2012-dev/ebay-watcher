@@ -19,8 +19,9 @@ and weights. Here they are worked out with DEFAULTS, for the Telegram 'grade' re
 Saved in DATA_DIR:
     grading.json            everything the grading page shows
     grading_state.json      day of the last full check, PSA ids found so far, PSA calls made today
-    grading_listings.json   today's eBay listing ids per card (to spot the ones gone tomorrow)
+    grading_listings.json   today's eBay listings per card: ids (to spot the ones gone tomorrow), cheapest
     grading_history.csv     date, card, grade (raw / psa10 / psa9), listed, cheapest, gone since last time
+                            (only rows with something listed or gone)
     psa_pop_history.csv     date, card, spec, total graded, PSA 10s, PSA 9s
 """
 
@@ -150,13 +151,14 @@ def save_listings(entries, pools, data_dir, w, log):
         for grade in GRADES:
             items = [i for i in grades[grade] if price_of(i, w) is not None]
             ids = sorted(i["itemId"] for i in items)
-            snapshot[key][grade] = ids
-            # gone = listed at the last full check, not in any of today's listings (not just this card's)
-            prev = (before.get("cards", {}).get(key) or {}).get(grade)
-            gone = "" if prev is None else sum(1 for i in prev if i not in read_today)
             low = min(items, key=lambda i: price_of(i, w)) if items else None
             cheapest[key][grade] = low
-            rows.append([today, key, grade, len(ids), price_of(low, w) if low else "", gone])
+            snapshot[key][grade] = {"ids": ids, "low": price_of(low, w) if low else None}
+            # gone = listed at the last full check, not in any of today's listings (not just this card's)
+            prev = ((before.get("cards", {}).get(key) or {}).get(grade) or {}).get("ids")
+            gone = "" if prev is None else sum(1 for i in prev if i not in read_today)
+            if ids or gone:          # rows of nothing listed and nothing gone are left out
+                rows.append([today, key, grade, len(ids), price_of(low, w) if low else "", gone])
     if not found:
         log("grading: no One Piece / Riftbound listings read - nothing saved")
         return {}
@@ -169,7 +171,7 @@ def save_listings(entries, pools, data_dir, w, log):
         writer.writerows(rows)
     # games not read today keep yesterday's ids, so tomorrow still compares with something
     cards = {**before.get("cards", {}), **snapshot}
-    save_json(path, {"date": today, "cards": cards})
+    save_json(path, {"date": today, "since": before.get("since", today), "cards": cards})
     log(f"grading: listings saved for {len(found)} cards")
     return cheapest
 
@@ -391,14 +393,15 @@ def build_page_data(entries, data_dir, state, log):
     for row in read_csv(data_dir / "reference_history.csv"):
         if row["source"] == "tcgplayer" and row["price"]:
             tcg.setdefault(row["card"], []).append((row["date"], float(row["price"])))
-    # listings: latest counts, and gone listings over the last 30 days
-    latest, gone, first_day = {}, {}, {}
-    since = (today - timedelta(days=30)).isoformat()
+    # listings: today's counts (the snapshot), and gone listings over the last 30 days (the history)
+    snapshot = load_json(data_dir / LISTINGS_FILE)
+    now = snapshot.get("cards", {})
+    tracked = min(30, (today - date.fromisoformat(snapshot.get("since", today.isoformat()))).days)
+    gone = {}
+    cut30 = (today - timedelta(days=30)).isoformat()
     for row in read_csv(data_dir / HISTORY_FILE):
-        k = (row["card"], row["grade"])
-        latest[k] = row
-        first_day.setdefault(k, row["date"])
-        if row["date"] > since and row["gone"] != "":
+        if row["date"] > cut30 and row["gone"] not in ("", "0"):
+            k = (row["card"], row["grade"])
             gone[k] = gone.get(k, 0) + int(row["gone"])
     # PSA 10 population about 90 days ago (the oldest within 90 days, at least 2 weeks back)
     pops = {}
@@ -417,16 +420,14 @@ def build_page_data(entries, data_dir, state, log):
             c[f"tcg{days}"] = average([p for d, p in prices if d > cut])
         c["tcg_days"] = (today - date.fromisoformat(prices[0][0])).days + 1 if prices else 0
         for grade in GRADES:
-            row = latest.get((key, grade))
-            tracked = (today - date.fromisoformat(first_day[(key, grade)])).days if row else 0
-            sold = gone.get((key, grade))
+            snap = (now.get(key) or {}).get(grade)
+            sold = gone.get((key, grade), 0)
             c[grade] = {
-                "listed": int(row["listed"]) if row else None,
-                "low": float(row["low"]) if row and row["low"] else None,
+                "listed": len(snap["ids"]) if snap else None,
+                "low": snap["low"] if snap else None,
                 # gone listings scaled up to 30 days while there are fewer days of data (from a week on)
-                "sold30": (round(sold * 30 / min(30, tracked), 1)
-                           if sold is not None and tracked >= MIN_SALES_DAYS else None),
-                "days": min(30, tracked),
+                "sold30": round(sold * 30 / tracked, 1) if snap and tracked >= MIN_SALES_DAYS else None,
+                "days": tracked,
             }
         spec = specs.get(key)
         if spec and spec.get("pop"):
