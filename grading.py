@@ -45,7 +45,9 @@ PSA_API = "https://api.psacard.com/publicapi"
 PSA_DAILY_CALLS = 95       # PSA's free API allows about 100 calls a day
 PSA_NEW_PER_DAY = 40       # new cards looked up a day: 1 eBay call + 2 PSA calls each
 PSA_REFRESH_DAYS = 7       # population numbers older than this are looked up again
-EBAY_RESERVE = 1500        # no eBay listing lookups for PSA certificates when fewer eBay calls are left today
+# eBay listing lookups for PSA certificates only when at least this many eBay calls are left today, i.e. on the
+# full check just after eBay's reset (~4,500 left), never later in the day when the checks need them all
+EBAY_RESERVE = 3500
 EBAY_ITEM_URL = "https://api.ebay.com/buy/browse/v1/item/"
 
 # the grading page starts with these (and can change them); EV and score here use them too
@@ -106,6 +108,7 @@ def card_listings(entries, pools, w):
     for e in entries:
         if e["kind"] == "opcard":
             versions.setdefault(e["op_code"], set()).add(e["version"])
+    floors = w.op_price_floors([e for e in entries if e["kind"] == "opcard"])   # other versions, cheaper
     for e in entries:
         game = "onepiece" if e["kind"] == "opcard" else "riftbound"
         by_code, error = pools.get(game, (None, "not read"))
@@ -117,7 +120,9 @@ def card_listings(entries, pools, w):
         else:
             items = by_code.get(e["rb_number"], [])
             match = lambda t, g: w.rb_card_matches(t, e, g)
-        out[e["key"]] = {grade: [i for i in items if match(i.get("title", ""), g)]
+        floor = floors.get(e["key"], 0)
+        out[e["key"]] = {grade: [i for i in items if match(i.get("title", ""), g)
+                                 and (price_of(i, w) or 0) >= floor]
                          for grade, g in (("raw", None), ("psa10", 10), ("psa9", 9))}
     return out
 

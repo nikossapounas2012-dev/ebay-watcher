@@ -131,6 +131,10 @@ OP_BOX_QUERY = "(one piece, opcg) booster (box, display)"
 OP_BOX_MIN_PRICE = 60
 OP_BOX_MAX_RESULTS = 1000
 OP_GRADED = "PSA 10"                  # every card line is also watched as this graded copy (numbers G1, G2...)
+# a listing under this share of the version's TCGplayer market price is another version with the same number
+# (the plain Super Rare titled "Special Foil", a promo reprint...), so it doesn't count - for PSA copies too
+OP_MIN_MARKET_SHARE = 0.3
+OP_NAME_SKIP = {"the", "and", "of", "with", "us", "st", "mr", "ms", "miss", "dr"}
 OP_LANGUAGE_WORDS = {"japanese", "japan", "jp", "jpn", "chinese", "cn", "korean", "kr", "asia", "asian",
                      "french", "thai", "simplified", "traditional"}
 OP_EXCLUDE_WORDS = {"proxy", "orica", "custom", "replica", "fake", "bundle", "lot", "joblot", "playset",
@@ -1064,15 +1068,24 @@ def is_graded(title, found, name):
                 or ACE_GRADED_RE.search(title) or ("ace" in found and "ace" not in words_of(name)))
 
 
+def op_name_words(name):
+    """The words of a card's name a title must have one of ("Monkey.D.Luffy" -> monkey, luffy)."""
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return {w for w in re.findall(r"[a-z]+", plain) if len(w) >= 3 and w not in OP_NAME_SKIP}
+
+
 def op_card_matches(title, entry, versions, grade=None):
-    """The card number and version; grade None = ungraded copies only, 10 / 9 = PSA 10 / PSA 9 copies
-    (a PSA 10 line, kind opgraded, is always grade 10)."""
+    """The card number, a word of the card's name and the version; grade None = ungraded copies only,
+    10 / 9 = PSA 10 / PSA 9 copies (a PSA 10 line, kind opgraded, is always grade 10)."""
     words = words_of(title)
     found = set(words)
     if (OP_LANGUAGE_WORDS | OP_EXCLUDE_WORDS) & found:
         return False
     if entry["op_code"] not in op_codes_in(title):
         return False
+    names = op_name_words(entry["name"])
+    if names and not any(n in "".join(words) for n in names):
+        return False     # another card under this number (a seller's typo)
     if entry["kind"] == "opgraded":
         grade = 10
     if grade:
@@ -1091,8 +1104,22 @@ def op_results(entries, pool):
     versions = {}
     for e in entries:
         versions.setdefault(e["op_code"], set()).add(e["version"])
+    floors = op_price_floors(entries)
     return [(cheapest_of(by_code.get(e["op_code"], []),
-                         lambda t: op_card_matches(t, e, versions[e["op_code"]])), None) for e in entries]
+                         lambda t: op_card_matches(t, e, versions[e["op_code"]]), floors.get(e["key"], 0)), None)
+            for e in entries]
+
+
+def op_price_floors(entries):
+    """{key: £} the cheapest a listing of each One Piece line can be (OP_MIN_MARKET_SHARE of the TCGplayer
+    market price of the ungraded version; its PSA 10 line uses the same)."""
+    markets = market_prices(entries)
+    floors = {}
+    for e in entries:
+        raw_key = e["key"].removesuffix(f" | {OP_GRADED}")
+        if raw_key in markets:
+            floors[e["key"]] = round(markets[raw_key][0] * OP_MIN_MARKET_SHARE, 2)
+    return floors
 
 
 def op_box_matches(title, entry):
@@ -1211,7 +1238,8 @@ def cheapest_listing(entry):
     return cheapest_of(search(query), lambda title: listing_matches(title, entry))
 
 
-def cheapest_of(items, matches):
+def cheapest_of(items, matches, floor=0):
+    """The cheapest matching listing (total with postage) at or over floor (£)."""
     best = None
     for item in items:
         title = item.get("title", "")
@@ -1222,6 +1250,8 @@ def cheapest_of(items, matches):
             continue
         postage = shipping_cost(item)
         total = float(price["value"]) + (postage or 0.0)
+        if total < floor:
+            continue
         if best is None or total < best["price"]:
             best = {
                 "price": round(total, 2),
