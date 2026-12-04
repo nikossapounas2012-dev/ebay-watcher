@@ -5,8 +5,8 @@
 #     Gold SP: sp + gold | Manga: manga | Super Alt Art: super + alt | Red Super Alt Art: red + super
 #     Wanted Poster: wanted | Full Art: full art | TR: tr / treasure | SEC (the plain secret rare): sec / secret
 #   - English, ungraded copies only: titles saying Japanese, PSA, BGS, CGC, ACE 10, graded... are skipped
-#   - eBay is searched for titles naming a high rarity (alt, SP, SEC, manga...) - every 2 hours from £12,
-#     once a day from £1 (cards cheaper than £12 change price only then)
+#   - eBay is searched for titles naming a high rarity (alt, SP, SEC, manga...) - every 2 hours from £15,
+#     once a day from £1 (cards cheaper than £15 change price only then)
 #   - every line is also on the grading page (grading.py): PSA population, listings, a grading score
 #   - every line is also watched as a PSA 10 copy: number G + the same position (P5 -> G5)
 #     (graded prices come from eBay only; TCGplayer and Cardmarket don't price graded cards)
@@ -384,7 +384,7 @@ Boa Hancock | ST17-004 | SP | 68/24820/722773
 
 # ---- Added 2026-12-04: every other high-rarity card up to and including OP13 (any price) ----
 #   SEC, alt art / parallel, SP, manga, wanted poster and TR versions not already listed above;
-#   cheaper cards (under £12) are only checked once a day.
+#   cheaper cards (under £15) are only checked once a day.
 
 [OP01 Romance Dawn - more high rarity]
 Kin'emon | OP01-040 | Alt Art | 68/3188/454564

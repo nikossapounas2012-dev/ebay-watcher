@@ -116,13 +116,15 @@ FRAZETTA_EXCLUDE_WORDS = {"proxy", "custom", "altered", "signed", "print", "prin
 # every card line (and its PSA 10 copy) is matched by card number from those listings.
 #   - ungraded: only titles naming a high rarity (alt art, SP, SEC, manga...), Japanese and graded left out
 #     by eBay, so the search is small enough to read in full (~7,000 listings over £12 in Dec 2026)
-#   - every check reads ungraded copies from £12; once a day (the "full" check, see grading.py) it reads
+#   - every check reads ungraded copies from £15; once a day (the "full" check, see grading.py) it reads
 #     from £1 and the PSA copies too. The full check also saves listing counts for the grading page.
+#   - Super Alt Art and Gold SP titles also say alt / SP, so "super" and "gold" are not search words
+#     (they would add every Super Rare and ~3,000 listings)
 OP_QUERY = ("(one piece, opcg) (alt, alternate, parallel, aa, sec, secret, sp, special, manga, wanted, "
-            "treasure, tr, full, gold, super) -japanese -japan -jp -jpn -chinese -korean -proxy -lot -bundle "
+            "treasure, tr, full) -japanese -japan -jp -jpn -chinese -korean -proxy -lot -bundle "
             "-psa -bgs -cgc -graded -slab -beckett")
-OP_PRICE_BANDS = [(12, None)]                     # £ from..to, every check
-OP_FULL_PRICE_BANDS = [(1, 12), (12, None)]       # once a day
+OP_PRICE_BANDS = [(15, 40), (40, None)]                 # £ from..to, every check (~7,500 listings)
+OP_FULL_PRICE_BANDS = [(1, 15)] + OP_PRICE_BANDS        # once a day (~6,700 more)
 OP_GRADED_QUERY = "(one piece, opcg) psa -japanese -japan -jp -jpn -chinese -korean -proxy -lot -bundle"
 OP_MAX_RESULTS = 9800                 # per band: eBay returns at most 10,000 (the log says if one is cut off)
 OP_BOX_QUERY = "(one piece, opcg) booster (box, display)"
@@ -970,6 +972,24 @@ def frazetta_results(entries, pool):
     return [results[e["key"]] for e in entries]
 
 
+def ebay_calls_left():
+    """eBay's own count of Browse API calls left today (this lookup is not counted)."""
+    try:
+        url = ("https://api.ebay.com/developer/analytics/v1_beta/rate_limit/?"
+               + urllib.parse.urlencode({"api_context": "buy", "api_name": "browse"}))
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {get_token()}"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            body = json.load(r)
+        for limit in body.get("rateLimits", []):
+            for res in limit.get("resources", []):
+                for rate in res.get("rates", []):
+                    if rate.get("limit"):
+                        return f"{rate.get('remaining')} of {rate['limit']} ({res.get('name')}, resets {rate.get('reset')})"
+    except Exception as e:
+        return f"unknown ({e})"
+    return "unknown"
+
+
 def paged(query, cap, **kw):
     """Every result of one search, page by page (up to cap)."""
     items, offset = [], 0
@@ -1604,6 +1624,8 @@ def run_pass(state):
         except Exception as e:     # reference prices are extra - never stop the eBay check
             log(f"references: failed - {e}")
 
+    log(f"eBay calls left today: {ebay_calls_left()}")
+
     if full:
         try:       # after references, so today's TCGplayer prices are in
             grading.update(load_all(), POOLS, DATA_DIR, log, sys.modules[__name__])
@@ -1650,6 +1672,7 @@ def main():
                 f"PSA 10 {sum(1 for c in g if c['psa10']['listed'])}, PSA 9 {sum(1 for c in g if c['psa9']['listed'])}; "
                 f"listings raw {sum(c['raw']['listed'] or 0 for c in g)}, PSA 10 "
                 f"{sum(c['psa10']['listed'] or 0 for c in g)}, PSA 9 {sum(c['psa9']['listed'] or 0 for c in g)}")
+        log(f"eBay calls left today: {ebay_calls_left()}")
         priced = sum(1 for e in entries if e["kind"] == "opcard" and found[e["key"]][0])
         log(f"One Piece lines with a price: {priced} of {sum(1 for e in entries if e['kind'] == 'opcard')}")
         return
