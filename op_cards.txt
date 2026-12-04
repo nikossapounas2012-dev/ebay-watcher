@@ -3,8 +3,11 @@
 #   - a listing counts if its title has the card number (OP05-119, OP05 119...) and the version's words:
 #     Alt Art: alt / alternate / aa / parallel | SP: sp / special
 #     Gold SP: sp + gold | Manga: manga | Super Alt Art: super + alt | Red Super Alt Art: red + super
-#     Wanted Poster: wanted | Full Art: full art | TR: tr / treasure
-#   - English, ungraded copies only: titles saying Japanese, PSA, BGS, CGC, graded... are skipped
+#     Wanted Poster: wanted | Full Art: full art | TR: tr / treasure | SEC (the plain secret rare): sec / secret
+#   - English, ungraded copies only: titles saying Japanese, PSA, BGS, CGC, ACE 10, graded... are skipped
+#   - eBay is searched for titles naming a high rarity (alt, SP, SEC, manga...) - every 2 hours from £12,
+#     once a day from £1 (cards cheaper than £12 change price only then)
+#   - every line is also on the grading page (grading.py): PSA population, listings, a grading score
 #   - every line is also watched as a PSA 10 copy: number G + the same position (P5 -> G5)
 #     (graded prices come from eBay only; TCGplayer and Cardmarket don't price graded cards)
 #   - reprints with the same number and version can't be told apart on eBay, so only the dearest is listed
@@ -378,3 +381,494 @@ Perona | OP14-033 | SP | 68/24820/723138
 Gerd | OP17-081 | SP | 68/24820/723146
 Charlotte Pudding | OP17-109 | SP | 68/24820/722775
 Boa Hancock | ST17-004 | SP | 68/24820/722773
+
+# ---- Added 2026-12-04: every other high-rarity card up to and including OP13 (any price) ----
+#   SEC, alt art / parallel, SP, manga, wanted poster and TR versions not already listed above;
+#   cheaper cards (under £12) are only checked once a day.
+
+[OP01 Romance Dawn - more high rarity]
+Kin'emon | OP01-040 | Alt Art | 68/3188/454564
+Eustass"Captain"Kid | OP01-051 | Alt Art | 68/3188/454576
+Crocodile | OP01-067 | Alt Art | 68/3188/454594
+Donquixote Doflamingo | OP01-073 | Alt Art | 68/3188/454603
+Ulti | OP01-093 | Alt Art | 68/3188/454626
+Kaido | OP01-094 | Alt Art | 68/3188/454627
+King | OP01-096 | Alt Art | 68/3188/454630
+Queen | OP01-097 | Alt Art | 68/3188/454632
+Jack | OP01-102 | Alt Art | 68/3188/454638
+Shanks | OP01-120 | Alt Art Manga | 68/3188/454666
+Shanks | OP01-120 | SEC | 68/3188/454664
+Yamato | OP01-121 | SEC | 68/3188/454667
+
+[OP02 Paramount War - more high rarity]
+Edward.Newgate | OP02-004 | Alt Art | 68/17698/485861
+Portgas.D.Ace | OP02-013 | Alt Art Manga | 68/17698/485862
+Masked Deuce | OP02-017 | Alt Art | 68/17698/485864
+Kin'emon | OP02-025 | Alt Art | 68/17698/483629
+Kouzuki Oden | OP02-030 | Alt Art | 68/17698/484627
+Monkey.D.Luffy | OP02-041 | Alt Art | 68/17698/482337
+Emporio.Ivankov | OP02-049 | Alt Art | 68/17698/483949
+Emporio.Ivankov | OP02-051 | Alt Art | 68/17698/485812
+Buggy | OP02-058 | Alt Art | 68/17698/485813
+Magellan | OP02-071 | Alt Art | 68/17698/484134
+Zephyr | OP02-072 | Alt Art | 68/17698/484314
+Little Sadi | OP02-073 | Alt Art | 68/17698/485457
+Magellan | OP02-085 | Alt Art | 68/17698/485459
+Kuzan | OP02-096 | Alt Art | 68/17698/485162
+Sakazuki | OP02-099 | Alt Art | 68/17698/485255
+Borsalino | OP02-114 | Alt Art | 68/17698/485087
+Monkey.D.Garp | OP02-115 | Alt Art | 68/17698/484822
+Uta | OP02-120 | Alt Art | 68/17698/483360
+Uta | OP02-120 | SEC | 68/17698/482718
+Kuzan | OP02-121 | SEC | 68/17698/485397
+
+[OP03 Pillars of Strength - more high rarity]
+Marco | OP03-013 | Alt Art | 68/22890/498597
+Fire Fist | OP03-018 | Alt Art | 68/22890/498784
+Kuro | OP03-021 | Alt Art | 68/22890/498039
+Arlong | OP03-022 | Alt Art | 68/22890/498064
+Gin | OP03-024 | Alt Art | 68/22890/498862
+Krieg | OP03-025 | Alt Art | 68/22890/499029
+Usopp | OP03-041 | Alt Art | 68/22890/499191
+Zeff | OP03-047 | Alt Art | 68/22890/499287
+Iceburg | OP03-058 | Alt Art | 68/22890/498297
+Paulie | OP03-066 | Alt Art | 68/22890/499400
+Rob Lucci | OP03-076 | Alt Art | 68/22890/498486
+Charlotte Linlin | OP03-077 | Alt Art | 68/22890/498482
+Issho | OP03-078 | Alt Art | 68/22890/499498
+Kaku | OP03-080 | Alt Art | 68/22890/500018
+Kalifa | OP03-081 | Alt Art | 68/22890/500020
+Spandam | OP03-086 | Alt Art | 68/22890/500033
+Rob Lucci | OP03-092 | Alt Art | 68/22890/500041
+Charlotte Pudding | OP03-112 | Alt Art | 68/22890/500086
+Charlotte Linlin | OP03-114 | Alt Art | 68/22890/500093
+Sogeking | OP03-122 | Alt Art | 68/22890/500116
+Sogeking | OP03-122 | SEC | 68/22890/501997
+Charlotte Katakuri | OP03-123 | SEC | 68/22890/500120
+
+[OP04 Kingdoms of Intrigue - more high rarity]
+Pell | OP04-013 | Alt Art | 68/23024/512613
+Issho | OP04-020 | Alt Art | 68/23024/510996
+Sugar | OP04-024 | Alt Art | 68/23024/512876
+Diamante | OP04-028 | Alt Art | 68/23024/512961
+Trebol | OP04-030 | Alt Art | 68/23024/513308
+Queen | OP04-040 | Alt Art | 68/23024/511401
+Who's.Who | OP04-051 | Alt Art | 68/23024/514031
+Crocodile | OP04-060 | Alt Art | 68/23024/514248
+Ms. All Sunday | OP04-064 | Alt Art | 68/23024/514246
+Mr.5 | OP04-072 | Alt Art | 68/23024/514254
+Kyros | OP04-082 | Alt Art | 68/23024/514437
+Sabo | OP04-083 | Alt Art | 68/23024/514544
+Monkey.D.Luffy | OP04-090 | Alt Art | 68/23024/515279
+Capone"Gang"Bege | OP04-100 | Alt Art | 68/23024/515281
+Nefeltari Vivi | OP04-118 | Alt Art | 68/23024/515333
+Nefeltari Vivi | OP04-118 | SEC | 68/23024/515312
+Donquixote Rosinante | OP04-119 | Alt Art | 68/23024/515848
+Donquixote Rosinante | OP04-119 | SEC | 68/23024/515594
+
+[OP05 Awakening of the New Era - more high rarity]
+Sabo | OP05-001 | Alt Art | 68/23213/527007
+Donquixote Rosinante | OP05-022 | Alt Art | 68/23213/527010
+Pica | OP05-032 | Alt Art | 68/23213/528578
+Sakazuki | OP05-041 | Alt Art | 68/23213/527011
+Borsalino | OP05-051 | Alt Art | 68/23213/527843
+X.Drake | OP05-055 | Alt Art | 68/23213/528314
+Zoro-Juurou | OP05-067 | Alt Art | 68/23213/527665
+Trafalgar Law | OP05-069 | Alt Art | 68/23213/527662
+Mansherry | OP05-088 | Alt Art | 68/23213/528037
+Rebecca | OP05-091 | Alt Art | 68/23213/528166
+Rob Lucci | OP05-093 | Alt Art | 68/23213/527666
+Enel | OP05-100 | Alt Art | 68/23213/527661
+Gedatsu | OP05-102 | Alt Art | 68/23213/528169
+Kaido | OP05-118 | SEC | 68/23213/527045
+Monkey.D.Luffy | OP05-119 | Alt Art Manga | 68/23213/527026
+Monkey.D.Luffy | OP05-119 | SEC | 68/23213/527024
+
+[OP06 Wings of the Captain - more high rarity]
+Uta | OP06-001 | Alt Art | 68/23272/539285
+Shanks | OP06-007 | Alt Art | 68/23272/539283
+Shuraiya | OP06-009 | Alt Art | 68/23272/539279
+Monkey.D.Luffy | OP06-013 | Alt Art | 68/23272/539278
+Hody Jones | OP06-020 | Alt Art | 68/23272/539768
+Camie | OP06-025 | Alt Art | 68/23272/539789
+Vinsmoke Reiju | OP06-042 | Alt Art | 68/23272/541007
+Aramaki | OP06-043 | Alt Art | 68/23272/541049
+Tashigi | OP06-050 | Alt Art | 68/23272/541051
+Vinsmoke Ichiji | OP06-061 | Alt Art | 68/23272/541069
+Vinsmoke Judge | OP06-062 | Alt Art | 68/23272/541062
+Gecko Moria | OP06-080 | Alt Art | 68/23272/541054
+Absalom | OP06-081 | Alt Art | 68/23272/541058
+Perona | OP06-093 | Alt Art | 68/23272/541060
+O-Nami | OP06-101 | Alt Art | 68/23272/539492
+Kouzuki Momonosuke | OP06-107 | Alt Art | 68/23272/539500
+Roronoa Zoro | OP06-118 | SEC | 68/23272/541661
+Sanji | OP06-119 | Alt Art | 68/23272/541663
+Sanji | OP06-119 | SEC | 68/23272/541662
+
+[ST13 Ultra Deck The Three Brothers - more high rarity]
+Sabo | ST13-001 | Alt Art | 68/23349/543622
+Portgas.D.Ace | ST13-002 | Alt Art | 68/23349/543623
+Monkey.D.Luffy | ST13-003 | Alt Art | 68/23349/543624
+Edward.Newgate | ST13-004 | Alt Art | 68/23349/543625
+Emporio.Ivankov | ST13-005 | Alt Art | 68/23349/543626
+Curly.Dadan | ST13-006 | Alt Art | 68/23349/543627
+Sabo | ST13-007 | Alt Art | 68/23349/543628
+Sabo | ST13-008 | Alt Art | 68/23349/543629
+Shanks | ST13-009 | Alt Art | 68/23349/543630
+Portgas.D.Ace | ST13-010 | Alt Art | 68/23349/543631
+Portgas.D.Ace | ST13-011 | Alt Art | 68/23349/543632
+Makino | ST13-012 | Alt Art | 68/23349/543633
+Monkey.D.Garp | ST13-013 | Alt Art | 68/23349/543634
+Monkey.D.Luffy | ST13-014 | Alt Art | 68/23349/543635
+Monkey.D.Luffy | ST13-015 | Alt Art | 68/23349/543636
+Yamato | ST13-016 | Alt Art | 68/23349/543637
+
+[EB01 Extra Booster Memorial Collection - more high rarity]
+Kid & Killer | EB01-003 | Alt Art | 68/23333/544527
+Cavendish | EB01-012 | Alt Art | 68/23333/544539
+Hannyabal | EB01-021 | Alt Art | 68/23333/544550
+Inazuma | EB01-022 | Alt Art | 68/23333/544552
+Mr. 1 | EB01-027 | Alt Art | 68/23333/544558
+Kalifa | EB01-031 | Alt Art | 68/23333/544563
+Ms. Wednesday | EB01-034 | Alt Art | 68/23333/544567
+Kyros | EB01-040 | Alt Art | 68/23333/544574
+Brook | EB01-046 | Alt Art | 68/23333/544581
+T-Bone | EB01-049 | Alt Art | 68/23333/544586
+Viola | EB01-052 | Alt Art | 68/23333/544590
+Charlotte Flampe | EB01-056 | Alt Art | 68/23333/544595
+Shirahoshi | EB01-057 | Alt Art | 68/23333/544597
+Mr.2.Bon.Kurei | EB01-061 | Alt Art | 68/23333/544602
+
+[OP07 500 Years in the Future - more high rarity]
+Issho | OP03-078 | SP | 68/23387/545925
+Monkey.D.Dragon | OP07-001 | Alt Art | 68/23387/545779
+Carina | OP07-005 | Alt Art | 68/23387/545784
+Monkey.D.Dragon | OP07-015 | Alt Art | 68/23387/545795
+Jewelry Bonney | OP07-019 | Alt Art | 68/23387/545800
+Otama | OP07-022 | Alt Art | 68/23387/545804
+Jewelry Bonney | OP07-026 | Alt Art | 68/23387/545809
+Basil Hawkins | OP07-029 | Alt Art | 68/23387/545813
+Jinbe | OP07-045 | Alt Art | 68/23387/545831
+Sengoku | OP07-046 | Alt Art | 68/23387/545833
+Trafalgar Law | OP07-047 | Alt Art | 68/23387/545835
+Boa Hancock | OP07-051 | Alt Art Manga | 68/23387/545841
+Foxy | OP07-059 | Alt Art | 68/23387/545850
+Sanji | OP07-064 | Alt Art | 68/23387/545856
+Foxy | OP07-071 | Alt Art | 68/23387/545864
+Porche | OP07-072 | Alt Art | 68/23387/545866
+Rob Lucci | OP07-079 | Alt Art | 68/23387/545874
+Stussy | OP07-085 | Alt Art | 68/23387/545881
+Vegapunk | OP07-097 | Alt Art | 68/23387/545894
+Franky | OP07-107 | Alt Art | 68/23387/545905
+Monkey.D.Luffy | OP07-109 | Alt Art | 68/23387/545908
+Lilith | OP07-111 | Alt Art | 68/23387/545911
+Sabo | OP07-118 | Alt Art | 68/23387/545919
+Sabo | OP07-118 | SEC | 68/23387/545918
+Portgas.D.Ace | OP07-119 | Alt Art | 68/23387/545921
+Portgas.D.Ace | OP07-119 | SEC | 68/23387/545920
+
+[OP08 Two Legends - more high rarity]
+Marco | OP08-002 | Alt Art | 68/23462/558024
+Tony Tony.Chopper | OP08-007 | Alt Art | 68/23462/558030
+Dr.Kureha | OP08-015 | Alt Art | 68/23462/558039
+Carrot | OP08-021 | Alt Art | 68/23462/558046
+Carrot | OP08-023 | Alt Art | 68/23462/558049
+Pedro | OP08-030 | Alt Art | 68/23462/558057
+Edward.Newgate | OP08-043 | Alt Art | 68/23462/558071
+Portgas.D.Ace | OP08-052 | Alt Art | 68/23462/558081
+King | OP08-057 | Alt Art | 68/23462/558087
+Charlotte Pudding | OP08-067 | Alt Art | 68/23462/558099
+Charlotte Linlin | OP08-069 | Alt Art | 68/23462/558102
+Black Maria | OP08-074 | Alt Art | 68/23462/558108
+Kaido | OP08-079 | Alt Art | 68/23462/558114
+Queen | OP08-080 | Alt Art | 68/23462/558116
+Jack | OP08-084 | Alt Art | 68/23462/558121
+Kalgara | OP08-098 | Alt Art | 68/23462/558136
+Jewelry Bonney | OP08-105 | Alt Art | 68/23462/558144
+Nami | OP08-106 | Alt Art | 68/23462/558146
+Wyper | OP08-110 | Alt Art | 68/23462/558151
+S-Snake | OP08-112 | Alt Art | 68/23462/558154
+Silvers Rayleigh | OP08-118 | Alt Art Manga | 68/23462/558162
+Silvers Rayleigh | OP08-118 | SEC | 68/23462/558160
+Kaido & Linlin | OP08-119 | Alt Art | 68/23462/558164
+Kaido & Linlin | OP08-119 | SEC | 68/23462/558163
+Queen | ST04-005 | SP | 68/23462/558167
+
+[PRB01 Premium Booster -The Best- - more high rarity]
+Otama | OP01-006 | Alt Art | 68/23496/586187
+Izo | OP01-033 | Alt Art | 68/23496/593285
+Kouzuki Momonosuke | OP01-041 | Alt Art | 68/23496/586591
+Portgas.D.Ace | OP02-013 | Manga | 68/23496/587709
+Marco | OP02-018 | Alt Art | 68/23496/586184
+Judgment of Hell | OP02-089 | Alt Art | 68/23496/587189
+Kuzan | OP02-121 | Alt Art | 68/23496/593303
+Izo | OP03-003 | Alt Art | 68/23496/586186
+Sanji's Pilaf | OP03-056 | Alt Art | 68/23496/593307
+Three Thousand Worlds | OP03-057 | Alt Art | 68/23496/586598
+Brannew | OP03-089 | Alt Art | 68/23496/593315
+Charlotte Cracker | OP03-108 | Alt Art | 68/23496/586594
+Charlotte Smoothie | OP03-110 | Alt Art | 68/23496/586596
+Charlotte Perospero | OP03-113 | Alt Art | 68/23496/586597
+Donquixote Doflamingo | OP04-031 | Alt Art | 68/23496/586897
+Kaido | OP04-044 | Alt Art | 68/23496/586544
+Gum-Gum Red Roc | OP04-056 | Alt Art | 68/23496/586197
+Bartolomeo | OP04-089 | Alt Art | 68/23496/586602
+Sanji | OP04-104 | Alt Art | 68/23496/586551
+Koala | OP05-006 | Alt Art | 68/23496/586189
+Sabo | OP05-007 | Alt Art | 68/23496/586190
+Belo Betty | OP05-015 | Alt Art | 68/23496/586193
+Baby 5 | OP05-034 | Alt Art | 68/23496/593437
+Ulti | OP05-043 | Alt Art | 68/23496/586545
+Hound Blaze | OP05-057 | Alt Art | 68/23496/586600
+Eustass"Captain"Kid | OP05-074 | Alt Art | 68/23496/586959
+One-Legged Toy Soldier | OP05-081 | Alt Art | 68/23496/593470
+Satori | OP05-105 | Alt Art | 68/23496/586804
+Two-Hundred Million Volts Amaru | OP05-115 | Alt Art | 68/23496/586806
+Upper Yard | OP05-117 | Alt Art | 68/23496/593479
+Kaido | OP05-118 | Alt Art | 68/23496/593480
+Arlong | OP06-023 | Alt Art | 68/23496/593486
+Hody Jones | OP06-035 | Alt Art | 68/23496/593488
+Ryuma | OP06-036 | Alt Art | 68/23496/593490
+Vinsmoke Niji | OP06-065 | Alt Art | 68/23496/593508
+Vinsmoke Yonji | OP06-067 | Alt Art | 68/23496/587236
+Vinsmoke Reiju | OP06-069 | Alt Art | 68/23496/587574
+Kingdom of GERMA | OP06-079 | Alt Art | 68/23496/593561
+Gecko Moria | OP06-086 | Alt Art | 68/23496/586593
+Capone"Gang"Bege | ST02-004 | Alt Art | 68/23496/593579
+Kaido | ST04-003 | Alt Art | 68/23496/586961
+
+[OP09 Emperors in the New World - more high rarity]
+Shanks | OP09-001 | Alt Art | 68/23589/596920
+Uta | OP09-002 | Alt Art | 68/23589/596922
+Shanks | OP09-004 | Alt Art | 68/23589/596926
+Benn.Beckman | OP09-009 | Alt Art | 68/23589/596933
+Lim | OP09-022 | Alt Art | 68/23589/596947
+Adio | OP09-023 | Alt Art | 68/23589/596949
+Perona | OP09-034 | Alt Art | 68/23589/596961
+Lim | OP09-037 | Alt Art | 68/23589/596965
+Crocodile | OP09-046 | Alt Art | 68/23589/596976
+Dracule Mihawk | OP09-048 | Alt Art | 68/23589/596979
+Nami | OP09-050 | Alt Art | 68/23589/596982
+Buggy | OP09-051 | Alt Art | 68/23589/596985
+Sanji | OP09-065 | Alt Art | 68/23589/597003
+Trafalgar Law | OP09-069 | Alt Art | 68/23589/597008
+Franky | OP09-072 | Alt Art | 68/23589/597012
+Marshall.D.Teach | OP09-081 | Alt Art | 68/23589/597022
+Marshall.D.Teach | OP09-093 | Alt Art | 68/23589/597036
+Koala | OP09-103 | Alt Art | 68/23589/597048
+Nico Robin | OP09-107 | Alt Art | 68/23589/597053
+Gol.D.Roger | OP09-118 | Manga | 68/23589/597065
+Gol.D.Roger | OP09-118 | SEC | 68/23589/597064
+Monkey.D.Luffy | OP09-119 | Alt Art | 68/23589/597069
+Monkey.D.Luffy | OP09-119 | Manga | 68/23589/597068
+Monkey.D.Luffy | OP09-119 | SEC | 68/23589/597067
+Zoro-Juurou | ST18-004 | TR | 68/23589/600658
+
+[ST21 Starter Deck 21 EX Gear 5 - more high rarity]
+Usopp | ST21-002 | Alt Art | 68/23991/615567
+Sanji | ST21-003 | Alt Art | 68/23991/615569
+Jewelry Bonney | ST21-004 | Alt Art | 68/23991/615571
+Jinbe | ST21-005 | Alt Art | 68/23991/615573
+Stussy | ST21-006 | Alt Art | 68/23991/615575
+Sentomaru | ST21-007 | Alt Art | 68/23991/615577
+Tony Tony.Chopper | ST21-008 | Alt Art | 68/23991/615579
+Nami | ST21-009 | Alt Art | 68/23991/615581
+Nico Robin | ST21-010 | Alt Art | 68/23991/615583
+Franky | ST21-011 | Alt Art | 68/23991/615585
+Brook | ST21-012 | Alt Art | 68/23991/615587
+Vegapunk | ST21-013 | Alt Art | 68/23991/615589
+Monkey.D.Luffy | ST21-014 | Alt Art | 68/23991/615591
+Roronoa Zoro | ST21-015 | Alt Art | 68/23991/615593
+
+[OP10 Royal Blood - more high rarity]
+Urouge | OP07-021 | SP | 68/23766/617029
+Smoker | OP10-001 | Alt Art | 68/23766/617031
+Caesar Clown | OP10-002 | Alt Art | 68/23766/617033
+Sugar | OP10-003 | Alt Art | 68/23766/617035
+Sanji | OP10-005 | Alt Art | 68/23766/617038
+Monet | OP10-016 | Alt Art | 68/23766/617050
+Smoker | OP10-030 | Alt Art | 68/23766/617067
+Tashigi | OP10-032 | Alt Art | 68/23766/617070
+Lim | OP10-037 | Alt Art | 68/23766/617076
+Usopp | OP10-042 | Alt Art | 68/23766/617082
+Cavendish | OP10-045 | Alt Art | 68/23766/617086
+Kyros | OP10-046 | Alt Art | 68/23766/617088
+Rebecca | OP10-058 | Alt Art | 68/23766/617101
+Senor Pink | OP10-067 | Alt Art | 68/23766/617111
+Donquixote Doflamingo | OP10-071 | Alt Art | 68/23766/617116
+Donquixote Rosinante | OP10-072 | Alt Art | 68/23766/617118
+Kuzan | OP10-082 | Alt Art | 68/23766/617129
+Franky | OP10-090 | Alt Art | 68/23766/617138
+Eustass"Captain"Kid | OP10-099 | Alt Art | 68/23766/617148
+Monkey.D.Luffy | OP10-111 | Alt Art | 68/23766/617161
+Eustass"Captain"Kid | OP10-112 | Alt Art | 68/23766/617163
+Monkey.D.Luffy | OP10-118 | Alt Art | 68/23766/617170
+Monkey.D.Luffy | OP10-118 | SEC | 68/23766/617169
+Trafalgar Law | OP10-119 | Alt Art | 68/23766/617172
+Trafalgar Law | OP10-119 | SEC | 68/23766/617171
+
+[EB02 Extra Booster Anime 25th Collection - more high rarity]
+Kouzuki Oden | EB01-001 | SP | 68/23834/629086
+Tony Tony.Chopper | EB02-003 | Alt Art | 68/23834/629092
+Yamato | EB02-006 | Alt Art | 68/23834/629096
+Arlong | EB02-011 | Alt Art | 68/23834/629103
+Jewelry Bonney | EB02-015 | Alt Art | 68/23834/629108
+Usopp | EB02-022 | Alt Art | 68/23834/629117
+Nefeltari Vivi | EB02-026 | Alt Art | 68/23834/629122
+Nico Robin | EB02-036 | Alt Art | 68/23834/629134
+Sengoku | EB02-044 | Alt Art | 68/23834/629143
+Trafalgar Law | EB02-045 | Alt Art | 68/23834/629145
+Brook | EB02-048 | Alt Art | 68/23834/629149
+Enel | EB02-052 | Alt Art | 68/23834/629154
+Sanji | EB02-054 | Alt Art | 68/23834/629157
+Vegapunk | EB02-056 | Alt Art | 68/23834/629160
+Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167
+Monkey.D.Luffy | EB02-061 | SEC | 68/23834/629165
+Uta | OP06-001 | SP | 68/23834/629173
+Gecko Moria | OP06-080 | SP | 68/23834/629178
+Vegapunk | OP07-097 | SP | 68/23834/629184
+King | OP08-057 | SP | 68/23834/629188
+Charlotte Pudding | OP08-058 | SP | 68/23834/629189
+
+[OP11 A Fist of Divine Speed - more high rarity]
+Lucky.Roux | OP09-015 | TR | 68/24241/632773
+Koby | OP11-001 | Alt Art | 68/24241/632356
+Kujyaku | OP11-004 | Alt Art | 68/24241/632360
+Doll | OP11-008 | Alt Art | 68/24241/632365
+Hibari | OP11-010 | Alt Art | 68/24241/632368
+Honesty Impact | OP11-018 | Alt Art | 68/24241/632377
+Jinbe | OP11-021 | Alt Art | 68/24241/632381
+Arlong | OP11-023 | Alt Art | 68/24241/632385
+Jinbe | OP11-031 | Alt Art | 68/24241/632394
+Vinsmoke Reiju | OP11-047 | Alt Art | 68/24241/632413
+Sanji | OP11-051 | Alt Art | 68/24241/632418
+Nami | OP11-054 | Alt Art | 68/24241/632422
+Charlotte Katakuri | OP11-062 | Alt Art | 68/24241/632431
+Charlotte Katakuri | OP11-067 | Alt Art | 68/24241/632437
+Charlotte Pudding | OP11-070 | Alt Art | 68/24241/632441
+Charlotte Linlin | OP11-073 | Alt Art | 68/24241/632445
+Kuzan | OP11-084 | Alt Art | 68/24241/632458
+Helmeppo | OP11-092 | Alt Art | 68/24241/632467
+Monkey.D.Garp | OP11-095 | Alt Art | 68/24241/632471
+Capone"Gang"Bege | OP11-101 | Alt Art | 68/24241/632478
+Zeus | OP11-106 | Alt Art | 68/24241/632484
+Monkey.D.Luffy | OP11-118 | Alt Art | 68/24241/632498
+Monkey.D.Luffy | OP11-118 | SEC | 68/24241/632497
+Koby | OP11-119 | Alt Art | 68/24241/632501
+Koby | OP11-119 | SEC | 68/24241/632500
+
+[OP12 Legacy of the Master - more high rarity]
+Yasopp | OP09-013 | SP | 68/24302/646563
+Lim | OP09-037 | SP | 68/24302/646564
+Marshall.D.Teach | OP09-093 | SP | 68/24302/646572
+Vinsmoke Sanji | OP10-063 | TR | 68/24302/644882
+Silvers Rayleigh | OP12-001 | Alt Art | 68/24302/643724
+Shanks | OP12-008 | Alt Art | 68/24302/643733
+Boa Hancock | OP12-014 | Alt Art | 68/24302/643740
+Monkey.D.Luffy | OP12-015 | Alt Art | 68/24302/643742
+Dracule Mihawk | OP12-030 | Alt Art | 68/24302/643759
+Tashigi | OP12-031 | Alt Art | 68/24302/643761
+Kuzan | OP12-040 | Alt Art | 68/24302/643773
+Sanji | OP12-041 | Alt Art | 68/24302/643775
+Kuzan | OP12-043 | Alt Art | 68/24302/643778
+Monkey.D.Garp | OP12-056 | Alt Art | 68/24302/643792
+Donquixote Rosinante | OP12-061 | Alt Art | 68/24302/643799
+Vinsmoke Reiju | OP12-063 | Alt Art | 68/24302/643802
+Sanji | OP12-070 | Alt Art | 68/24302/643810
+Trafalgar Law | OP12-073 | Alt Art | 68/24302/643814
+Koala | OP12-081 | Alt Art | 68/24302/643823
+Koala | OP12-086 | Alt Art | 68/24302/643829
+Nico Robin | OP12-087 | Alt Art | 68/24302/643831
+Monkey.D.Dragon | OP12-094 | Alt Art | 68/24302/643839
+Shirahoshi | OP12-102 | Alt Art | 68/24302/643848
+Donquixote Rosinante | OP12-108 | Alt Art | 68/24302/643855
+Jewelry Bonney | OP12-118 | Alt Art | 68/24302/643866
+Jewelry Bonney | OP12-118 | SEC | 68/24302/643865
+Bartholomew Kuma | OP12-119 | Alt Art | 68/24302/643869
+Bartholomew Kuma | OP12-119 | SEC | 68/24302/643868
+
+[ST22 Starter Deck 22 Ace & Newgate - more high rarity]
+Ace & Newgate | ST22-001 | Alt Art | 68/24304/647684
+Izo | ST22-002 | Alt Art | 68/24304/647686
+Edward.Newgate | ST22-003 | Alt Art | 68/24304/647688
+Elmy | ST22-004 | Alt Art | 68/24304/647690
+Kouzuki Oden | ST22-005 | Alt Art | 68/24304/647692
+Jozu | ST22-006 | Alt Art | 68/24304/647694
+Squard | ST22-007 | Alt Art | 68/24304/647696
+Decalvan Brothers | ST22-008 | Alt Art | 68/24304/647698
+Vista | ST22-009 | Alt Art | 68/24304/647700
+Portgas.D.Ace | ST22-010 | Alt Art | 68/24304/647702
+Whitey Bay | ST22-011 | Alt Art | 68/24304/647704
+Marco | ST22-012 | Alt Art | 68/24304/647706
+LittleOars Jr. | ST22-013 | Alt Art | 68/24304/647708
+A.O. | ST22-014 | Alt Art | 68/24304/647710
+
+[PRB02 Premium Booster -The Best- Vol. 2 - more high rarity]
+Scratchmen Apoo | EB01-015 | Alt Art | 68/24305/653917
+Finger Pistol | EB01-051 | Alt Art | 68/24305/655992
+Gum-Gum Rain | OP02-068 | Alt Art | 68/24305/656006
+Gum-Gum Jet Gatling | OP03-072 | Alt Art | 68/24305/656019
+Bad Manners Kick Course | OP04-016 | Alt Art | 68/24305/656022
+Donquixote Rosinante | OP05-030 | Alt Art | 68/24305/654096
+Mary Geoise | OP05-097 | Alt Art | 68/24305/656105
+Gravity Blade Raging Tiger | OP06-058 | Alt Art | 68/24305/656130
+You're the One Who Should Disappear | OP06-115 | Alt Art | 68/24305/656158
+Urouge | OP07-021 | Alt Art | 68/24305/653918
+Crocodile | OP07-040 | Alt Art | 68/24305/656200
+Limejuice | OP09-014 | Alt Art | 68/24305/656038
+Mr.3 | OP09-056 | Alt Art | 68/24305/654097
+Tony Tony.Chopper | OP10-011 | Alt Art | 68/24305/654102
+Roronoa Zoro | OP10-095 | Alt Art | 68/24305/654022
+Basil Hawkins | OP10-109 | Alt Art | 68/24305/654093
+X.Drake | OP10-114 | Alt Art | 68/24305/656151
+Jinbe | P-063 | Alt Art | 68/24305/654101
+Koby | PRB02-001 | Alt Art | 68/24305/653429
+Trafalgar Law | PRB02-002 | Alt Art | 68/24305/653423
+Jewelry Bonney | PRB02-004 | Alt Art | 68/24305/653264
+Monkey.D.Luffy | PRB02-005 | Alt Art | 68/24305/653266
+Roronoa Zoro | PRB02-006 | Alt Art | 68/24305/653431
+Jinbe | PRB02-007 | Alt Art | 68/24305/653603
+Mr.3 | PRB02-009 | Alt Art | 68/24305/653398
+Charlotte Pudding | PRB02-010 | Alt Art | 68/24305/653536
+Donquixote Doflamingo | PRB02-011 | Alt Art | 68/24305/653544
+Nami | PRB02-012 | Alt Art | 68/24305/653393
+Gecko Moria | PRB02-013 | Alt Art | 68/24305/653843
+Sabo | PRB02-014 | Alt Art | 68/24305/653841
+Shiryu | PRB02-015 | Alt Art | 68/24305/653404
+Otama | PRB02-016 | Alt Art | 68/24305/653401
+Portgas.D.Ace | PRB02-018 | Alt Art | 68/24305/653860
+Edward.Newgate | ST15-002 | Alt Art | 68/24305/653838
+Trafalgar Law | ST17-002 | Alt Art | 68/24305/653914
+Uso-Hachi | ST18-001 | Alt Art | 68/24305/656031
+
+[OP13 Carrying On His Will - more high rarity]
+Shanks | OP09-004 | SP | 68/24303/657443
+Gol.D.Roger | OP09-118 | SP | 68/24303/657446
+Monkey.D.Luffy | OP11-058 | TR | 68/24303/659982
+Portgas.D.Ace | OP13-002 | Alt Art | 68/24303/657253
+Gol.D.Roger | OP13-003 | Alt Art | 68/24303/657255
+Sabo | OP13-004 | Alt Art | 68/24303/657257
+Ace & Sabo & Luffy | OP13-007 | Alt Art | 68/24303/657261
+Monkey.D.Garp | OP13-016 | Alt Art | 68/24303/657271
+Uta | OP13-023 | Alt Art | 68/24303/657279
+Sanji | OP13-027 | Alt Art | 68/24303/657284
+Shanks | OP13-028 | Alt Art | 68/24303/657286
+Edward.Newgate | OP13-042 | Alt Art | 68/24303/657301
+Boa Hancock | OP13-051 | Alt Art | 68/24303/657311
+Yamato | OP13-054 | Alt Art | 68/24303/657315
+Gol.D.Roger | OP13-064 | Alt Art | 68/24303/657326
+Shanks | OP13-065 | Alt Art | 68/24303/657328
+Silvers Rayleigh | OP13-066 | Alt Art | 68/24303/657330
+Imu | OP13-079 | Alt Art | 68/24303/657345
+Five Elders | OP13-082 | Alt Art | 68/24303/657351
+Jewelry Bonney | OP13-100 | Alt Art | 68/24303/657378
+Jewelry Bonney | OP13-108 | Alt Art | 68/24303/657387
+Stussy | OP13-110 | Alt Art | 68/24303/657390
+Lilith | OP13-113 | Alt Art | 68/24303/657394
+S-Snake | OP13-114 | Alt Art | 68/24303/657396
+Monkey.D.Luffy | OP13-118 | SEC | 68/24303/657400
+Portgas.D.Ace | OP13-119 | Alt Art | 68/24303/657408
+Portgas.D.Ace | OP13-119 | Red Super Alt Art | 68/24303/657406
+Portgas.D.Ace | OP13-119 | SEC | 68/24303/657405
+Sabo | OP13-120 | Alt Art | 68/24303/657413
+Sabo | OP13-120 | SEC | 68/24303/657410

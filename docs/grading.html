@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading scores</title>
+<meta name="description" content="Which One Piece and Riftbound cards are worth sending to PSA: gem rate, expected profit, sell-through.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12 5 8l3 2 7-7' fill='none' stroke='%232f6fdb' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #16191d; --muted: #646b75; --faint: #9aa1ab;
+  --border: #e3e6ea; --hover: #f0f3f7; --line: #2f6fdb; --low: #16884a; --low-bg: #e3f4ea;
+  --now: #c05a00; --up: #c62f2f; --focus: #2f6fdb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317; --panel: #1a1d22; --text: #e8eaed; --muted: #a0a6b0; --faint: #6c737d;
+    --border: #2c3037; --hover: #22262c; --line: #6b9ff5; --low: #4cc584; --low-bg: #193326;
+    --now: #f29a45; --up: #f07070; --focus: #6b9ff5;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; max-width: 70ch; }
+a { color: var(--line); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 10px; margin: 0 0 16px; }
+.tabs button { font: inherit; font-weight: 600; font-size: 14px; color: var(--muted); background: none; border: 0;
+  border-radius: 7px; padding: 7px 14px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--line); color: #fff; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 16px; }
+.stat b { display: block; font-size: 20px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+.controls input[type=search] { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; min-height: 38px; flex: 1 1 260px; min-width: 0; }
+.controls label { color: var(--muted); font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+details.box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin: 0 0 12px; }
+details.box > summary { cursor: pointer; padding: 10px 16px; font-weight: 600; font-size: 14px; }
+details.box .in { padding: 0 16px 16px; font-size: 14px; }
+.settings { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 20px; }
+.settings label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+.settings input { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 8px; width: 100%; }
+.settings h3 { grid-column: 1 / -1; margin: 8px 0 0; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+button.plain { font: inherit; font-size: 13px; color: var(--line); background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.how p, .how li { color: var(--muted); max-width: 80ch; }
+.how code { color: var(--text); }
+.tbl { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: auto; max-height: 78vh; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 7px 10px; border-top: 1px solid var(--border); text-align: right; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--panel); color: var(--muted); font-weight: 500; border-top: 0;
+  box-shadow: inset 0 -1px var(--border); cursor: pointer; user-select: none; z-index: 1; }
+th[aria-sort] { color: var(--text); }
+th[aria-sort="descending"]::after { content: " ↓"; } th[aria-sort="ascending"]::after { content: " ↑"; }
+th.l, td.l { text-align: left; }
+td.card { white-space: normal; min-width: 220px; }
+td.card b { display: block; font-weight: 600; }
+td.card small { color: var(--muted); }
+tr:hover td { background: var(--hover); }
+.score { display: inline-block; min-width: 40px; text-align: center; font-weight: 700; border-radius: 6px; padding: 2px 6px; }
+.pos { color: var(--low); } .neg { color: var(--up); }
+.na { color: var(--faint); }
+.need { color: var(--faint); font-size: 12px; }
+.msg { padding: 32px 16px; text-align: center; color: var(--muted); }
+.foot { color: var(--faint); font-size: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Grading scores</h1>
+  <p class="sub">Is a raw copy worth sending to PSA? Expected profit from PSA's gem rate and UK eBay slab prices,
+    with how fast copies sell and how quickly PSA 10s are appearing. Updated once a day.
+    <a href="./">← Price charts</a></p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-game="onepiece">One Piece</button>
+    <button role="tab" data-game="riftbound">Riftbound overnumbered</button>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search card, number or set (OP05, P12…)" aria-label="Search">
+    <label><input type="checkbox" id="scored" checked> Only cards with a score</label>
+    <label id="laterBox"><input type="checkbox" id="later"> Include OP14 and later</label>
+  </div>
+
+  <details class="box">
+    <summary>Costs and weights</summary>
+    <div class="in">
+      <div class="settings" id="settings"></div>
+      <p><button class="plain" id="reset">Back to the defaults</button></p>
+    </div>
+  </details>
+
+  <details class="box how">
+    <summary>How the numbers are worked out</summary>
+    <div class="in">
+      <ul>
+        <li><b>Raw</b>: what a raw copy costs, the cheapest UK eBay listing (postage included), or the TCGplayer
+          market price if none is listed.</li>
+        <li><b>PSA 10 / PSA 9</b>: the cheapest UK eBay listing, less the "slabs sell under the cheapest listing"
+          discount. eBay doesn't share sold prices, so these are asking prices. No PSA 9 listed: a 9 is taken as worth
+          the raw price.</li>
+        <li><b>Gem rate</b> = PSA 10s ÷ all copies PSA has graded (PSA's population report).</li>
+        <li><b>EV</b> (expected profit per card) = (gem × PSA 10 + (1 − gem) × PSA 9) × (1 − selling fee) − raw − costs.
+          Costs = grading fee × (1 + VAT) + postage. Treating every non-10 as a 9 keeps it on the safe side… unless
+          most of them come back 8s.</li>
+        <li><b>ROI</b> = EV ÷ (raw + costs). <b>Mult</b> = PSA 10 ÷ raw.</li>
+        <li><b>Sold/30d</b>: listings that were there one day and gone the next, over the last 30 days (scaled up
+          while there is less than 30 days of data; shown after a week). Some were only taken down, and a listing
+          with several copies counts once, so it's a guide. <b>STR</b> (sell-through) = sold ÷ listed now; above 0.5
+          is healthy, under 0.1 means a long wait to sell.</li>
+        <li><b>Pop growth</b>: how much the PSA 10 population grew, scaled to 90 days (after 2 weeks of data).</li>
+        <li><b>Trend</b>: TCGplayer's 30-day average against its 90-day average (rising = above 0%).</li>
+        <li><b>Score</b> (0–100) = 100 × (ROI weight × rank(ROI) + STR weight × rank(STR) + Mult weight × rank(Mult)
+          + Pop weight × (1 − rank(PSA 10s)) + Growth weight × (1 − rank(Pop growth))). rank is Excel's PERCENTRANK.INC
+          within the game shown, so a score compares cards on this list, not with any fixed standard. A missing number
+          counts as the middle (0.5). Only cards with a gem rate and a PSA 10 price get a score.</li>
+        <li>PSA numbers come from PSA's public API, a few new cards a day, each refreshed about weekly. A card is
+          found through the certificate number of a slab listed on eBay, so cards with no UK PSA listing have none
+          yet. Not counted: CGC, BGS and ACE populations, raw condition, reprint risk.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="tbl" id="tbl"><div class="msg">Loading…</div></div>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+const REPO = "nikossapounas2012-dev/ebay-watcher";
+const URL_DATA = `https://raw.githubusercontent.com/${REPO}/data/grading.json`;
+const STORE = "grading-settings-v1";
+const FIELDS = [   // [key, label, step, as percent]
+  ["grading_fee", "Grading fee (£ per card)", 1, false], ["postage", "Postage + insurance (£ per card)", 0.5, false],
+  ["vat", "VAT / duty on return (% of grading fee)", 1, true], ["sell_fee", "Selling fee (% of the sale)", 0.5, true],
+  ["ask_discount", "Slabs sell under the cheapest listing by (%)", 1, true],
+];
+const WEIGHTS = [["roi", "ROI"], ["str", "Sell-through (STR)"], ["mult", "Multiplier"],
+                 ["pop", "PSA 10 scarcity (low pop)"], ["growth", "Slow pop growth"]];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const na = '<span class="na">–</span>';
+const gbp = (n, dp = 0) => n == null ? na : "£" + n.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const pct = (n, signed) => n == null ? na : (signed && n > 0 ? "+" : "") + Math.round(n * 100) + "%";
+const sign = (n) => n == null ? "" : n > 0 ? "pos" : n < 0 ? "neg" : "";
+
+let data = null, defaults = null, settings = null;
+let game = ["onepiece", "riftbound"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "onepiece";
+let sortKey = "score", sortDir = -1;
+
+// ---- the same formulas as grading.py ----
+function metrics(c, s) {
+  const m = {};
+  const raw = c.raw.low ?? c.tcg;
+  const g10 = c.psa10.low != null ? c.psa10.low * (1 - s.ask_discount) : null;
+  const g9 = c.psa9.low != null ? c.psa9.low * (1 - s.ask_discount) : raw;
+  const cost = s.grading_fee * (1 + s.vat) + s.postage;
+  const pop = c.pop || {};
+  m.gem = pop.total ? pop.g10 / pop.total : null;
+  if (raw && g10 && m.gem != null) {
+    m.ev = (m.gem * g10 + (1 - m.gem) * g9) * (1 - s.sell_fee) - raw - cost;
+    m.roi = m.ev / (raw + cost);
+  } else { m.ev = m.roi = null; }
+  m.raw = raw;
+  m.mult = raw && g10 ? g10 / raw : null;
+  m.str = c.raw.sold30 != null && c.raw.listed ? c.raw.sold30 / c.raw.listed : null;
+  m.str10 = c.psa10.sold30 != null && c.psa10.listed ? c.psa10.sold30 / c.psa10.listed : null;
+  m.p10 = pop.g10 ?? null;
+  m.growth = pop.growth90 ?? null;
+  m.trend = c.tcg30 && c.tcg90 && c.tcg_days >= 45 ? c.tcg30 / c.tcg90 - 1 : null;
+  return m;
+}
+function percentRank(values) {
+  const known = values.filter((v) => v != null).sort((a, b) => a - b);
+  const n = known.length;
+  return values.map((v) => v == null ? null : n < 2 ? 0.5 : known.filter((k) => k < v).length / (n - 1));
+}
+function score(list, s) {
+  const ms = list.map((c) => metrics(c, s));
+  const ranks = {};
+  for (const k of ["roi", "str", "mult", "p10", "growth"]) ranks[k] = percentRank(ms.map((m) => m[k]));
+  const w = s.weights;
+  list.forEach((c, i) => {
+    const m = ms[i];
+    const r = (k) => ranks[k][i] ?? 0.5;
+    m.score = m.roi == null ? null : 100 * (w.roi * r("roi") + w.str * r("str") + w.mult * r("mult")
+      + w.pop * (1 - r("p10")) + w.growth * (1 - r("growth")));
+    c.m = m;
+  });
+}
+
+// ---- settings ----
+function loadSettings() {
+  try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.weights) return s; } catch {}
+  return structuredClone(defaults);
+}
+function drawSettings() {
+  const f = FIELDS.map(([k, label, step, isPct]) => `<label>${label}<input type="number" min="0" step="${step}"
+      data-k="${k}" data-pct="${isPct}" value="${isPct ? +(settings[k] * 100).toFixed(2) : settings[k]}"></label>`).join("");
+  const w = WEIGHTS.map(([k, label]) => `<label>${label}<input type="number" min="0" step="0.05"
+      data-w="${k}" value="${settings.weights[k]}"></label>`).join("");
+  $("settings").innerHTML = `<h3>Costs</h3>${f}<h3>Score weights</h3>${w}`;
+}
+$("settings").addEventListener("input", (e) => {
+  const t = e.target, v = parseFloat(t.value);
+  if (!isFinite(v)) return;
+  if (t.dataset.k) settings[t.dataset.k] = t.dataset.pct === "true" ? v / 100 : v;
+  if (t.dataset.w) settings.weights[t.dataset.w] = v;
+  localStorage.setItem(STORE, JSON.stringify(settings));
+  draw();
+});
+$("reset").onclick = () => { localStorage.removeItem(STORE); settings = structuredClone(defaults); drawSettings(); draw(); };
+
+// ---- table ----
+const COLS = [
+  ["num", "#", "l", (c) => `<span class="na">${esc(c.num)}</span>`, (c) => parseInt(c.num.slice(1))],
+  ["card", "Card", "l card", (c) => `<b>${esc(c.label)}</b><small>${esc(c.section)}${c.psa ? " · PSA: " + esc(c.psa) : ""}</small>`, (c) => c.label],
+  ["score", "Score", "", (c) => c.m.score == null ? `<span class="need">${need(c)}</span>`
+      : `<span class="score" style="background:${heat(c.m.score)}">${Math.round(c.m.score)}</span>`, (c) => c.m.score],
+  ["ev", "EV", "", (c) => `<span class="${sign(c.m.ev)}">${gbp(c.m.ev)}</span>`, (c) => c.m.ev],
+  ["roi", "ROI", "", (c) => `<span class="${sign(c.m.roi)}">${pct(c.m.roi)}</span>`, (c) => c.m.roi],
+  ["gem", "Gem rate", "", (c) => c.m.gem == null ? na : `${pct(c.m.gem)} <span class="na">of ${c.pop.total}</span>`, (c) => c.m.gem],
+  ["raw", "Raw", "", (c) => c.raw.low != null ? gbp(c.raw.low, 2) : c.tcg != null ? `${gbp(c.tcg, 2)} <span class="na">TCG</span>` : na, (c) => c.m.raw],
+  ["psa10", "PSA 10", "", (c) => gbp(c.psa10.low), (c) => c.psa10.low],
+  ["psa9", "PSA 9", "", (c) => gbp(c.psa9.low), (c) => c.psa9.low],
+  ["mult", "Mult", "", (c) => c.m.mult == null ? na : c.m.mult.toFixed(1) + "×", (c) => c.m.mult],
+  ["listed", "Listed raw", "", (c) => c.raw.listed ?? na, (c) => c.raw.listed],
+  ["sold", "Sold/30d", "", (c) => c.raw.sold30 ?? na, (c) => c.raw.sold30],
+  ["str", "STR", "", (c) => c.m.str == null ? na : c.m.str.toFixed(2), (c) => c.m.str],
+  ["l10", "PSA 10 listed / sold", "", (c) => c.psa10.listed == null ? na : `${c.psa10.listed} / ${c.psa10.sold30 ?? "–"}`, (c) => c.m.str10],
+  ["p10", "PSA 10s", "", (c) => c.m.p10 ?? na, (c) => c.m.p10],
+  ["growth", "Pop growth", "", (c) => pct(c.m.growth, true), (c) => c.m.growth],
+  ["trend", "Trend", "", (c) => `<span class="${sign(c.m.trend)}">${pct(c.m.trend, true)}</span>`, (c) => c.m.trend],
+];
+function need(c) {
+  if (!c.pop) return c.psa10.listed ? "PSA pop to come" : "no PSA slab on eBay";
+  if (c.psa10.low == null) return "no PSA 10 listed";
+  return "no raw price";
+}
+function heat(s) {   // red → amber → green, faint so the number stays readable
+  const hue = Math.round(s * 1.2);
+  return `hsl(${hue} 70% 50% / 0.22)`;
+}
+function draw() {
+  if (!data) return;
+  const q = $("q").value.trim().toLowerCase();
+  const all = data.cards.filter((c) => c.game === game && ($("later").checked || !c.later));
+  score(all, settings);
+  let list = all.filter((c) => (!$("scored").checked || c.m.score != null)
+    && (!q || `${c.num} ${c.label} ${c.section}`.toLowerCase().includes(q)));
+  const col = COLS.find((c) => c[0] === sortKey) || COLS[2];
+  list.sort((a, b) => {
+    const x = col[4](a), y = col[4](b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
+  });
+  const scored = all.filter((c) => c.m.score != null);
+  const good = scored.filter((c) => c.m.ev > 0).length;
+  $("stats").innerHTML = [
+    [all.length, "cards"], [all.filter((c) => c.pop).length, "with PSA population"],
+    [scored.length, "with a score"], [good, "expected to make money"],
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("laterBox").hidden = game !== "onepiece";
+  if (!list.length) {
+    $("tbl").innerHTML = `<div class="msg">${$("scored").checked && !scored.length
+      ? "No scores yet. A card needs its PSA population (a few cards are looked up each day) and a PSA 10 listed on eBay. Untick “Only cards with a score” to see everything."
+      : "Nothing matches."}</div>`;
+    return;
+  }
+  const head = COLS.map(([k, label, cls]) => `<th class="${cls.split(" ")[0]}" data-k="${k}"${k === sortKey
+    ? ` aria-sort="${sortDir < 0 ? "descending" : "ascending"}"` : ""}>${label}</th>`).join("");
+  const rows = list.map((c) => `<tr>${COLS.map(([, , cls, cell]) => `<td class="${cls}">${cell(c)}</td>`).join("")}</tr>`).join("");
+  $("tbl").innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+$("tbl").addEventListener("click", (e) => {
+  const th = e.target.closest("th");
+  if (!th) return;
+  if (sortKey === th.dataset.k) sortDir = -sortDir;
+  else { sortKey = th.dataset.k; sortDir = ["num", "card"].includes(sortKey) ? 1 : -1; }
+  draw();
+});
+for (const b of document.querySelectorAll(".tabs button")) {
+  b.onclick = () => { game = b.dataset.game; history.replaceState(null, "", "#" + game); tabs(); draw(); };
+}
+function tabs() {
+  for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", b.dataset.game === game);
+}
+["q", "scored", "later"].forEach((id) => $(id).addEventListener("input", draw));
+
+async function load() {
+  tabs();
+  try {
+    const r = await fetch(`${URL_DATA}?t=${Date.now()}`, { cache: "no-store" });
+    if (r.status === 404) {
+      $("tbl").innerHTML = '<div class="msg">No grading data yet: it is saved by the first price check of each day.</div>';
+      return;
+    }
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    data = await r.json();
+  } catch (e) {
+    $("tbl").innerHTML = `<div class="msg">Could not load the grading data (${esc(e.message)}).</div>`;
+    return;
+  }
+  defaults = data.settings;
+  settings = loadSettings();
+  drawSettings();
+  const psa = data.psa || {};
+  const when = new Date(data.updated + "Z").toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  $("foot").textContent = `Updated ${when}. PSA: ${psa.known ?? 0} cards known, ${psa.calls_today ?? 0} calls today`
+    + (psa.status && psa.status !== "ok" ? ` (${psa.status})` : "") + ". Settings are saved in this browser only.";
+  draw();
+}
+load();
+</script>
+</body>
+</html>

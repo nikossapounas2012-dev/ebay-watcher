@@ -137,7 +137,8 @@ td.r, th.r { text-align: right; }
 <div class="wrap">
   <h1>Price charts</h1>
   <p class="sub">Cheapest UK eBay Buy It Now listing, postage included, checked every 2 hours —
-    next to Cardmarket (EU) and TCGplayer (US) prices in pounds, saved daily.</p>
+    next to Cardmarket (EU) and TCGplayer (US) prices in pounds, saved daily.
+    <a href="grading.html">Grading scores (One Piece, Riftbound) →</a></p>
   <div class="tabs" role="tablist">
     <button role="tab" data-mode="cards">Yu-Gi-Oh! cards</button>
     <button role="tab" data-mode="boxes">MTG booster boxes</button>
@@ -768,7 +769,7 @@ function stats() {
   ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
   $("foot").textContent = (firstSeen ? `eBay prices recorded since ${fmt(firstSeen, true)}. Lowest found is the cheapest listing seen at any check — it may have sold since. ` : "")
     + (mode === "onepiece"
-      ? "Every English One Piece card worth about £30+ on TCGplayer, by version (Alt Art, SP, Manga…), plus its PSA 10 copy (G numbers). eBay: UK Buy It Now listings with the card number and the version's words, postage included; Japanese and other graders skipped. Market: TCGplayer market price of that exact version (Cardmarket lists every version under one name). Graded copies: eBay only."
+      ? "Every English One Piece card worth about £30+ on TCGplayer, by version (Alt Art, SP, Manga…), plus every other high-rarity card (SEC, alt art, SP, manga…) up to OP13, and each card's PSA 10 copy (G numbers). eBay: UK Buy It Now listings with the card number and the version's words, postage included; Japanese and other graders skipped. Every 2 hours from £12; cheaper copies and PSA 10s once a day. Market: TCGplayer market price of that exact version (Cardmarket lists every version under one name). Graded copies: eBay only."
       : mode === "riftbound"
       ? "Every Riftbound overnumbered card (numbered above the set size, e.g. OGN-299/298) from Origins up to Radiance; signature copies (299*/298) and the Ultimate cards left out. eBay: UK Buy It Now listings with the card number and the card's name, postage included; signature, graded and Chinese copies skipped. Market: TCGplayer market price of that exact card (Cardmarket lists the normal, overnumbered and signature copies under one name), converted to pounds at that day's ECB rate."
       : mode === "opboxes"

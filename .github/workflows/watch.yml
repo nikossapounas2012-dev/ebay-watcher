@@ -1,8 +1,9 @@
 name: eBay price watch
 
 # Started every 2 hours at :17 by cron-job.org (GitHub's own schedule skipped most runs).
-# ~260 card + ~50 box + ~20 Sorcery + ~37 One Piece + ~10 Riftbound searches x 12 runs = ~4,600 eBay
-# searches a day (eBay allows 5,000),
+# ~260 card + ~50 box + ~20 Sorcery + ~41 One Piece + ~13 Riftbound searches x 12 runs, plus once a day
+# ~45 more for the full check (One Piece from £1, PSA copies) and up to 40 listing lookups for PSA
+# certificates = ~4,800 eBay calls a day (eBay allows 5,000),
 # so don't add a GitHub schedule as well - late duplicate runs would go over the limit.
 on:
   workflow_dispatch:          # cron-job.org calls this; also the "Run workflow" button
@@ -52,6 +53,7 @@ jobs:
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PSA_TOKEN: ${{ secrets.PSA_TOKEN }}       # PSA population numbers for the grading page (optional)
 
       # save even if Telegram failed, so prices are not lost
       - name: Save data

@@ -112,11 +112,19 @@ FRAZETTA_EXCLUDE_WORDS = {"proxy", "custom", "altered", "signed", "print", "prin
                           "x2", "2x", "x3", "3x", "x4", "4x"}
 
 # ---- One Piece Card Game (op_cards.txt, op_boxes.txt) ----
-# Singles: a few broad searches, split by price so eBay's 10,000-result cap never cuts the dear ones off;
-# every card line (and its PSA 10 copy) is then matched by card number from those listings.
-OP_QUERY = "(one piece, opcg)"
-OP_PRICE_BANDS = [(12, 40), (40, 100), (100, 300), (300, None)]   # £ from..to
-OP_MAX_RESULTS = 1600                 # per band (8 pages of 200)
+# Singles: a few searches that read EVERY matching listing (eBay stops at 10,000 results a search), then
+# every card line (and its PSA 10 copy) is matched by card number from those listings.
+#   - ungraded: only titles naming a high rarity (alt art, SP, SEC, manga...), Japanese and graded left out
+#     by eBay, so the search is small enough to read in full (~7,000 listings over £12 in Dec 2026)
+#   - every check reads ungraded copies from £12; once a day (the "full" check, see grading.py) it reads
+#     from £1 and the PSA copies too. The full check also saves listing counts for the grading page.
+OP_QUERY = ("(one piece, opcg) (alt, alternate, parallel, aa, sec, secret, sp, special, manga, wanted, "
+            "treasure, tr, full, gold, super) -japanese -japan -jp -jpn -chinese -korean -proxy -lot -bundle "
+            "-psa -bgs -cgc -graded -slab -beckett")
+OP_PRICE_BANDS = [(12, None)]                     # £ from..to, every check
+OP_FULL_PRICE_BANDS = [(1, 12), (12, None)]       # once a day
+OP_GRADED_QUERY = "(one piece, opcg) psa -japanese -japan -jp -jpn -chinese -korean -proxy -lot -bundle"
+OP_MAX_RESULTS = 9800                 # per band: eBay returns at most 10,000 (the log says if one is cut off)
 OP_BOX_QUERY = "(one piece, opcg) booster (box, display)"
 OP_BOX_MIN_PRICE = 60
 OP_BOX_MAX_RESULTS = 1000
@@ -127,6 +135,8 @@ OP_EXCLUDE_WORDS = {"proxy", "orica", "custom", "replica", "fake", "bundle", "lo
                     "x2", "2x", "x3", "3x", "x4", "4x", "sleeve", "sleeves", "playmat", "binder", "digital",
                     "choose", "pick", "select", "booster", "box", "pack", "display", "sealed", "case"}
 OP_GRADED_WORDS = {"psa", "bgs", "cgc", "beckett", "graded", "slab", "slabbed", "sgc", "gem", "gma"}
+# the UK grader ACE ("ACE 10", "Ace graded") - not the word alone, which is also Portgas.D.Ace
+ACE_GRADED_RE = re.compile(r"\bace\s*(?:grad\w*|label|slab\w*|(?:10|[1-9](?:\.5)?)(?![0-9.]))", re.I)
 OP_ALT = {"alt", "alternate", "aa", "parallel"}
 # the words a title needs for each version (one word from each group)
 OP_VERSIONS = {
@@ -134,6 +144,7 @@ OP_VERSIONS = {
     "Gold SP": [{"sp", "special"}, {"gold"}], "Alt Art Manga": [{"manga"}, OP_ALT], "Manga": [{"manga"}],
     "SP": [{"sp", "special"}], "Wanted Poster": [{"wanted"}], "TR": [{"tr", "treasure"}],
     "Full Art": [{"full"}], "Alt Art": [OP_ALT],
+    "SEC": [{"sec", "secret"}],       # the plain secret rare (its alt art / manga / SP versions match above)
 }
 # rare versions sellers always name, so a title naming one never counts for another version
 OP_ALWAYS_NAMED = {"Red Super Alt Art", "Super Alt Art", "Gold SP"}
@@ -148,6 +159,7 @@ RB_QUERY = "riftbound"
 # fall above the top band). Bands of under 1,000 listings each, so none is cut off - check the dry run's
 # "N of M listings read" lines as more cards get listed.
 RB_PRICE_BANDS = [(15, 35), (35, 65), (65, 600)]
+RB_GRADED_QUERY = "riftbound psa"         # once a day, for the grading page (~140 listings in Dec 2026)
 RB_MAX_RESULTS = 1000                     # per band (5 pages of 200)
 RB_SETS = {"OGN": "origins", "SFD": "spiritforged", "UNL": "unleashed", "VEN": "vendetta", "RAD": "radiance"}
 RB_SIGNATURE_WORDS = {"signature", "signatures", "signed", "sig", "autograph", "autographed"}
@@ -200,6 +212,7 @@ ALERT_MIN_PRICE = 10.0           # £
 # the last one is skipped (e.g. a duplicate cron-job.org job). --force runs it anyway.
 MIN_GAP_MIN = 100
 LAST_CHECK_FILE = DATA_DIR / "last_check.txt"
+REPO_PAGES = "nikossapounas2012-dev.github.io/ebay-watcher"   # the website (docs/ on GitHub Pages)
 CHECK_INTERVAL_MIN = 30          # minutes between full passes (only when looping locally)
 PARALLEL_SEARCHES = 5            # eBay searches at the same time (GitHub bills every started minute)
 DELAY_BETWEEN_CARDS = (0.2, 0.6) # seconds, random pause before each search
@@ -969,20 +982,29 @@ def paged(query, cap, **kw):
     return items, total
 
 
-def op_listings():
-    """Every UK Buy It Now One Piece single from the price-band searches, indexed by card number:
-    ({'OP05-119': [items]}, None) or (None, error text)."""
+def read_bands(name, query, bands, by_code, seen, index):
+    """Reads every listing of a search, band by band, into by_code (via index(title) -> keys)."""
+    for low, high in bands:
+        items, total = paged(query, OP_MAX_RESULTS, min_price=low, max_price=high)
+        capped = " - CUT OFF, split this band" if total > len(items) else ""
+        log(f"{name} £{low}-{high or ''}: {len(items)} of {total} listings read{capped}")
+        for item in items:
+            if item.get("itemId") in seen:
+                continue
+            seen.add(item.get("itemId"))
+            for code in index(item.get("title", "")):
+                by_code.setdefault(code, []).append(item)
+
+
+def op_listings(full=False):
+    """Every UK Buy It Now One Piece single from the searches, indexed by card number:
+    ({'OP05-119': [items]}, None) or (None, error text). full: also under £12 and the PSA copies."""
     try:
         by_code, seen = {}, set()
-        for low, high in OP_PRICE_BANDS:
-            items, total = paged(OP_QUERY, OP_MAX_RESULTS, min_price=low, max_price=high)
-            log(f"One Piece £{low}-{high or ''}: {len(items)} of {total} listings read")
-            for item in items:
-                if item.get("itemId") in seen:
-                    continue
-                seen.add(item.get("itemId"))
-                for code in op_codes_in(item.get("title", "")):
-                    by_code.setdefault(code, []).append(item)
+        read_bands("One Piece", OP_QUERY, OP_FULL_PRICE_BANDS if full else OP_PRICE_BANDS, by_code, seen,
+                   op_codes_in)
+        if full:
+            read_bands("One Piece PSA", OP_GRADED_QUERY, [(1, None)], by_code, seen, op_codes_in)
         log(f"One Piece: {len(seen)} UK listings read")
         return by_code, None
     except urllib.error.HTTPError as e:
@@ -993,6 +1015,18 @@ def op_listings():
         return None, "error"
 
 
+def psa_grade(title):
+    """10 or 9 for a PSA 10 / PSA 9 copy, None for anything else (ungraded, other graders, other grades)."""
+    words = words_of(title)
+    found = set(words)
+    if {"bgs", "cgc", "sgc", "beckett", "tag"} & found or ACE_GRADED_RE.search(title):
+        return None
+    for grade in (10, 9):
+        if f"psa{grade}" in found or contains_phrase(words, ["psa", str(grade)]):
+            return grade
+    return None
+
+
 def op_version(found, versions):
     """The version a title's words name, from the ones this card number has (plus the always-named rare ones)."""
     for v, groups in OP_VERSIONS.items():       # most specific first
@@ -1001,7 +1035,16 @@ def op_version(found, versions):
     return None
 
 
-def op_card_matches(title, entry, versions):
+def is_graded(title, found, name):
+    """Any graded copy: PSA, BGS, CGC... (also "PSA10", "BGS9.5") and ACE ("ACE 10"; the word "ace" alone
+    counts too unless the card is named Ace, e.g. Portgas.D.Ace)."""
+    return bool(OP_GRADED_WORDS & found or any(w.startswith(("psa", "bgs", "cgc", "sgc")) for w in found)
+                or ACE_GRADED_RE.search(title) or ("ace" in found and "ace" not in words_of(name)))
+
+
+def op_card_matches(title, entry, versions, grade=None):
+    """The card number and version; grade None = ungraded copies only, 10 / 9 = PSA 10 / PSA 9 copies
+    (a PSA 10 line, kind opgraded, is always grade 10)."""
     words = words_of(title)
     found = set(words)
     if (OP_LANGUAGE_WORDS | OP_EXCLUDE_WORDS) & found:
@@ -1009,10 +1052,12 @@ def op_card_matches(title, entry, versions):
     if entry["op_code"] not in op_codes_in(title):
         return False
     if entry["kind"] == "opgraded":
-        if not (contains_phrase(words, ["psa", "10"]) or "psa10" in found) or {"bgs", "cgc", "sgc"} & found:
+        grade = 10
+    if grade:
+        if psa_grade(title) != grade:
             return False
-    elif OP_GRADED_WORDS & found or any(w.startswith(("psa", "bgs", "cgc", "sgc")) for w in found):
-        return False     # graded (also "PSA10", "BGS9.5")
+    elif is_graded(title, found, entry["name"]):
+        return False
     return op_version(found, versions) == entry["version"]
 
 
@@ -1059,20 +1104,15 @@ def op_box_results(entries):
 RB_NUMBER_RE = re.compile(r"(?<![0-9])0*(\d{1,3})(?![0-9])")
 
 
-def rb_listings():
+def rb_listings(full=False):
     """Every UK Buy It Now Riftbound single from the price-band searches, indexed by every number in the
-    title: ({'299': [items]}, None) or (None, error text)."""
+    title: ({'299': [items]}, None) or (None, error text). full: the PSA copies too (once a day)."""
     try:
         by_number, seen = {}, set()
-        for low, high in RB_PRICE_BANDS:
-            items, total = paged(RB_QUERY, RB_MAX_RESULTS, min_price=low, max_price=high)
-            log(f"Riftbound £{low}-{high or ''}: {len(items)} of {total} listings read")
-            for item in items:
-                if item.get("itemId") in seen:
-                    continue
-                seen.add(item.get("itemId"))
-                for number in set(RB_NUMBER_RE.findall(item.get("title", ""))):
-                    by_number.setdefault(number, []).append(item)
+        numbers = lambda title: set(RB_NUMBER_RE.findall(title))
+        read_bands("Riftbound", RB_QUERY, RB_PRICE_BANDS, by_number, seen, numbers)
+        if full:
+            read_bands("Riftbound PSA", RB_GRADED_QUERY, [(1, None)], by_number, seen, numbers)
         log(f"Riftbound: {len(seen)} UK listings read")
         return by_number, None
     except urllib.error.HTTPError as e:
@@ -1083,15 +1123,18 @@ def rb_listings():
         return None, "error"
 
 
-def rb_card_matches(title, entry):
+def rb_card_matches(title, entry, grade=None):
     """Card number (299/298, OGN-299, or the set's name and 299) and the card's first name; not a signature,
-    graded, foreign-language or multi-card listing."""
+    foreign-language or multi-card listing. grade None = ungraded only, 10 / 9 = PSA 10 / PSA 9 copies."""
     words = words_of(title)
     found = set(words)
     low = title.lower()
     if (OP_LANGUAGE_WORDS | RB_EXCLUDE_WORDS | RB_SIGNATURE_WORDS) & found:
         return False
-    if RB_GRADED_WORDS & found or any(w.startswith(("psa", "bgs", "cgc", "sgc", "ace")) for w in found):
+    if grade:
+        if psa_grade(title) != grade:
+            return False
+    elif RB_GRADED_WORDS & found or any(w.startswith(("psa", "bgs", "cgc", "sgc", "ace")) for w in found):
         return False
     if entry["rb_star_re"].search(low):
         return False     # 299*/298: the signature copy
@@ -1110,8 +1153,13 @@ def rb_results(entries, pool):
             for e in entries]
 
 
-def search_all(entries):
-    """{key: (offer, error)} for every entry: single searches in parallel, then the shared ones."""
+POOLS = {}     # the shared One Piece / Riftbound listings of the last search_all, for grading.py
+
+
+def search_all(entries, full=True):
+    """{key: (offer, error)} for every entry: single searches in parallel, then the shared ones.
+    full=False (the 2-hourly checks): One Piece only from £12 and no PSA copies, so PSA 10 lines are
+    left out of the result (their saved price is kept until the next full check)."""
     single = [e for e in entries if e["kind"] in ("card", "box")]
     with ThreadPoolExecutor(max_workers=PARALLEL_SEARCHES) as threads:
         found = dict(zip((e["key"] for e in single), threads.map(fetch_offer, single)))
@@ -1120,15 +1168,17 @@ def search_all(entries):
     pool = sorcery_listings() if sorcery or any(e["game"] == "Sorcery" for e in frazetta) else ([], None)
     found.update(zip((e["key"] for e in sorcery), sorcery_results(sorcery, pool)))
     found.update(zip((e["key"] for e in frazetta), frazetta_results(frazetta, pool)))
-    op = [e for e in entries if e["kind"] in ("opcard", "opgraded")]
+    op = [e for e in entries if e["kind"] == "opcard" or (full and e["kind"] == "opgraded")]
     if op:
-        found.update(zip((e["key"] for e in op), op_results(op, op_listings())))
+        POOLS["onepiece"] = op_listings(full)
+        found.update(zip((e["key"] for e in op), op_results(op, POOLS["onepiece"])))
     boxes = [e for e in entries if e["kind"] == "opbox"]
     if boxes:
         found.update(zip((e["key"] for e in boxes), op_box_results(boxes)))
     rift = [e for e in entries if e["kind"] == "rbcard"]
     if rift:
-        found.update(zip((e["key"] for e in rift), rb_results(rift, rb_listings())))
+        POOLS["riftbound"] = rb_listings(full)
+        found.update(zip((e["key"] for e in rift), rb_results(rift, POOLS["riftbound"])))
     return found
 
 
@@ -1251,6 +1301,11 @@ def answer_replies(state):
             send_deals(cards, state)
             log(f"Answered reply: {text}")
             continue
+        if text.lower().strip() in ("grade", "grading", "grade op", "grade rb", "grade riftbound",
+                                    "grade one piece"):
+            send_grading(text.lower())
+            log(f"Answered reply: {text}")
+            continue
         if text.lower().startswith("list"):
             send_list(cards, state, text[4:].strip())
             log(f"Answered reply: {text}")
@@ -1263,6 +1318,7 @@ def answer_replies(state):
                           "to get the eBay link.\nReply 'list' for everything, 'list cards', 'list boxes', "
                           "'list sorcery', 'list frazetta', 'list riftbound', or e.g. 'list goat' for one section.\n"
                           "Reply 'deals' for everything at/under its target price or 20%+ under market.\n"
+                          "Reply 'grade' for the One Piece and Riftbound cards most worth sending to PSA.\n"
                           "Collection: 'own S12 £40' (any number), 'own Sorcery | Aino | Beta | Foil | £25' "
                           "(any Sorcery card), 'sold C3', 'collection' for what it's worth now.")
             continue
@@ -1414,6 +1470,25 @@ def send_deals(cards, state):
     send_long(f"{len(rows)} deals now\n", [r for _, r in sorted(rows)] + ["\nReply a number for the link."])
 
 
+def send_grading(text):
+    """The best grading scores (see grading.py), One Piece and/or Riftbound."""
+    import grading
+    games = ([("onepiece", "One Piece")] if "rb" not in text and "riftbound" not in text else []) + \
+            ([("riftbound", "Riftbound")] if "op" not in text and "one piece" not in text else [])
+    lines, data = [], {}
+    for game, name in games:
+        best, data = grading.top(DATA_DIR, game)
+        lines.append(f"\n{name}")
+        for c in best:
+            m = c["metrics"]
+            lines.append(f"{c['num']}. {c['label']}: {c['score']:.0f} · EV £{m['ev']:.0f} "
+                         f"(ROI {m['roi']:.0%}) · gem {m['gem']:.0%} · PSA 10 £{c['psa10']['low']:.0f}")
+        if not best:
+            lines.append("no scores yet (they need PSA population numbers - see the grading page)")
+    lines.append(f"\nDefault costs; change them on the grading page: https://{REPO_PAGES}/grading.html")
+    send_long(f"🎓 Grading scores ({(data.get('updated') or 'not yet')[:10]})\n", lines)
+
+
 def describe(offer):
     postage = "postage unknown" if offer["postage"] is None else f"incl. £{offer['postage']:.2f} postage"
     return f"£{offer['price']:.2f} ({postage}) — {offer['title']} [{offer['seller']}]"
@@ -1439,18 +1514,28 @@ def run_pass(state):
     for entry in cards:         # fill the card-name cache first (one file, so not in parallel)
         if entry["kind"] == "card" and not entry["code"]:
             longer_names(entry["name"])
-    by_key = search_all(cards)
-    results = [by_key[c["key"]] for c in cards]
+    import grading
+    full = grading.full_check_due(DATA_DIR)     # once a day: One Piece from £1, PSA copies, grading data
+    log("Full check (once a day): One Piece from £1, PSA copies, grading data" if full else
+        f"Quick check: One Piece from £{OP_PRICE_BANDS[0][0]}, no PSA copies")
+    by_key = search_all(cards, full)
+    if full:
+        grading.mark_full_check(DATA_DIR)
+    cards = [c for c in cards if c["key"] in by_key]     # PSA 10 lines are only checked on a full check
 
     drops, rises, new, gone, errors, alerts = [], [], [], [], [], []
     found = 0
     lows, markets = lowest_ever(), market_prices(cards)
-    for entry, (offer, error) in zip(cards, results):
+    for entry in cards:
+        offer, error = by_key[entry["key"]]
         label, key, number = entry["label"], entry["key"], entry["num"]
         if error:
             errors.append(f"{number}. {label}: {error}")
             continue
         prev = state.get(key)
+        if (not full and entry["kind"] == "opcard" and prev and prev["price"] < OP_PRICE_BANDS[0][0]
+                and (offer is None or offer["price"] > prev["price"])):
+            continue     # cheaper than a quick check looks: wait for the next full check
         if offer is None:
             log(f"{label}: no UK Buy It Now listings")
             if prev:
@@ -1519,6 +1604,12 @@ def run_pass(state):
         except Exception as e:     # reference prices are extra - never stop the eBay check
             log(f"references: failed - {e}")
 
+    if full:
+        try:       # after references, so today's TCGplayer prices are in
+            grading.update(load_all(), POOLS, DATA_DIR, log, sys.modules[__name__])
+        except Exception as e:     # grading data is extra too
+            log(f"grading: failed - {e!r}")
+
 
 def too_soon():
     """True if the last check started less than MIN_GAP_MIN minutes ago."""
@@ -1540,9 +1631,28 @@ def main():
     ap.add_argument("--replies", action="store_true", help="only answer Telegram replies and exit")
     ap.add_argument("--force", action="store_true", help="check even if the last check was recent")
     ap.add_argument("--dry-run", choices=["cards", "boxes", "sorcery", "frazetta", "onepiece", "opboxes",
-                                          "riftbound", "collection", "all"],
+                                          "riftbound", "collection", "grading", "all"],
                     help="search eBay and print the cheapest match for each line; saves and sends nothing")
     args = ap.parse_args()
+
+    if args.dry_run == "grading":
+        # the full check's One Piece + Riftbound searches and grading data, into DATA_DIR (not the data branch)
+        import grading
+        entries = load_op_cards() + load_rb_cards()
+        get_token()
+        found = search_all(entries, full=True)
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        grading.update(entries, POOLS, DATA_DIR, log, sys.modules[__name__])
+        cards = json.loads((DATA_DIR / grading.OUT_FILE).read_text())["cards"]
+        for game in ("onepiece", "riftbound"):
+            g = [c for c in cards if c["game"] == game]
+            log(f"{game}: {len(g)} cards; listed raw {sum(1 for c in g if c['raw']['listed'])}, "
+                f"PSA 10 {sum(1 for c in g if c['psa10']['listed'])}, PSA 9 {sum(1 for c in g if c['psa9']['listed'])}; "
+                f"listings raw {sum(c['raw']['listed'] or 0 for c in g)}, PSA 10 "
+                f"{sum(c['psa10']['listed'] or 0 for c in g)}, PSA 9 {sum(c['psa9']['listed'] or 0 for c in g)}")
+        priced = sum(1 for e in entries if e["kind"] == "opcard" and found[e["key"]][0])
+        log(f"One Piece lines with a price: {priced} of {sum(1 for e in entries if e['kind'] == 'opcard')}")
+        return
 
     if args.dry_run:
         entries = {"cards": load_cards, "boxes": load_boxes, "sorcery": load_sorcery, "frazetta": load_frazetta,
