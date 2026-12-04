@@ -1,7 +1,7 @@
 """
 Grading data for One Piece and Riftbound cards: is a raw copy worth sending to PSA?
 
-Runs once a day, on the first price check of the day (the "full" check, which also reads One Piece from £1
+Runs once a day, on the first price check after eBay's daily limit resets (the "full" check, which also reads One Piece from £1
 and every PSA copy on eBay). For every One Piece line (op_cards.txt) and Riftbound line (riftbound_cards.txt):
 
 - eBay UK listings: how many ungraded / PSA 10 / PSA 9 copies are listed and the cheapest of each.
@@ -31,7 +31,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 DATA_DIR = Path(os.getenv("DATA_DIR", Path(__file__).resolve().parent))
@@ -45,6 +45,7 @@ PSA_API = "https://api.psacard.com/publicapi"
 PSA_DAILY_CALLS = 95       # PSA's free API allows about 100 calls a day
 PSA_NEW_PER_DAY = 40       # new cards looked up a day: 1 eBay call + 2 PSA calls each
 PSA_REFRESH_DAYS = 7       # population numbers older than this are looked up again
+EBAY_RESERVE = 1500        # no eBay listing lookups for PSA certificates when fewer eBay calls are left today
 EBAY_ITEM_URL = "https://api.ebay.com/buy/browse/v1/item/"
 
 # the grading page starts with these (and can change them); EV and score here use them too
@@ -60,9 +61,15 @@ GRADES = ("raw", "psa10", "psa9")
 MIN_SALES_DAYS = 7         # days of listings before the sales estimate is shown
 
 
+def ebay_day():
+    """eBay's day: its call limit resets at 08:00 UTC (07:00 in summer), so the full check is the first
+    check after that, when nearly all of the day's 5,000 calls are left."""
+    return (datetime.now(timezone.utc) - timedelta(hours=8)).date().isoformat()
+
+
 def full_check_due(data_dir=DATA_DIR):
-    """True once a day: the first check of a new day reads everything and saves the grading data."""
-    return load_json(Path(data_dir) / STATE_FILE).get("last_full") != date.today().isoformat()
+    """True once a day: the first check of a new eBay day reads everything and saves the grading data."""
+    return load_json(Path(data_dir) / STATE_FILE).get("last_full") != ebay_day()
 
 
 def mark_full_check(data_dir=DATA_DIR):
@@ -70,7 +77,7 @@ def mark_full_check(data_dir=DATA_DIR):
     check a full one (that would use up eBay's daily limit)."""
     path = Path(data_dir) / STATE_FILE
     state = load_json(path)
-    state["last_full"] = date.today().isoformat()
+    state["last_full"] = ebay_day()
     save_json(path, state)
 
 
@@ -244,12 +251,16 @@ def update_psa(entries, cheapest, data_dir, state, w, log):
     today = date.today().isoformat()
     by_key = {e["key"]: e for e in entries}
     rows, new, refreshed = [], 0, 0
+    left, _ = w.ebay_calls_left()
+    lookups = PSA_NEW_PER_DAY if left is None or left - PSA_NEW_PER_DAY >= EBAY_RESERVE else 0
+    if not lookups:
+        log(f"grading: only {left} eBay calls left today - no new PSA cards looked up")
     try:
         # 1. new cards: those with a PSA slab listed, dearest PSA 10 first (most worth knowing about)
         todo = [k for k in cheapest if k not in specs and k in by_key
                 and (cheapest[k].get("psa10") or cheapest[k].get("psa9"))]
         todo.sort(key=lambda k: -(price_of(cheapest[k].get("psa10") or cheapest[k]["psa9"], w) or 0))
-        for key in todo[:PSA_NEW_PER_DAY]:
+        for key in todo[:lookups]:
             entry = by_key[key]
             # a slab not tried before (a listing whose cert was missing or for another card is not retried)
             item = next((i for i in (cheapest[key].get("psa10"), cheapest[key].get("psa9"))

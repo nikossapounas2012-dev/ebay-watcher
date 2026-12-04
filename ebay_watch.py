@@ -115,7 +115,7 @@ FRAZETTA_EXCLUDE_WORDS = {"proxy", "custom", "altered", "signed", "print", "prin
 # Singles: a few searches that read EVERY matching listing (eBay stops at 10,000 results a search), then
 # every card line (and its PSA 10 copy) is matched by card number from those listings.
 #   - ungraded: only titles naming a high rarity (alt art, SP, SEC, manga...), Japanese and graded left out
-#     by eBay, so the search is small enough to read in full (~7,000 listings over £12 in Dec 2026)
+#     by eBay, so the search is small enough to read in full (~7,500 listings over £15 in Dec 2026)
 #   - every check reads ungraded copies from £15; once a day (the "full" check, see grading.py) it reads
 #     from £1 and the PSA copies too. The full check also saves listing counts for the grading page.
 #   - Super Alt Art and Gold SP titles also say alt / SP, so "super" and "gold" are not search words
@@ -973,7 +973,8 @@ def frazetta_results(entries, pool):
 
 
 def ebay_calls_left():
-    """eBay's own count of Browse API calls left today (this lookup is not counted)."""
+    """(calls left today, text) from eBay's own count of Browse API calls (this lookup is not counted).
+    calls left is None if eBay didn't say."""
     try:
         url = ("https://api.ebay.com/developer/analytics/v1_beta/rate_limit/?"
                + urllib.parse.urlencode({"api_context": "buy", "api_name": "browse"}))
@@ -984,10 +985,11 @@ def ebay_calls_left():
             for res in limit.get("resources", []):
                 for rate in res.get("rates", []):
                     if rate.get("limit"):
-                        return f"{rate.get('remaining')} of {rate['limit']} ({res.get('name')}, resets {rate.get('reset')})"
+                        return rate.get("remaining"), (f"{rate.get('remaining')} of {rate['limit']} "
+                                                       f"(resets {rate.get('reset', '')[:16]} UTC)")
     except Exception as e:
-        return f"unknown ({e})"
-    return "unknown"
+        return None, f"unknown ({e})"
+    return None, "unknown"
 
 
 def paged(query, cap, **kw):
@@ -1018,7 +1020,7 @@ def read_bands(name, query, bands, by_code, seen, index):
 
 def op_listings(full=False):
     """Every UK Buy It Now One Piece single from the searches, indexed by card number:
-    ({'OP05-119': [items]}, None) or (None, error text). full: also under £12 and the PSA copies."""
+    ({'OP05-119': [items]}, None) or (None, error text). full: also under £15 and the PSA copies."""
     try:
         by_code, seen = {}, set()
         read_bands("One Piece", OP_QUERY, OP_FULL_PRICE_BANDS if full else OP_PRICE_BANDS, by_code, seen,
@@ -1178,7 +1180,7 @@ POOLS = {}     # the shared One Piece / Riftbound listings of the last search_al
 
 def search_all(entries, full=True):
     """{key: (offer, error)} for every entry: single searches in parallel, then the shared ones.
-    full=False (the 2-hourly checks): One Piece only from £12 and no PSA copies, so PSA 10 lines are
+    full=False (the 2-hourly checks): One Piece only from £15 and no PSA copies, so PSA 10 lines are
     left out of the result (their saved price is kept until the next full check)."""
     single = [e for e in entries if e["kind"] in ("card", "box")]
     with ThreadPoolExecutor(max_workers=PARALLEL_SEARCHES) as threads:
@@ -1501,7 +1503,7 @@ def send_grading(text):
         lines.append(f"\n{name}")
         for c in best:
             m = c["metrics"]
-            lines.append(f"{c['num']}. {c['label']}: {c['score']:.0f} · EV £{m['ev']:.0f} "
+            lines.append(f"{c['num']}. {c['label']}: {c['score']:.0f} · EV {'-' * (m['ev'] < 0)}£{abs(m['ev']):.0f} "
                          f"(ROI {m['roi']:.0%}) · gem {m['gem']:.0%} · PSA 10 £{c['psa10']['low']:.0f}")
         if not best:
             lines.append("no scores yet (they need PSA population numbers - see the grading page)")
@@ -1624,7 +1626,7 @@ def run_pass(state):
         except Exception as e:     # reference prices are extra - never stop the eBay check
             log(f"references: failed - {e}")
 
-    log(f"eBay calls left today: {ebay_calls_left()}")
+    log(f"eBay calls left today: {ebay_calls_left()[1]}")
 
     if full:
         try:       # after references, so today's TCGplayer prices are in
@@ -1672,7 +1674,7 @@ def main():
                 f"PSA 10 {sum(1 for c in g if c['psa10']['listed'])}, PSA 9 {sum(1 for c in g if c['psa9']['listed'])}; "
                 f"listings raw {sum(c['raw']['listed'] or 0 for c in g)}, PSA 10 "
                 f"{sum(c['psa10']['listed'] or 0 for c in g)}, PSA 9 {sum(c['psa9']['listed'] or 0 for c in g)}")
-        log(f"eBay calls left today: {ebay_calls_left()}")
+        log(f"eBay calls left today: {ebay_calls_left()[1]}")
         priced = sum(1 for e in entries if e["kind"] == "opcard" and found[e["key"]][0])
         log(f"One Piece lines with a price: {priced} of {sum(1 for e in entries if e['kind'] == 'opcard')}")
         return
