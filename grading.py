@@ -7,7 +7,7 @@ and every PSA copy on eBay). For every One Piece line (op_cards.txt) and Riftbou
 - eBay UK listings: how many ungraded / PSA 10 / PSA 9 copies are listed and the cheapest of each.
 - Sales (an estimate): eBay doesn't give sold listings, so a listing that was there yesterday and is gone
   today counts as sold. Some were only taken down, so this is a rough guide, not a sales count.
-- PSA population (needs the PSA_TOKEN secret): PSA's public API looks up a card by the certificate number of a
+- PSA population (needs the PSA_TOKEN secret; PSA_TOKEN2, a second account, is used when the first runs out): PSA's public API looks up a card by the certificate number of a
   slab, which eBay gives for graded listings ("Certification Number"). That gives PSA's id for the card (the
   spec), and the spec gives how many copies PSA has graded and how many got a 10 or 9. A few new cards are
   looked up each day (PSA_NEW_PER_DAY) and every card's numbers are refreshed about once a week.
@@ -43,8 +43,9 @@ POP_FILE = "psa_pop_history.csv"
 OUT_FILE = "grading.json"
 
 PSA_API = "https://api.psacard.com/publicapi"
-PSA_DAILY_CALLS = 95       # PSA's free API allows about 100 calls a day
-PSA_NEW_PER_DAY = 40       # new cards looked up a day: 1 eBay call + 2 PSA calls each
+PSA_DAILY_CALLS = 95       # per PSA account: PSA allows 100 calls a day ("maximum admitted 100 per Day")
+PSA_NEW_PER_DAY = 40       # per PSA account: new cards looked up a day, 1 eBay call + 2 PSA calls each
+PSA_TOKEN_NAMES = ("PSA_TOKEN", "PSA_TOKEN2")   # the user's PSA accounts; the next is used when one runs out
 PSA_REFRESH_DAYS = 7       # population numbers older than this are looked up again
 # eBay listing lookups for PSA certificates only when at least this many eBay calls are left today, i.e. on the
 # full check just after eBay's reset (~4,500 left), never later in the day when the checks need them all
@@ -185,24 +186,40 @@ class PSAStop(Exception):
     """PSA refused (bad token, daily limit): no more PSA calls today."""
 
 
+def psa_tokens():
+    """The PSA tokens that are set, in order."""
+    return [t for t in (os.getenv(n, "").strip() for n in PSA_TOKEN_NAMES) if t]
+
+
 def psa_get(path, state):
-    token = os.getenv("PSA_TOKEN", "").strip()
+    """One PSA call with the first account that still has calls today; an account PSA refuses (daily limit,
+    bad token) is skipped for the rest of the day and the call is tried with the next one."""
+    tokens = psa_tokens()
     calls = state.setdefault("psa_calls", {})
-    if calls.get("date") != date.today().isoformat():
-        calls.update(date=date.today().isoformat(), n=0)
-    if calls["n"] >= PSA_DAILY_CALLS:
-        raise PSAStop(f"{PSA_DAILY_CALLS} PSA calls made today")
-    calls["n"] += 1
-    req = urllib.request.Request(f"{PSA_API}/{path}", headers={"Authorization": f"bearer {token}",
-                                                                "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read() or b"{}")
-    except urllib.error.HTTPError as e:
-        body = e.read().decode(errors="ignore")[:200]
-        if e.code in (401, 403, 429, 500):    # PSA answers 500 for a bad token
-            raise PSAStop(f"PSA error {e.code} (token wrong or expired, or the daily limit) {body}")
-        raise
+    if calls.get("date") != date.today().isoformat() or "per" not in calls:
+        calls.clear()
+        calls.update(date=date.today().isoformat(), n=0, per=[0] * len(PSA_TOKEN_NAMES), out=[])
+    errors = []
+    for i, token in enumerate(tokens):
+        if i in calls["out"] or calls["per"][i] >= PSA_DAILY_CALLS:
+            continue
+        calls["per"][i] += 1
+        calls["n"] += 1
+        req = urllib.request.Request(f"{PSA_API}/{path}", headers={"Authorization": f"bearer {token}",
+                                                                    "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="ignore")[:200]
+            # PSA answers 500 for a bad token, 403 for an account not allowed, and the daily limit as
+            # "API calls quota exceeded! maximum admitted 100 per Day"
+            if e.code in (401, 403, 429, 500) or "quota" in body.lower():
+                calls["out"].append(i)
+                errors.append(f"account {i + 1}: PSA error {e.code} {re.sub(r'<[^>]+>', '', body).strip()}")
+                continue
+            raise
+    raise PSAStop("; ".join(errors) or f"{PSA_DAILY_CALLS} PSA calls made today on every account")
 
 
 def find_key(value, key):
@@ -254,7 +271,7 @@ def refresh_pop(key, spec, state, today, rows):
 def update_psa(entries, cheapest, data_dir, state, w, log, force=False):
     """Finds PSA's spec for a few more cards and refreshes the oldest population numbers.
     force: look up new cards whatever eBay's count says (a PSA-only run, started by hand)."""
-    if not os.getenv("PSA_TOKEN", "").strip():
+    if not psa_tokens():
         state["psa_status"] = "PSA_TOKEN secret not set - no population numbers"
         log("grading: " + state["psa_status"])
         return
@@ -268,7 +285,7 @@ def update_psa(entries, cheapest, data_dir, state, w, log, force=False):
     # count) though the reset had passed. The full check is the first check after the reset, so the day's
     # calls are still almost all there; the reserve only matters for a full check that runs late in the day.
     fresh = datetime.now(timezone.utc).hour in (EBAY_RESET_HOUR, EBAY_RESET_HOUR + 1)
-    lookups = PSA_NEW_PER_DAY if force or fresh or left is None or left - PSA_NEW_PER_DAY >= EBAY_RESERVE else 0
+    lookups = PSA_NEW_PER_DAY * len(psa_tokens()) if force or fresh or left is None or left - PSA_NEW_PER_DAY >= EBAY_RESERVE else 0
     if not lookups:
         log(f"grading: only {left} eBay calls left today - no new PSA cards looked up")
     try:

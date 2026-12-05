@@ -31,3 +31,4 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           PSA_TOKEN: ${{ secrets.PSA_TOKEN }}     # grading: looks up a few cards on PSA (uses the daily PSA calls)
+          PSA_TOKEN2: ${{ secrets.PSA_TOKEN2 }}     # a second PSA account, used when the first runs out

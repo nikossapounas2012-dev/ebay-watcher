@@ -63,6 +63,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PSA_TOKEN: ${{ secrets.PSA_TOKEN }}       # PSA population numbers for the grading page (optional)
+          PSA_TOKEN2: ${{ secrets.PSA_TOKEN2 }}     # a second PSA account, used when the first runs out
 
       # save even if Telegram failed, so prices are not lost
       - name: Save data
