@@ -251,8 +251,9 @@ def refresh_pop(key, spec, state, today, rows):
     rows.append([today, key, spec["spec"], spec["pop"]["total"], spec["pop"]["g10"], spec["pop"]["g9"]])
 
 
-def update_psa(entries, cheapest, data_dir, state, w, log):
-    """Finds PSA's spec for a few more cards and refreshes the oldest population numbers."""
+def update_psa(entries, cheapest, data_dir, state, w, log, force=False):
+    """Finds PSA's spec for a few more cards and refreshes the oldest population numbers.
+    force: look up new cards whatever eBay's count says (a PSA-only run, started by hand)."""
     if not os.getenv("PSA_TOKEN", "").strip():
         state["psa_status"] = "PSA_TOKEN secret not set - no population numbers"
         log("grading: " + state["psa_status"])
@@ -267,7 +268,7 @@ def update_psa(entries, cheapest, data_dir, state, w, log):
     # count) though the reset had passed. The full check is the first check after the reset, so the day's
     # calls are still almost all there; the reserve only matters for a full check that runs late in the day.
     fresh = datetime.now(timezone.utc).hour in (EBAY_RESET_HOUR, EBAY_RESET_HOUR + 1)
-    lookups = PSA_NEW_PER_DAY if fresh or left is None or left - PSA_NEW_PER_DAY >= EBAY_RESERVE else 0
+    lookups = PSA_NEW_PER_DAY if force or fresh or left is None or left - PSA_NEW_PER_DAY >= EBAY_RESERVE else 0
     if not lookups:
         log(f"grading: only {left} eBay calls left today - no new PSA cards looked up")
     try:
@@ -490,3 +491,25 @@ def top(data_dir, game, tier, n=5):
     cards = [c for c in data.get("cards", []) if c["game"] == game and c.get("tier") == tier
              and c.get("score") is not None and not c.get("later")]
     return sorted(cards, key=lambda c: -c["score"])[:n], data
+
+
+def psa_now(cards, pools, data_dir, log, w):
+    """PSA lookups without a full check (started by hand): pools holds only the PSA searches, so the listing
+    counts and sales history are left alone; only PSA numbers and the page data change."""
+    data_dir = Path(data_dir)
+    entries = [c for c in cards if c["kind"] in ("opcard", "rbcard")]
+    entries = list({e["key"]: e for e in entries}.values())
+    found = card_listings(entries, pools, w)
+    cheapest = {}
+    for key, grades in found.items():
+        cheapest[key] = {}
+        for grade in ("psa10", "psa9"):
+            items = [i for i in grades[grade] if price_of(i, w) is not None]
+            cheapest[key][grade] = min(items, key=lambda i: price_of(i, w)) if items else None
+    state_path = data_dir / STATE_FILE
+    state = load_json(state_path)
+    try:
+        update_psa(entries, cheapest, data_dir, state, w, log, force=True)
+    finally:
+        save_json(state_path, state, indent=1)
+    build_page_data(entries, data_dir, state, log)

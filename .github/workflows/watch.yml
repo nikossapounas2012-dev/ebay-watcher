@@ -12,6 +12,10 @@ on:
         description: "Check even if the last check was less than 100 minutes ago"
         type: boolean
         default: false
+      psa_now:
+        description: "Only look up PSA population numbers (grading page) - no price check"
+        type: boolean
+        default: false
 
 permissions:
   contents: write            # needed to save prices + history to the "data" branch
@@ -46,7 +50,12 @@ jobs:
           fi
 
       - name: Check prices
-        run: python ebay_watch.py --once ${{ inputs.force && '--force' || '' }}
+        run: |
+          if [ "${{ inputs.psa_now }}" = "true" ]; then
+            python ebay_watch.py --psa-now
+          else
+            python ebay_watch.py --once ${{ inputs.force && '--force' || '' }}
+          fi
         env:
           DATA_DIR: data
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}

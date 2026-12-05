@@ -1697,10 +1697,31 @@ def main():
     ap.add_argument("--once", action="store_true", help="run one pass and exit")
     ap.add_argument("--replies", action="store_true", help="only answer Telegram replies and exit")
     ap.add_argument("--force", action="store_true", help="check even if the last check was recent")
+    ap.add_argument("--psa-now", action="store_true",
+                    help="only the PSA searches and PSA lookups (grading page), saved to DATA_DIR")
     ap.add_argument("--dry-run", choices=["cards", "boxes", "sorcery", "frazetta", "onepiece", "opboxes",
                                           "riftbound", "collection", "grading", "all"],
                     help="search eBay and print the cheapest match for each line; saves and sends nothing")
     args = ap.parse_args()
+
+    if args.psa_now:
+        import grading
+        get_token()
+        pools = {}
+        for game, name, query, index in (("onepiece", "One Piece PSA", OP_GRADED_QUERY, op_codes_in),
+                                         ("riftbound", "Riftbound PSA", RB_GRADED_QUERY,
+                                          lambda title: set(RB_NUMBER_RE.findall(title)))):
+            by_code = {}
+            try:
+                read_bands(name, query, [(1, None)], by_code, set(), index)
+                pools[game] = (by_code, None)
+            except Exception as e:
+                log(f"{name}: error - {e}")
+                pools[game] = (None, "error")
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        grading.psa_now(load_op_cards() + load_rb_cards(), pools, DATA_DIR, log, sys.modules[__name__])
+        log(f"eBay calls left today: {ebay_calls_left()[1]}")
+        return
 
     if args.dry_run == "grading":
         # the full check's One Piece + Riftbound searches and grading data, into DATA_DIR (not the data branch)
