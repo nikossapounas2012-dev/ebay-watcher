@@ -10,11 +10,28 @@
   ],
   "Monkey.D.Luffy | OP09-119 | Manga | 68/23589/597068": [
    "v1|820256321438|0"
+  ],
+  "Shanks | OP01-120 | Alt Art Manga | 68/3188/454666": [
+   "v1|407346593505|0"
+  ],
+  "Roronoa Zoro | OP06-118 | Manga | 68/23496/587964": [
+   "v1|800974120173|0"
+  ],
+  "Tony Tony.Chopper | EB01-006 | Alt Art Manga | 68/23333/544532": [
+   "v1|117526469105|0"
   ]
  },
- "psa_status": "PSA error 403 (token wrong or expired, or the daily limit) {\"Message\":\"Access to this API is limited to approved customers.\"}",
+ "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
   "date": "2026-12-05",
-  "n": 1
+  "n": 2,
+  "per": [
+   1,
+   1
+  ],
+  "out": [
+   0,
+   1
+  ]
  }
 }
