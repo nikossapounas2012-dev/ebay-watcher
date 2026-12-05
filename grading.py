@@ -48,6 +48,7 @@ PSA_NEW_PER_DAY = 40       # new cards looked up a day: 1 eBay call + 2 PSA call
 PSA_REFRESH_DAYS = 7       # population numbers older than this are looked up again
 # eBay listing lookups for PSA certificates only when at least this many eBay calls are left today, i.e. on the
 # full check just after eBay's reset (~4,500 left), never later in the day when the checks need them all
+EBAY_RESET_HOUR = 8      # eBay's daily call limit resets at 08:00 UTC
 EBAY_RESERVE = 3500
 EBAY_ITEM_URL = "https://api.ebay.com/buy/browse/v1/item/"
 
@@ -70,7 +71,7 @@ MIN_SALES_DAYS = 7         # days of listings before the sales estimate is shown
 def ebay_day():
     """eBay's day: its call limit resets at 08:00 UTC (07:00 in summer), so the full check is the first
     check after that, when nearly all of the day's 5,000 calls are left."""
-    return (datetime.now(timezone.utc) - timedelta(hours=8)).date().isoformat()
+    return (datetime.now(timezone.utc) - timedelta(hours=EBAY_RESET_HOUR)).date().isoformat()
 
 
 def full_check_due(data_dir=DATA_DIR):
@@ -262,7 +263,11 @@ def update_psa(entries, cheapest, data_dir, state, w, log):
     by_key = {e["key"]: e for e in entries}
     rows, new, refreshed = [], 0, 0
     left, _ = w.ebay_calls_left()
-    lookups = PSA_NEW_PER_DAY if left is None or left - PSA_NEW_PER_DAY >= EBAY_RESERVE else 0
+    # eBay's count lags behind its daily reset: at 08:03 on 5 Dec 2026 it still said 460 left (yesterday's
+    # count) though the reset had passed. The full check is the first check after the reset, so the day's
+    # calls are still almost all there; the reserve only matters for a full check that runs late in the day.
+    fresh = datetime.now(timezone.utc).hour in (EBAY_RESET_HOUR, EBAY_RESET_HOUR + 1)
+    lookups = PSA_NEW_PER_DAY if fresh or left is None or left - PSA_NEW_PER_DAY >= EBAY_RESERVE else 0
     if not lookups:
         log(f"grading: only {left} eBay calls left today - no new PSA cards looked up")
     try:

@@ -1291,8 +1291,15 @@ def send_telegram(text, preview=False):
         log(f"Telegram not sent: {', '.join(missing)} not set")
         return
     try:
-        telegram_call("sendMessage", {"chat_id": chat, "text": text,
-                                      "disable_web_page_preview": "false" if preview else "true"})
+        params = {"chat_id": chat, "text": text, "disable_web_page_preview": "false" if preview else "true"}
+        try:
+            telegram_call("sendMessage", params)
+        except urllib.error.HTTPError:
+            raise
+        except Exception as e:          # a dropped connection (5 Dec 2026: "Connection reset by peer"): once more
+            log(f"Telegram: {e} - trying again")
+            time.sleep(5)
+            telegram_call("sendMessage", params)
         log("Telegram sent")
     except urllib.error.HTTPError as e:
         telegram_failed = True
