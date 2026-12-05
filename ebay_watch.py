@@ -135,7 +135,7 @@ OP_GRADED = "PSA 10"                  # every card line is also watched as this 
 # (the plain Super Rare titled "Special Foil", a promo reprint...), so it doesn't count - for PSA copies too
 OP_MIN_MARKET_SHARE = 0.3
 OP_NAME_SKIP = {"the", "and", "of", "with", "us", "st", "mr", "ms", "miss", "dr"}
-OP_LANGUAGE_WORDS = {"japanese", "japan", "jp", "jpn", "chinese", "cn", "korean", "kr", "asia", "asian",
+OP_LANGUAGE_WORDS = {"japanese", "japan", "jap", "jp", "jpn", "chinese", "cn", "korean", "kr", "asia", "asian",
                      "french", "thai", "simplified", "traditional"}
 OP_EXCLUDE_WORDS = {"proxy", "orica", "custom", "replica", "fake", "bundle", "lot", "joblot", "playset",
                     "x2", "2x", "x3", "3x", "x4", "4x", "sleeve", "sleeves", "playmat", "binder", "digital",
