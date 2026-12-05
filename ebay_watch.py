@@ -1700,7 +1700,7 @@ def main():
     ap.add_argument("--psa-now", action="store_true",
                     help="only the PSA searches and PSA lookups (grading page), saved to DATA_DIR")
     ap.add_argument("--dry-run", choices=["cards", "boxes", "sorcery", "frazetta", "onepiece", "opboxes",
-                                          "riftbound", "collection", "grading", "all"],
+                                          "riftbound", "collection", "grading", "psa-probe", "all"],
                     help="search eBay and print the cheapest match for each line; saves and sends nothing")
     args = ap.parse_args()
 
@@ -1721,6 +1721,33 @@ def main():
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         grading.psa_now(load_op_cards() + load_rb_cards(), pools, DATA_DIR, log, sys.modules[__name__])
         log(f"eBay calls left today: {ebay_calls_left()[1]}")
+        return
+
+    if args.dry_run == "psa-probe":
+        # what PSA answers from here, to tell a wrong path from a refused token (tokens are never printed)
+        import grading
+        cert = "92644652"           # a PSA 10 Portgas.D.Ace OP03-001 listed on eBay (cert in its title)
+        tokens = {n: os.getenv(n, "").strip() for n in grading.PSA_TOKEN_NAMES}
+        tries = [("made-up path, no token", "cert/NoSuchMethod/1", None),
+                 ("cert path, no token", f"cert/GetByCertNumber/{cert}", None),
+                 ("cert path, made-up token", f"cert/GetByCertNumber/{cert}", "bearer madeup123")]
+        for n, t in tokens.items():
+            if t:
+                tries += [(f"cert path, {n} as 'bearer'", f"cert/GetByCertNumber/{cert}", f"bearer {t}"),
+                          (f"cert path, {n} as 'Bearer'", f"cert/GetByCertNumber/{cert}", f"Bearer {t}")]
+            else:
+                log(f"{n} not set")
+        for label, path, auth in tries:
+            headers = {"Accept": "application/json", **({"Authorization": auth} if auth else {})}
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f"{grading.PSA_API}/{path}", headers=headers),
+                                            timeout=30) as r:
+                    code, body = r.status, r.read().decode(errors="ignore")
+            except urllib.error.HTTPError as e:
+                code, body = e.code, e.read().decode(errors="ignore")
+            except Exception as e:
+                code, body = "-", repr(e)
+            log(f"PSA {label}: {code} {body[:300]}")
         return
 
     if args.dry_run == "grading":

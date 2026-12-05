@@ -9,7 +9,7 @@ on:
       what:
         description: "Which list to search"
         type: choice
-        options: [riftbound, onepiece, opboxes, grading, collection, frazetta, boxes, sorcery, cards, all]
+        options: [riftbound, onepiece, opboxes, grading, psa-probe, collection, frazetta, boxes, sorcery, cards, all]
         default: riftbound
 
 jobs:
