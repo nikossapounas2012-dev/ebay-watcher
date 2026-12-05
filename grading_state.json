@@ -1,6 +1,20 @@
 {
  "last_full": "2026-12-05",
  "specs": {},
- "tried_certs": {},
- "psa_status": "ok"
+ "tried_certs": {
+  "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
+   "v1|327467833632|0"
+  ],
+  "Monkey.D.Luffy | OP05-119 | Manga | 68/23496/587963": [
+   "v1|237209540362|0"
+  ],
+  "Monkey.D.Luffy | OP09-119 | Manga | 68/23589/597068": [
+   "v1|820256321438|0"
+  ]
+ },
+ "psa_status": "PSA error 403 (token wrong or expired, or the daily limit) {\"Message\":\"Access to this API is limited to approved customers.\"}",
+ "psa_calls": {
+  "date": "2026-12-05",
+  "n": 1
+ }
 }
