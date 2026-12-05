@@ -1353,8 +1353,7 @@ def answer_replies(state):
             send_deals(cards, state)
             log(f"Answered reply: {text}")
             continue
-        if text.lower().strip() in ("grade", "grading", "grade op", "grade rb", "grade riftbound",
-                                    "grade one piece"):
+        if re.fullmatch(r"grad(?:e|ing)(?:\s+(?:op|rb|riftbound|one piece|elite|mid|low))*", text.lower().strip()):
             send_grading(text.lower())
             log(f"Answered reply: {text}")
             continue
@@ -1370,7 +1369,8 @@ def answer_replies(state):
                           "to get the eBay link.\nReply 'list' for everything, 'list cards', 'list boxes', "
                           "'list sorcery', 'list frazetta', 'list riftbound', or e.g. 'list goat' for one section.\n"
                           "Reply 'deals' for everything at/under its target price or 20%+ under market.\n"
-                          "Reply 'grade' for the One Piece and Riftbound cards most worth sending to PSA.\n"
+                          "Reply 'grade' for the One Piece and Riftbound cards most worth sending to PSA, by price tier "
+                          "(Elite £50+, Mid £5-50, Low under £5), or e.g. 'grade elite', 'grade op mid'.\n"
                           "Collection: 'own S12 £40' (any number), 'own Sorcery | Aino | Beta | Foil | £25' "
                           "(any Sorcery card), 'sold C3', 'collection' for what it's worth now.")
             continue
@@ -1523,20 +1523,26 @@ def send_deals(cards, state):
 
 
 def send_grading(text):
-    """The best grading scores (see grading.py), One Piece and/or Riftbound."""
+    """The best grading scores (see grading.py): top 5 per price tier, One Piece and/or Riftbound.
+    'grade elite' / 'grade mid' / 'grade low': that tier only (top 10)."""
     import grading
-    games = ([("onepiece", "One Piece")] if "rb" not in text and "riftbound" not in text else []) + \
-            ([("riftbound", "Riftbound")] if "op" not in text and "one piece" not in text else [])
+    words = set(text.split())
+    games = ([("onepiece", "One Piece")] if "rb" not in words and "riftbound" not in words else []) + \
+            ([("riftbound", "Riftbound")] if "op" not in words and "one" not in words else [])
+    tiers = [t for t in grading.TIERS if t[0] in words] or grading.TIERS
     lines, data = [], {}
     for game, name in games:
-        best, data = grading.top(DATA_DIR, game)
-        lines.append(f"\n{name}")
-        for c in best:
-            m = c["metrics"]
-            lines.append(f"{c['num']}. {c['label']}: {c['score']:.0f} · EV {'-' * (m['ev'] < 0)}£{abs(m['ev']):.0f} "
-                         f"(ROI {m['roi']:.0%}) · gem {m['gem']:.0%} · PSA 10 £{c['psa10']['low']:.0f}")
-        if not best:
-            lines.append("no scores yet (they need PSA population numbers - see the grading page)")
+        for tier, tier_name, _ in tiers:
+            best, data = grading.top(DATA_DIR, game, tier, 10 if len(tiers) == 1 else 5)
+            if not best and game == "riftbound" and tier == "low":
+                continue                                # no Riftbound overnumbered card is that cheap
+            lines.append(f"\n{name} · {tier_name}")
+            for c in best:
+                m = c["metrics"]
+                lines.append(f"{c['num']}. {c['label']}: {c['score']:.0f} · EV {'-' * (m['ev'] < 0)}£{abs(m['ev']):.0f} "
+                             f"(ROI {m['roi']:.0%}) · gem {m['gem']:.0%} · PSA 10 £{c['psa10']['low']:.0f}")
+            if not best:
+                lines.append("no scores yet (they need PSA population numbers - see the grading page)")
     lines.append(f"\nDefault costs; change them on the grading page: https://{REPO_PAGES}/grading.html")
     send_long(f"🎓 Grading scores ({(data.get('updated') or 'not yet')[:10]})\n", lines)
 

@@ -53,6 +53,10 @@ h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
   color: var(--muted); background: var(--bg); border-top: 1px solid var(--border);
 }
 .section-head:first-child { border-top: 0; }
+.tier-head { padding: 12px 16px; font-size: 15px; font-weight: 700; background: var(--panel); border-top: 2px solid var(--line); }
+.tier-head:first-child { border-top: 0; }
+.tier-head small { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
+.tier-head + .section-head { border-top: 0; }
 .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--panel); border: 1px solid var(--border);
   border-radius: 10px; margin: 0 0 16px; max-width: 100%; }
 .tabs button { font: inherit; font-weight: 600; font-size: 14px; color: var(--muted); background: none; border: 0;
@@ -155,6 +159,12 @@ td.r, th.r { text-align: right; }
   <div class="controls">
     <input id="q" type="search" placeholder="Search card, set code or number" aria-label="Search">
     <select id="section" aria-label="Section"><option value="">All sections</option></select>
+    <select id="tier" aria-label="Price tier" hidden>
+      <option value="">All tiers</option>
+      <option value="elite">Elite £50+</option>
+      <option value="mid">Mid £5–50</option>
+      <option value="low">Low under £5</option>
+    </select>
     <select id="show" aria-label="Show">
       <option value="all">All printings</option>
       <option value="listed">Listed now</option>
@@ -689,11 +699,26 @@ function detailHTML(c) {
     ${rows ? `<div class="tbl"><table><thead><tr><th>eBay change</th><th class="r">Price</th><th class="hide-sm">Postage</th><th>Seller</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}`;
 }
 
+// One Piece and Riftbound are split into price tiers by what a raw copy is worth: the market price, else the
+// cheapest eBay listing. A PSA 10 line (G) goes in its raw card's tier. Same split as the grading page.
+const TIERS = [["elite", "Elite", "£50 and up", 50], ["mid", "Mid", "£5–50", 5], ["low", "Low", "under £5", 0]];
+const TIER_MODES = ["onepiece", "riftbound"];
+function setTiers() {
+  if (!TIER_MODES.includes(mode)) return;
+  const worth = (c) => (c.market && c.market.price) || (c.current && c.current.price) || null;
+  const raw = new Map(cards.filter((c) => c.kind !== "opgraded").map((c) => [c.key, c]));
+  for (const c of cards) {
+    const p = worth(c.kind === "opgraded" ? raw.get(c.imgKey) || c : c);
+    c.tier = p ? TIERS.find((t) => p >= t[3])[0] : null;
+  }
+}
+
 function render() {
   const q = $("q").value.trim().toLowerCase(), sec = $("section").value, show = $("show").value, sort = $("sort").value;
+  const tiered = TIER_MODES.includes(mode), tier = tiered ? $("tier").value : "";
   const keep = { all: () => true, listed: (c) => c.current, atlow: (c) => c.atLow, deals: (c) => c.vsMarket !== null && c.vsMarket < 0 };
   let rows = cards.filter((c) => (!q || q.split(/\s+/).every((w) => c.search.includes(w)))
-    && (!sec || c.section === sec) && keep[show](c));
+    && (!sec || c.section === sec) && (!tier || c.tier === tier) && keep[show](c));
   const price = (c) => (c.current ? c.current.price : Infinity);
   if (sort === "asc") rows.sort((a, b) => price(a) - price(b));
   if (sort === "desc") rows.sort((a, b) => (b.current ? b.current.price : -1) - (a.current ? a.current.price : -1));
@@ -703,6 +728,9 @@ function render() {
   if (sort === "mktdesc") rows.sort((a, b) => (mkt(b) ?? -1) - (mkt(a) ?? -1));
   if (sort === "drop") rows.sort((a, b) => (a.drop ?? Infinity) - (b.drop ?? Infinity));
   if (sort === "deal") rows.sort((a, b) => (a.vsMarket ?? Infinity) - (b.vsMarket ?? Infinity));
+  const order = (c) => { const i = TIERS.findIndex((t) => t[0] === c.tier); return i < 0 ? 9 : i; };
+  const split = tiered && !tier;
+  if (split) rows.sort((a, b) => order(a) - order(b));     // stable: keeps the chosen sort within each tier
 
   const list = $("list"); list.innerHTML = "";
   list.className = "list " + mode;
@@ -713,8 +741,15 @@ function render() {
       : `<div class="msg">No ${/box/.test(mode) ? "boxes" : "cards"} match.</div>`;
     return;
   }
-  let shown = null;
+  let shown = null, shownTier;
   for (const c of rows) {
+    if (split && c.tier !== shownTier) {
+      shownTier = c.tier; shown = null;
+      const t = TIERS.find((t) => t[0] === c.tier), n = rows.filter((x) => x.tier === c.tier).length;
+      const h = document.createElement("div"); h.className = "tier-head";
+      h.innerHTML = t ? `${t[1]}<small>${t[2]} · ${n}</small>` : `No price yet<small>${n}</small>`;
+      list.appendChild(h);
+    }
     if (sort === "num" && c.section !== shown) {
       const h = document.createElement("div"); h.className = "section-head"; h.textContent = c.section || "Cards";
       list.appendChild(h); shown = c.section;
@@ -854,6 +889,8 @@ LEGENDS.collection = `<span><b>Worth</b>: Cardmarket, else TCGplayer, else eBay 
 function setMode(m) {
   mode = m;
   cards = data[mode];
+  setTiers();
+  $("tier").hidden = !TIER_MODES.includes(mode);
   for (const t of document.querySelectorAll(".tabs button")) t.setAttribute("aria-selected", t.dataset.mode === mode);
   history.replaceState(null, "", mode === "cards" ? location.pathname + location.search : "#" + mode);
   $("legend").innerHTML = LEGENDS[mode];
@@ -870,7 +907,9 @@ function setMode(m) {
 }
 
 for (const t of document.querySelectorAll(".tabs button")) t.addEventListener("click", () => setMode(t.dataset.mode));
-for (const id of ["q", "section", "show", "sort"]) $(id).addEventListener("input", render);
+for (const id of ["q", "section", "show", "sort", "tier"]) $(id).addEventListener("input", render);
+try { $("tier").value = localStorage.getItem("tier") || ""; } catch (e) {}
+$("tier").addEventListener("input", () => { try { localStorage.setItem("tier", $("tier").value); } catch (e) {} });
 // remember the chosen sort between visits
 try { const saved = localStorage.getItem("sort"); if (saved && $("sort").querySelector(`option[value="${saved}"]`)) $("sort").value = saved; } catch (e) {}
 $("sort").addEventListener("input", () => { try { localStorage.setItem("sort", $("sort").value); } catch (e) {} });

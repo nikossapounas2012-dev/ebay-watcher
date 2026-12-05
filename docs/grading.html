@@ -34,6 +34,11 @@ a { color: var(--line); }
 .tabs button { font: inherit; font-weight: 600; font-size: 14px; color: var(--muted); background: none; border: 0;
   border-radius: 7px; padding: 7px 14px; cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--line); color: #fff; }
+.tabs.tiers { margin: 0; }
+.tabs.tiers button { font-size: 13px; padding: 5px 11px; }
+tr.group td { text-align: left; font-weight: 700; font-size: 13px; background: var(--bg); position: sticky; top: 33px; }
+tr.group:hover td { background: var(--bg); }
+tr.group small { color: var(--muted); font-weight: 400; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 16px; }
 .stat b { display: block; font-size: 20px; }
 .stat span { color: var(--muted); font-size: 13px; }
@@ -89,6 +94,12 @@ tr:hover td { background: var(--hover); }
 
   <div class="controls">
     <input id="q" type="search" placeholder="Search card, number or set (OP05, P12…)" aria-label="Search">
+    <div class="tabs tiers" role="tablist" aria-label="Price tier" id="tiers">
+      <button role="tab" data-tier="">All tiers</button>
+      <button role="tab" data-tier="elite">Elite £50+</button>
+      <button role="tab" data-tier="mid">Mid £5–50</button>
+      <button role="tab" data-tier="low">Low under £5</button>
+    </div>
     <label><input type="checkbox" id="scored" checked> Only cards with a score</label>
     <label id="laterBox"><input type="checkbox" id="later"> Include OP14 and later</label>
   </div>
@@ -123,8 +134,11 @@ tr:hover td { background: var(--hover); }
         <li><b>Trend</b>: TCGplayer's 30-day average against its 90-day average (rising = above 0%).</li>
         <li><b>Score</b> (0–100) = 100 × (ROI weight × rank(ROI) + STR weight × rank(STR) + Mult weight × rank(Mult)
           + Pop weight × (1 − rank(PSA 10s)) + Growth weight × (1 − rank(Pop growth))). rank is Excel's PERCENTRANK.INC
-          within the game shown, so a score compares cards on this list, not with any fixed standard. A missing number
+          within the game and tier shown, so a score compares cards on this list, not with any fixed standard. A missing number
           counts as the middle (0.5). Only cards with a gem rate and a PSA 10 price get a score.</li>
+        <li><b>Tiers</b>, by what a raw copy is worth (TCGplayer market price, else the cheapest UK eBay listing):
+          Elite £50 and up, Mid £5–50, Low under £5. Scores are ranked within the game and tier, so a £3 card is
+          compared with other cheap cards, not with a £500 one.</li>
         <li>PSA numbers come from PSA's public API, a few new cards a day, each refreshed about weekly. A card is
           found through the certificate number of a slab listed on eBay, so cards with no UK PSA listing have none
           yet. Not counted: CGC, BGS and ACE populations, raw condition, reprint risk.</li>
@@ -157,6 +171,14 @@ const sign = (n) => n == null ? "" : n > 0 ? "pos" : n < 0 ? "neg" : "";
 let data = null, defaults = null, settings = null;
 let game = ["onepiece", "riftbound"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "onepiece";
 let sortKey = "score", sortDir = -1;
+const TIERS = [["elite", "Elite", "£50 and up", 50], ["mid", "Mid", "£5–50", 5], ["low", "Low", "under £5", 0]];
+let tier = "";
+try { tier = localStorage.getItem("grading-tier") || ""; } catch {}
+// tier from what a raw copy is worth: TCGplayer market price, else the cheapest UK eBay listing (as grading.py)
+function tierOf(c) {
+  const p = c.tcg || c.raw.low;
+  return p ? TIERS.find((t) => p >= t[3])[0] : null;
+}
 
 // ---- the same formulas as grading.py ----
 function metrics(c, s) {
@@ -185,7 +207,10 @@ function percentRank(values) {
   const n = known.length;
   return values.map((v) => v == null ? null : n < 2 ? 0.5 : known.filter((k) => k < v).length / (n - 1));
 }
-function score(list, s) {
+function score(all, s) {   // ranked within each tier
+  for (const t of [...TIERS.map((t) => t[0]), null]) scoreGroup(all.filter((c) => c.tier === t), s);
+}
+function scoreGroup(list, s) {
   const ms = list.map((c) => metrics(c, s));
   const ranks = {};
   for (const k of ["roi", "str", "mult", "p10", "growth"]) ranks[k] = percentRank(ms.map((m) => m[k]));
@@ -254,8 +279,10 @@ function heat(s) {   // red → amber → green, faint so the number stays reada
 function draw() {
   if (!data) return;
   const q = $("q").value.trim().toLowerCase();
-  const all = data.cards.filter((c) => c.game === game && ($("later").checked || !c.later));
-  score(all, settings);
+  const inGame = data.cards.filter((c) => c.game === game && ($("later").checked || !c.later));
+  inGame.forEach((c) => { c.tier = tierOf(c); });
+  score(inGame, settings);
+  const all = inGame.filter((c) => !tier || c.tier === tier);
   let list = all.filter((c) => (!$("scored").checked || c.m.score != null)
     && (!q || `${c.num} ${c.label} ${c.section}`.toLowerCase().includes(q)));
   const col = COLS.find((c) => c[0] === sortKey) || COLS[2];
@@ -266,6 +293,8 @@ function draw() {
     if (y == null) return -1;
     return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
   });
+  const order = (c) => { const i = TIERS.findIndex((t) => t[0] === c.tier); return i < 0 ? 9 : i; };
+  if (!tier) list.sort((a, b) => order(a) - order(b));     // stable: keeps the column sort within each tier
   const scored = all.filter((c) => c.m.score != null);
   const good = scored.filter((c) => c.m.ev > 0).length;
   $("stats").innerHTML = [
@@ -281,7 +310,17 @@ function draw() {
   }
   const head = COLS.map(([k, label, cls]) => `<th class="${cls.split(" ")[0]}" data-k="${k}"${k === sortKey
     ? ` aria-sort="${sortDir < 0 ? "descending" : "ascending"}"` : ""}>${label}</th>`).join("");
-  const rows = list.map((c) => `<tr>${COLS.map(([, , cls, cell]) => `<td class="${cls}">${cell(c)}</td>`).join("")}</tr>`).join("");
+  let shown;
+  const rows = list.map((c) => {
+    let h = "";
+    if (!tier && c.tier !== shown) {
+      shown = c.tier;
+      const t = TIERS.find((t) => t[0] === c.tier), n = list.filter((x) => x.tier === c.tier).length;
+      h = `<tr class="group"><td colspan="${COLS.length}">${t ? `${t[1]} <small>${t[2]} · ${n} cards</small>`
+        : `No price yet <small>${n} cards</small>`}</td></tr>`;
+    }
+    return h + `<tr>${COLS.map(([, , cls, cell]) => `<td class="${cls}">${cell(c)}</td>`).join("")}</tr>`;
+  }).join("");
   $("tbl").innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 $("tbl").addEventListener("click", (e) => {
@@ -291,11 +330,15 @@ $("tbl").addEventListener("click", (e) => {
   else { sortKey = th.dataset.k; sortDir = ["num", "card"].includes(sortKey) ? 1 : -1; }
   draw();
 });
-for (const b of document.querySelectorAll(".tabs button")) {
+for (const b of document.querySelectorAll("[data-game]")) {
   b.onclick = () => { game = b.dataset.game; history.replaceState(null, "", "#" + game); tabs(); draw(); };
 }
+for (const b of document.querySelectorAll("[data-tier]")) {
+  b.onclick = () => { tier = b.dataset.tier; try { localStorage.setItem("grading-tier", tier); } catch {} tabs(); draw(); };
+}
 function tabs() {
-  for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", b.dataset.game === game);
+  for (const b of document.querySelectorAll("[data-game]")) b.setAttribute("aria-selected", b.dataset.game === game);
+  for (const b of document.querySelectorAll("[data-tier]")) b.setAttribute("aria-selected", b.dataset.tier === tier);
 }
 ["q", "scored", "later"].forEach((id) => $(id).addEventListener("input", draw));
 

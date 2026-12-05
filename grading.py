@@ -61,6 +61,9 @@ DEFAULTS = {
     "weights": {"roi": 0.35, "str": 0.25, "mult": 0.15, "pop": 0.15, "growth": 0.10},
 }
 GRADES = ("raw", "psa10", "psa9")
+# price tiers (£, a raw copy: TCGplayer market price, else the cheapest UK eBay listing). Scores are ranked
+# within a game and tier, so a £2 card is compared with other £2 cards. Same split on both web pages.
+TIERS = [("elite", "Elite £50+", 50), ("mid", "Mid £5-50", 5), ("low", "Low under £5", 0)]
 MIN_SALES_DAYS = 7         # days of listings before the sales estimate is shown
 
 
@@ -369,11 +372,19 @@ def card_metrics(c, s):
     return m
 
 
+def tier_of(c):
+    """'elite', 'mid', 'low' or None (no price at all), from TCGplayer's market price, else the cheapest raw listing."""
+    price = c["tcg"] or c["raw"]["low"]
+    if not price:
+        return None
+    return next(t for t, _, floor in TIERS if price >= floor)
+
+
 def scores(cards, s):
-    """Score 0-100 per card, ranked within its game (One Piece and Riftbound are different markets)."""
+    """Score 0-100 per card, ranked within its game and price tier (different markets)."""
     w = s["weights"]
-    for game in {c["game"] for c in cards}:
-        group = [c for c in cards if c["game"] == game]
+    for group_key in {(c["game"], c["tier"]) for c in cards}:
+        group = [c for c in cards if (c["game"], c["tier"]) == group_key]
         ms = [card_metrics(c, s) for c in group]
         ranks = {k: percent_rank([m[k] for m in ms]) for k in ("roi", "str", "mult", "p10", "growth")}
         for i, (c, m) in enumerate(zip(group, ms)):
@@ -441,6 +452,7 @@ def build_page_data(entries, data_dir, state, log):
                 days = (today - date.fromisoformat(old[0][0])).days
                 c["pop"]["growth90"] = round((c["pop"]["g10"] - old[0][1]) / old[0][1] * 90 / days, 3)
                 c["pop"]["growth_days"] = days
+        c["tier"] = tier_of(c)
         cards.append(c)
     scores(cards, DEFAULTS)
     psa = {"status": state.get("psa_status", ""), "known": len(specs),
@@ -467,9 +479,9 @@ def update(cards, pools, data_dir, log, w):
     build_page_data(entries, data_dir, state, log)
 
 
-def top(data_dir, game, n=10):
-    """The best-scoring cards of a game, for Telegram."""
+def top(data_dir, game, tier, n=5):
+    """The best-scoring cards of a game and price tier, for Telegram."""
     data = load_json(Path(data_dir) / OUT_FILE)
-    cards = [c for c in data.get("cards", []) if c["game"] == game and c.get("score") is not None
-             and not c.get("later")]
+    cards = [c for c in data.get("cards", []) if c["game"] == game and c.get("tier") == tier
+             and c.get("score") is not None and not c.get("later")]
     return sorted(cards, key=lambda c: -c["score"])[:n], data
