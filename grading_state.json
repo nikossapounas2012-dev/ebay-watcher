@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-05",
+ "last_full": "2026-12-06",
  "specs": {},
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
@@ -19,11 +19,17 @@
   ],
   "Tony Tony.Chopper | EB01-006 | Alt Art Manga | 68/23333/544532": [
    "v1|117526469105|0"
+  ],
+  "Sanji | OP06-119 | Manga | 68/24305/654637": [
+   "v1|800974096427|0"
+  ],
+  "Trafalgar Law | OP05-069 | Alt Art Manga | 68/23213/527019": [
+   "v1|168537145004|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "n": 2,
   "per": [
    1,
