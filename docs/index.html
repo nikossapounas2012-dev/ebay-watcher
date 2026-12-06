@@ -76,6 +76,9 @@ h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
 .who { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .who > span { min-width: 0; }
 .thumb { flex: none; width: 40px; height: 54px; object-fit: contain; border-radius: 4px; background: var(--hover); }
+/* the card's picture, large, while the pointer is over its thumbnail (mouse / trackpad only) */
+#peek { position: fixed; z-index: 50; width: 280px; max-height: 88vh; object-fit: contain; pointer-events: none;
+  border-radius: 12px; background: var(--panel); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35); }
 .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .meta { color: var(--muted); font-size: 13px; }
 .price { text-align: right; }
@@ -913,6 +916,29 @@ $("tier").addEventListener("input", () => { try { localStorage.setItem("tier", $
 // remember the chosen sort between visits
 try { const saved = localStorage.getItem("sort"); if (saved && $("sort").querySelector(`option[value="${saved}"]`)) $("sort").value = saved; } catch (e) {}
 $("sort").addEventListener("input", () => { try { localStorage.setItem("sort", $("sort").value); } catch (e) {} });
+// bigger picture on hover: TCGplayer's 400px image / eBay's 500px photo in place of the thumbnail's
+const peek = Object.assign(document.createElement("img"), { id: "peek", alt: "", hidden: true, referrerPolicy: "no-referrer" });
+document.body.appendChild(peek);
+const bigImage = (src) => src.replace(/_200w\.jpg$/, "_400w.jpg").replace(/\/s-l\d+\.(jpg|webp|png)$/, "/s-l500.$1");
+function placePeek(thumb) {
+  const r = thumb.getBoundingClientRect(), w = 280, h = Math.min(peek.naturalHeight / (peek.naturalWidth || 1) * w || 390, innerHeight * 0.88);
+  const left = r.right + 12 + w < innerWidth ? r.right + 12 : Math.max(8, r.left - 12 - w);
+  peek.style.left = left + "px";
+  peek.style.top = Math.min(Math.max(8, r.top + r.height / 2 - h / 2), innerHeight - h - 8) + "px";
+}
+if (matchMedia("(hover: hover)").matches) {
+  document.addEventListener("mouseover", (e) => {
+    const t = e.target.closest && e.target.closest("img.thumb");
+    if (!t) return;
+    peek.src = bigImage(t.currentSrc || t.src);
+    peek.hidden = false;
+    placePeek(t);
+    peek.onload = () => placePeek(t);
+  });
+  document.addEventListener("mouseout", (e) => { if (e.target.closest && e.target.closest("img.thumb")) peek.hidden = true; });
+  addEventListener("scroll", () => { peek.hidden = true; }, { passive: true });
+}
+
 let rt, lastW = innerWidth;
 addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(render, 150); });
 load();

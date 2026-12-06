@@ -60,6 +60,7 @@ DEFAULTS = {
     "vat": 0.20,             # import VAT/duty on the way back, as a share of the grading fee
     "sell_fee": 0.13,        # eBay's fee when the slab sells
     "ask_discount": 0.10,    # slabs sell for about this much under the cheapest listing
+    "assumed_gem": 0.40,     # the score without pop numbers takes every card's gem rate to be this
     "weights": {"roi": 0.35, "str": 0.25, "mult": 0.15, "pop": 0.15, "growth": 0.10},
 }
 GRADES = ("raw", "psa10", "psa9")
@@ -382,11 +383,13 @@ def card_metrics(c, s):
     cost = s["grading_fee"] * (1 + s["vat"]) + s["postage"]
     pop = c.get("pop") or {}
     m["gem"] = pop["g10"] / pop["total"] if pop.get("total") else None
-    if raw and g10 and m["gem"] is not None:
-        m["ev"] = round((m["gem"] * g10 + (1 - m["gem"]) * g9) * (1 - s["sell_fee"]) - raw - cost, 2)
-        m["roi"] = round(m["ev"] / (raw + cost), 3)
-    else:
-        m["ev"] = m["roi"] = None
+    # ev / roi: with the card's gem rate (pop numbers); ev0 / roi0: with the assumed gem rate (no pop needed)
+    for suffix, gem in (("", m["gem"]), ("0", s["assumed_gem"])):
+        if raw and g10 and gem is not None:
+            ev = round((gem * g10 + (1 - gem) * g9) * (1 - s["sell_fee"]) - raw - cost, 2)
+            m["ev" + suffix], m["roi" + suffix] = ev, round(ev / (raw + cost), 3)
+        else:
+            m["ev" + suffix] = m["roi" + suffix] = None
     m["mult"] = round(g10 / raw, 2) if raw and g10 else None
     listed, sold = c["raw"]["listed"], c["raw"]["sold30"]
     m["str"] = round(sold / listed, 2) if sold is not None and listed else None
@@ -409,15 +412,40 @@ def scores(cards, s):
     for group_key in {(c["game"], c["tier"]) for c in cards}:
         group = [c for c in cards if (c["game"], c["tier"]) == group_key]
         ms = [card_metrics(c, s) for c in group]
-        ranks = {k: percent_rank([m[k] for m in ms]) for k in ("roi", "str", "mult", "p10", "growth")}
+        ranks = {k: percent_rank([m[k] for m in ms]) for k in ("roi", "roi0", "str", "mult", "p10", "growth")}
+        no_pop = (w["roi"] + w["str"] + w["mult"]) or 1
         for i, (c, m) in enumerate(zip(group, ms)):
             c["metrics"] = m
-            if m["roi"] is None:
-                c["score"] = None
-                continue
             r = {k: (ranks[k][i] if ranks[k][i] is not None else 0.5) for k in ranks}
-            c["score"] = round(100 * (w["roi"] * r["roi"] + w["str"] * r["str"] + w["mult"] * r["mult"]
-                                      + w["pop"] * (1 - r["p10"]) + w["growth"] * (1 - r["growth"])), 1)
+            # with pop: needs the card's gem rate; without: the assumed gem rate, and no pop terms
+            c["score"] = None if m["roi"] is None else round(100 * (
+                w["roi"] * r["roi"] + w["str"] * r["str"] + w["mult"] * r["mult"]
+                + w["pop"] * (1 - r["p10"]) + w["growth"] * (1 - r["growth"])), 1)
+            c["score0"] = None if m["roi0"] is None else round(100 * (
+                w["roi"] * r["roi0"] + w["str"] * r["str"] + w["mult"] * r["mult"]) / no_pop, 1)
+
+
+def pc_summary(pc):
+    """A PriceCharting card (pricecharting.py) for the page: link, and per grader 10s / 9s / total / growth."""
+    out = {"url": f"https://www.pricecharting.com/pop/item/{pc['set']}/{pc['uri']}", "name": pc["name"],
+           "date": pc["date"]}
+    for i, grader in ((1, "psa"), (2, "cgc")):
+        counts = pc.get(grader) or {}
+        if not counts.get("total"):
+            out[grader] = None
+            continue
+        out[grader] = {"total": counts["total"], "g10": counts.get("10", 0), "g9": counts.get("9", 0)}
+        # growth of all graded copies over ~3 months, from PriceCharting's monthly history, scaled to 90 days
+        hist = [(row[0], row[i]) for row in pc.get("history", []) if row[i]]
+        if len(hist) >= 2:
+            last_m, last_v = hist[-1]
+            y, mo = map(int, last_m.split("-"))
+            back = [(m, v) for m, v in hist if (y * 12 + mo) - (int(m[:4]) * 12 + int(m[5:])) >= 2]
+            if back:
+                m, v = min(back, key=lambda h: abs((y * 12 + mo) - (int(h[0][:4]) * 12 + int(h[0][5:])) - 3))
+                months = (y * 12 + mo) - (int(m[:4]) * 12 + int(m[5:]))
+                out[grader]["growth90"] = round((last_v - v) / v * 3 / months, 3)
+    return out
 
 
 def build_page_data(entries, data_dir, state, log):
@@ -442,6 +470,7 @@ def build_page_data(entries, data_dir, state, log):
     for row in read_csv(data_dir / POP_FILE):
         pops.setdefault(row["card"], []).append((row["date"], int(row["grade10"])))
     specs = state.get("specs", {})
+    pc_pops = load_json(data_dir / "pc_pops.json")       # pricecharting.py
     cards = []
     for e in entries:
         key = e["key"]
@@ -464,8 +493,11 @@ def build_page_data(entries, data_dir, state, log):
                 "days": tracked,
             }
         spec = specs.get(key)
+        pc = pc_pops.get(key)
+        if pc:
+            c["pc"] = pc_summary(pc)
         if spec and spec.get("pop"):
-            c["pop"] = dict(spec["pop"])
+            c["pop"] = dict(spec["pop"], source="PSA")
             c["psa"] = spec.get("psa", "")
             c["spec"] = spec["spec"]
             hist = sorted(pops.get(key, []))
@@ -475,6 +507,12 @@ def build_page_data(entries, data_dir, state, log):
                 days = (today - date.fromisoformat(old[0][0])).days
                 c["pop"]["growth90"] = round((c["pop"]["g10"] - old[0][1]) / old[0][1] * 90 / days, 3)
                 c["pop"]["growth_days"] = days
+        elif pc:
+            # PriceCharting: PSA's counts where it has them, else CGC's (gem rate is mostly about the printing)
+            for grader in ("psa", "cgc"):
+                if c["pc"][grader]:
+                    c["pop"] = dict(c["pc"][grader], source=grader.upper())
+                    break
         c["tier"] = tier_of(c)
         cards.append(c)
     scores(cards, DEFAULTS)
@@ -506,8 +544,10 @@ def top(data_dir, game, tier, n=5):
     """The best-scoring cards of a game and price tier, for Telegram."""
     data = load_json(Path(data_dir) / OUT_FILE)
     cards = [c for c in data.get("cards", []) if c["game"] == game and c.get("tier") == tier
-             and c.get("score") is not None and not c.get("later")]
-    return sorted(cards, key=lambda c: -c["score"])[:n], data
+             and (c.get("score") is not None or c.get("score0") is not None) and not c.get("later")]
+    # cards with pop numbers first (their score is surer), then the rest by the score without pop
+    return sorted(cards, key=lambda c: (c.get("score") is None, -(c["score"] if c.get("score") is not None
+                                                                   else c["score0"])))[:n], data
 
 
 def psa_now(cards, pools, data_dir, log, w):

@@ -74,6 +74,15 @@ tr:hover td { background: var(--hover); }
 .pos { color: var(--low); } .neg { color: var(--up); }
 .na { color: var(--faint); }
 .need { color: var(--faint); font-size: 12px; }
+.score.nopop { background: none; border: 1px solid var(--border); font-weight: 600; color: var(--muted); }
+.src { font-size: 11px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 4px;
+  padding: 0 4px; margin-left: 4px; }
+.src.mine { color: var(--line); border-color: var(--line); }
+td.mypop { white-space: nowrap; }
+td.mypop input { font: inherit; font-size: 12px; width: 62px; padding: 3px 5px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 5px; text-align: right; }
+td.mypop input:focus { border-color: var(--line); }
+td.card a { font-size: 12px; }
 .msg { padding: 32px 16px; text-align: center; color: var(--muted); }
 .foot { color: var(--faint); font-size: 12px; margin-top: 16px; }
 </style>
@@ -121,7 +130,11 @@ tr:hover td { background: var(--hover); }
         <li><b>PSA 10 / PSA 9</b>: the cheapest UK eBay listing, less the "slabs sell under the cheapest listing"
           discount. eBay doesn't share sold prices, so these are asking prices. No PSA 9 listed: a 9 is taken as worth
           the raw price.</li>
-        <li><b>Gem rate</b> = PSA 10s ÷ all copies PSA has graded (PSA's population report).</li>
+        <li><b>Gem rate</b> = 10s ÷ all graded copies. Where the numbers come from, best first: <b>yours</b> (type a
+          card's PSA 10s and total in the "Your PSA pop" boxes; saved in this browser), <b>PSA</b> counts from
+          PriceCharting's population report, else <b>CGC</b> counts from it (PriceCharting has CGC for most One Piece
+          cards but PSA for few; how often a card comes back a 10 is mostly down to its printing and cutting, so
+          CGC's rate is a fair stand-in). The small tag next to the gem rate says which.</li>
         <li><b>EV</b> (expected profit per card) = (gem × PSA 10 + (1 − gem) × PSA 9) × (1 − selling fee) − raw − costs.
           Costs = grading fee × (1 + VAT) + postage. Treating every non-10 as a 9 keeps it on the safe side… unless
           most of them come back 8s.</li>
@@ -132,16 +145,20 @@ tr:hover td { background: var(--hover); }
           is healthy, under 0.1 means a long wait to sell.</li>
         <li><b>Pop growth</b>: how much the PSA 10 population grew, scaled to 90 days (after 2 weeks of data).</li>
         <li><b>Trend</b>: TCGplayer's 30-day average against its 90-day average (rising = above 0%).</li>
+        <li><b>No-pop score</b>: the same, without any population numbers: EV and ROI with the assumed gem rate
+          (Costs and weights), and only the ROI, STR and Mult terms (their weights scaled up to 100%). Every card
+          with a PSA 10 listed gets one, so it compares cards whose pop isn't known yet.</li>
         <li><b>Score</b> (0–100) = 100 × (ROI weight × rank(ROI) + STR weight × rank(STR) + Mult weight × rank(Mult)
           + Pop weight × (1 − rank(PSA 10s)) + Growth weight × (1 − rank(Pop growth))). rank is Excel's PERCENTRANK.INC
           within the game and tier shown, so a score compares cards on this list, not with any fixed standard. A missing number
-          counts as the middle (0.5). Only cards with a gem rate and a PSA 10 price get a score.</li>
+          counts as the middle (0.5). Only cards with a gem rate (pop numbers) and a PSA 10 price get a score.</li>
         <li><b>Tiers</b>, by what a raw copy is worth (TCGplayer market price, else the cheapest UK eBay listing):
           Elite £50 and up, Mid £5–50, Low under £5. Scores are ranked within the game and tier, so a £3 card is
           compared with other cheap cards, not with a £500 one.</li>
-        <li>PSA numbers come from PSA's public API, a few new cards a day, each refreshed about weekly. A card is
-          found through the certificate number of a slab listed on eBay, so cards with no UK PSA listing have none
-          yet. Not counted: CGC, BGS and ACE populations, raw condition, reprint risk.</li>
+        <li>Population numbers: <a href="https://www.pricecharting.com/" target="_blank" rel="noopener">PriceCharting</a>'s
+          population report (PSA and CGC), each card read about once a week; the card's link goes to its page there.
+          <b>Pop growth</b> comes from its monthly history (all graded copies). Not counted: BGS and ACE populations,
+          raw condition, reprint risk.</li>
       </ul>
     </div>
   </details>
@@ -158,7 +175,11 @@ const FIELDS = [   // [key, label, step, as percent]
   ["grading_fee", "Grading fee (£ per card)", 1, false], ["postage", "Postage + insurance (£ per card)", 0.5, false],
   ["vat", "VAT / duty on return (% of grading fee)", 1, true], ["sell_fee", "Selling fee (% of the sale)", 0.5, true],
   ["ask_discount", "Slabs sell under the cheapest listing by (%)", 1, true],
+  ["assumed_gem", "Gem rate for the no-pop score (%)", 1, true],
 ];
+const MINE = "grading-mypop-v1";     // {card key: {g10, total}} typed on this page
+let mine = {};
+try { mine = JSON.parse(localStorage.getItem(MINE)) || {}; } catch {}
 const WEIGHTS = [["roi", "ROI"], ["str", "Sell-through (STR)"], ["mult", "Multiplier"],
                  ["pop", "PSA 10 scarcity (low pop)"], ["growth", "Slow pop growth"]];
 const $ = (id) => document.getElementById(id);
@@ -187,18 +208,23 @@ function metrics(c, s) {
   const g10 = c.psa10.low != null ? c.psa10.low * (1 - s.ask_discount) : null;
   const g9 = c.psa9.low != null ? c.psa9.low * (1 - s.ask_discount) : raw;
   const cost = s.grading_fee * (1 + s.vat) + s.postage;
-  const pop = c.pop || {};
+  const my = mine[c.key];
+  const pop = my && my.total ? { g10: my.g10 || 0, total: my.total, source: "yours" } : (c.pop || {});
+  m.pop = pop.total ? pop : null;
   m.gem = pop.total ? pop.g10 / pop.total : null;
-  if (raw && g10 && m.gem != null) {
-    m.ev = (m.gem * g10 + (1 - m.gem) * g9) * (1 - s.sell_fee) - raw - cost;
-    m.roi = m.ev / (raw + cost);
-  } else { m.ev = m.roi = null; }
+  // ev / roi with the card's gem rate; ev0 / roi0 with the assumed one (the no-pop score)
+  for (const [suf, gem] of [["", m.gem], ["0", s.assumed_gem ?? 0.4]]) {
+    if (raw && g10 && gem != null) {
+      m["ev" + suf] = (gem * g10 + (1 - gem) * g9) * (1 - s.sell_fee) - raw - cost;
+      m["roi" + suf] = m["ev" + suf] / (raw + cost);
+    } else { m["ev" + suf] = m["roi" + suf] = null; }
+  }
   m.raw = raw;
   m.mult = raw && g10 ? g10 / raw : null;
   m.str = c.raw.sold30 != null && c.raw.listed ? c.raw.sold30 / c.raw.listed : null;
   m.str10 = c.psa10.sold30 != null && c.psa10.listed ? c.psa10.sold30 / c.psa10.listed : null;
-  m.p10 = pop.g10 ?? null;
-  m.growth = pop.growth90 ?? null;
+  m.p10 = pop.total ? pop.g10 : null;
+  m.growth = pop.source === "yours" ? null : pop.growth90 ?? null;
   m.trend = c.tcg30 && c.tcg90 && c.tcg_days >= 45 ? c.tcg30 / c.tcg90 - 1 : null;
   return m;
 }
@@ -213,21 +239,26 @@ function score(all, s) {   // ranked within each tier
 function scoreGroup(list, s) {
   const ms = list.map((c) => metrics(c, s));
   const ranks = {};
-  for (const k of ["roi", "str", "mult", "p10", "growth"]) ranks[k] = percentRank(ms.map((m) => m[k]));
-  const w = s.weights;
+  for (const k of ["roi", "roi0", "str", "mult", "p10", "growth"]) ranks[k] = percentRank(ms.map((m) => m[k]));
+  const w = s.weights, noPop = (w.roi + w.str + w.mult) || 1;
   list.forEach((c, i) => {
     const m = ms[i];
     const r = (k) => ranks[k][i] ?? 0.5;
     m.score = m.roi == null ? null : 100 * (w.roi * r("roi") + w.str * r("str") + w.mult * r("mult")
       + w.pop * (1 - r("p10")) + w.growth * (1 - r("growth")));
+    m.score0 = m.roi0 == null ? null : 100 * (w.roi * r("roi0") + w.str * r("str") + w.mult * r("mult")) / noPop;
     c.m = m;
   });
 }
 
 // ---- settings ----
 function loadSettings() {
-  try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.weights) return s; } catch {}
-  return structuredClone(defaults);
+  const base = { assumed_gem: 0.4, ...structuredClone(defaults) };
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE));
+    if (s && s.weights) return { ...base, ...s, weights: { ...base.weights, ...s.weights } };   // + settings added later
+  } catch {}
+  return base;
 }
 function drawSettings() {
   const f = FIELDS.map(([k, label, step, isPct]) => `<label>${label}<input type="number" min="0" step="${step}"
@@ -244,17 +275,25 @@ $("settings").addEventListener("input", (e) => {
   localStorage.setItem(STORE, JSON.stringify(settings));
   draw();
 });
-$("reset").onclick = () => { localStorage.removeItem(STORE); settings = structuredClone(defaults); drawSettings(); draw(); };
+$("reset").onclick = () => { localStorage.removeItem(STORE); settings = loadSettings(); drawSettings(); draw(); };
 
 // ---- table ----
 const COLS = [
   ["num", "#", "l", (c) => `<span class="na">${esc(c.num)}</span>`, (c) => parseInt(c.num.slice(1))],
-  ["card", "Card", "l card", (c) => `<b>${esc(c.label)}</b><small>${esc(c.section)}${c.psa ? " · PSA: " + esc(c.psa) : ""}</small>`, (c) => c.label],
+  ["card", "Card", "l card", (c) => `<b>${esc(c.label)}</b><small>${esc(c.section)}${c.pc
+      ? ` · <a href="${esc(c.pc.url)}" target="_blank" rel="noopener">pop on PriceCharting ↗</a>` : ""}</small>`, (c) => c.label],
   ["score", "Score", "", (c) => c.m.score == null ? `<span class="need">${need(c)}</span>`
       : `<span class="score" style="background:${heat(c.m.score)}">${Math.round(c.m.score)}</span>`, (c) => c.m.score],
+  ["score0", "No-pop score", "", (c) => c.m.score0 == null ? na
+      : `<span class="score nopop">${Math.round(c.m.score0)}</span>`, (c) => c.m.score0],
+  ["mypop", "Your PSA pop", "mypop", (c) => { const my = mine[c.key] || {};
+      return `<input type="number" min="0" placeholder="10s" title="PSA 10s" data-key="${esc(c.key)}" data-f="g10" value="${my.g10 ?? ""}">
+              <input type="number" min="0" placeholder="total" title="All PSA graded copies" data-key="${esc(c.key)}" data-f="total" value="${my.total ?? ""}">`; },
+      (c) => (mine[c.key] || {}).total ?? null],
   ["ev", "EV", "", (c) => `<span class="${sign(c.m.ev)}">${gbp(c.m.ev)}</span>`, (c) => c.m.ev],
   ["roi", "ROI", "", (c) => `<span class="${sign(c.m.roi)}">${pct(c.m.roi)}</span>`, (c) => c.m.roi],
-  ["gem", "Gem rate", "", (c) => c.m.gem == null ? na : `${pct(c.m.gem)} <span class="na">of ${c.pop.total}</span>`, (c) => c.m.gem],
+  ["gem", "Gem rate", "", (c) => c.m.gem == null ? na : `${pct(c.m.gem)} <span class="na">of ${c.m.pop.total}</span>`
+      + `<span class="src${c.m.pop.source === "yours" ? " mine" : ""}">${esc(c.m.pop.source || "PSA")}</span>`, (c) => c.m.gem],
   ["raw", "Raw", "", (c) => c.raw.low != null ? gbp(c.raw.low, 2) : c.tcg != null ? `${gbp(c.tcg, 2)} <span class="na">TCG</span>` : na, (c) => c.m.raw],
   ["psa10", "PSA 10", "", (c) => gbp(c.psa10.low), (c) => c.psa10.low],
   ["psa9", "PSA 9", "", (c) => gbp(c.psa9.low), (c) => c.psa9.low],
@@ -263,13 +302,13 @@ const COLS = [
   ["sold", "Sold/30d", "", (c) => c.raw.sold30 ?? na, (c) => c.raw.sold30],
   ["str", "STR", "", (c) => c.m.str == null ? na : c.m.str.toFixed(2), (c) => c.m.str],
   ["l10", "PSA 10 listed / sold", "", (c) => c.psa10.listed == null ? na : `${c.psa10.listed} / ${c.psa10.sold30 ?? "–"}`, (c) => c.m.str10],
-  ["p10", "PSA 10s", "", (c) => c.m.p10 ?? na, (c) => c.m.p10],
+  ["p10", "10s graded", "", (c) => c.m.p10 ?? na, (c) => c.m.p10],
   ["growth", "Pop growth", "", (c) => pct(c.m.growth, true), (c) => c.m.growth],
   ["trend", "Trend", "", (c) => `<span class="${sign(c.m.trend)}">${pct(c.m.trend, true)}</span>`, (c) => c.m.trend],
 ];
 function need(c) {
-  if (!c.pop) return c.psa10.listed ? "PSA pop to come" : "no PSA slab on eBay";
   if (c.psa10.low == null) return "no PSA 10 listed";
+  if (!c.m.pop) return c.pc ? "no pop on PriceCharting" : "pop to come";
   return "no raw price";
 }
 function heat(s) {   // red → amber → green, faint so the number stays readable
@@ -283,7 +322,7 @@ function draw() {
   inGame.forEach((c) => { c.tier = tierOf(c); });
   score(inGame, settings);
   const all = inGame.filter((c) => !tier || c.tier === tier);
-  let list = all.filter((c) => (!$("scored").checked || c.m.score != null)
+  let list = all.filter((c) => (!$("scored").checked || c.m.score != null || c.m.score0 != null)
     && (!q || `${c.num} ${c.label} ${c.section}`.toLowerCase().includes(q)));
   const col = COLS.find((c) => c[0] === sortKey) || COLS[2];
   list.sort((a, b) => {
@@ -298,13 +337,14 @@ function draw() {
   const scored = all.filter((c) => c.m.score != null);
   const good = scored.filter((c) => c.m.ev > 0).length;
   $("stats").innerHTML = [
-    [all.length, "cards"], [all.filter((c) => c.pop).length, "with PSA population"],
-    [scored.length, "with a score"], [good, "expected to make money"],
+    [all.length, "cards"], [all.filter((c) => c.m.pop).length, "with pop numbers"],
+    [scored.length, "with a score"], [all.filter((c) => c.m.score0 != null).length, "with a no-pop score"],
+    [good, "expected to make money"],
   ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
   $("laterBox").hidden = game !== "onepiece";
   if (!list.length) {
     $("tbl").innerHTML = `<div class="msg">${$("scored").checked && !scored.length
-      ? "No scores yet. A card needs its PSA population (a few cards are looked up each day) and a PSA 10 listed on eBay. Untick “Only cards with a score” to see everything."
+      ? "No scores yet. A card needs a PSA 10 listed on eBay (and pop numbers for the full score). Untick “Only cards with a score” to see everything."
       : "Nothing matches."}</div>`;
     return;
   }
@@ -323,6 +363,17 @@ function draw() {
   }).join("");
   $("tbl").innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
+// "Your PSA pop": saved in this browser when a box is left (or Enter), then everything is worked out again
+$("tbl").addEventListener("change", (e) => {
+  const t = e.target;
+  if (!t.dataset || !t.dataset.key) return;
+  const v = t.value === "" ? null : Math.max(0, Math.round(+t.value));
+  const my = { ...(mine[t.dataset.key] || {}), [t.dataset.f]: v };
+  if (my.g10 == null && my.total == null) delete mine[t.dataset.key]; else mine[t.dataset.key] = my;
+  try { localStorage.setItem(MINE, JSON.stringify(mine)); } catch {}
+  if (my.total != null && my.g10 != null && my.g10 > my.total) t.setCustomValidity("more 10s than copies");
+  draw();
+});
 $("tbl").addEventListener("click", (e) => {
   const th = e.target.closest("th");
   if (!th) return;
@@ -361,8 +412,10 @@ async function load() {
   drawSettings();
   const psa = data.psa || {};
   const when = new Date(data.updated + "Z").toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  $("foot").textContent = `Updated ${when}. PSA: ${psa.known ?? 0} cards known, ${psa.calls_today ?? 0} calls today`
-    + (psa.status && psa.status !== "ok" ? ` (${psa.status})` : "") + ". Settings are saved in this browser only.";
+  const withPc = data.cards.filter((c) => c.pc).length;
+  $("foot").innerHTML = `Updated ${esc(when)}. Population numbers for ${withPc} cards from
+    <a href="https://www.pricecharting.com/" target="_blank" rel="noopener">PriceCharting</a> (PSA and CGC).
+    Settings and your pop numbers are saved in this browser only.`;
   draw();
 }
 load();

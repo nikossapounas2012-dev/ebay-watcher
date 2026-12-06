@@ -27,7 +27,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -64,6 +64,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PSA_TOKEN: ${{ secrets.PSA_TOKEN }}       # PSA population numbers for the grading page (optional)
           PSA_TOKEN2: ${{ secrets.PSA_TOKEN2 }}     # a second PSA account, used when the first runs out
+
+      # once a day (the first check of the day; later checks skip it at once): graded population numbers from
+      # PriceCharting's free population report for the grading page - no eBay calls (pricecharting.py)
+      - name: Population numbers
+        if: always() && !inputs.psa_now
+        run: python pricecharting.py
+        env:
+          DATA_DIR: data
 
       # save even if Telegram failed, so prices are not lost
       - name: Save data

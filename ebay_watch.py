@@ -1546,10 +1546,16 @@ def send_grading(text):
             lines.append(f"\n{name} · {tier_name}")
             for c in best:
                 m = c["metrics"]
-                lines.append(f"{c['num']}. {c['label']}: {c['score']:.0f} · EV {'-' * (m['ev'] < 0)}£{abs(m['ev']):.0f} "
-                             f"(ROI {m['roi']:.0%}) · gem {m['gem']:.0%} · PSA 10 £{c['psa10']['low']:.0f}")
+                if c.get("score") is not None:      # with pop numbers (PSA, else CGC via PriceCharting)
+                    lines.append(f"{c['num']}. {c['label']}: {c['score']:.0f} (no pop {c['score0']:.0f}) · "
+                                 f"EV {'-' * (m['ev'] < 0)}£{abs(m['ev']):.0f} (ROI {m['roi']:.0%}) · "
+                                 f"{c['pop']['source']} gem {m['gem']:.0%} · PSA 10 £{c['psa10']['low']:.0f}")
+                else:
+                    lines.append(f"{c['num']}. {c['label']}: no pop · {c['score0']:.0f} without pop · "
+                                 f"EV {'-' * (m['ev0'] < 0)}£{abs(m['ev0']):.0f} at "
+                                 f"{grading.DEFAULTS['assumed_gem']:.0%} gem · PSA 10 £{c['psa10']['low']:.0f}")
             if not best:
-                lines.append("no scores yet (they need PSA population numbers - see the grading page)")
+                lines.append("no scores yet (a card needs a PSA 10 listed on eBay)")
     lines.append(f"\nDefault costs; change them on the grading page: https://{REPO_PAGES}/grading.html")
     send_long(f"🎓 Grading scores ({(data.get('updated') or 'not yet')[:10]})\n", lines)
 
