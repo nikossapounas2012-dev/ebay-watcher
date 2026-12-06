@@ -83,6 +83,11 @@ td.mypop input { font: inherit; font-size: 12px; width: 62px; padding: 3px 5px; 
   border: 1px solid var(--border); border-radius: 5px; text-align: right; }
 td.mypop input:focus { border-color: var(--line); }
 td.card a { font-size: 12px; }
+td.card .who { display: flex; gap: 10px; align-items: center; }
+.thumb { flex: none; width: 40px; height: 54px; object-fit: contain; border-radius: 4px; background: var(--hover); cursor: zoom-in; }
+/* the card's picture, large, while the pointer is over its thumbnail (or after a tap on a phone) */
+#peek { position: fixed; z-index: 50; width: 280px; max-height: 88vh; object-fit: contain; pointer-events: none;
+  border-radius: 12px; background: var(--panel); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35); }
 .msg { padding: 32px 16px; text-align: center; color: var(--muted); }
 .foot { color: var(--faint); font-size: 12px; margin-top: 16px; }
 </style>
@@ -280,8 +285,10 @@ $("reset").onclick = () => { localStorage.removeItem(STORE); settings = loadSett
 // ---- table ----
 const COLS = [
   ["num", "#", "l", (c) => `<span class="na">${esc(c.num)}</span>`, (c) => parseInt(c.num.slice(1))],
-  ["card", "Card", "l card", (c) => `<b>${esc(c.label)}</b><small>${esc(c.section)}${c.pc
-      ? ` · <a href="${esc(c.pc.url)}" target="_blank" rel="noopener">pop on PriceCharting ↗</a>` : ""}</small>`, (c) => c.label],
+  ["card", "Card", "l card", (c) => `<div class="who">${image(c) ? `<img class="thumb" src="${esc(image(c))}" alt=""
+      loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">` : '<span class="thumb"></span>'}
+      <div><b>${esc(c.label)}</b><small>${esc(c.section)}${c.pc
+      ? ` · <a href="${esc(c.pc.url)}" target="_blank" rel="noopener">pop on PriceCharting ↗</a>` : ""}</small></div></div>`, (c) => c.label],
   ["score", "Score", "", (c) => c.m.score == null ? `<span class="need">${need(c)}</span>`
       : `<span class="score" style="background:${heat(c.m.score)}">${Math.round(c.m.score)}</span>`, (c) => c.m.score],
   ["score0", "No-pop score", "", (c) => c.m.score0 == null ? na
@@ -306,6 +313,33 @@ const COLS = [
   ["growth", "Pop growth", "", (c) => pct(c.m.growth, true), (c) => c.m.growth],
   ["trend", "Trend", "", (c) => `<span class="${sign(c.m.trend)}">${pct(c.m.trend, true)}</span>`, (c) => c.m.trend],
 ];
+// picture: TCGplayer's product image (the line's "game/group/product" reference), 200px; 400px when enlarged
+function image(c) {
+  const ref = (c.key.split(" | ")[3] || "").split("/")[2];
+  return /^\d+$/.test(ref || "") ? `https://tcgplayer-cdn.tcgplayer.com/product/${ref}_200w.jpg` : "";
+}
+const peek = Object.assign(document.createElement("img"), { id: "peek", alt: "", hidden: true, referrerPolicy: "no-referrer" });
+document.body.appendChild(peek);
+function showPeek(t) {
+  peek.src = t.src.replace(/_200w\.jpg$/, "_400w.jpg");
+  peek.hidden = false;
+  const place = () => {
+    const r = t.getBoundingClientRect(), w = Math.min(280, innerWidth - 16);
+    const h = Math.min(peek.naturalHeight / (peek.naturalWidth || 1) * w || 390, innerHeight * 0.88);
+    peek.style.width = w + "px";
+    peek.style.left = (r.right + 12 + w < innerWidth ? r.right + 12 : Math.max(8, r.left - 12 - w)) + "px";
+    peek.style.top = Math.min(Math.max(8, r.top + r.height / 2 - h / 2), innerHeight - h - 8) + "px";
+  };
+  place(); peek.onload = place;
+}
+document.addEventListener("mouseover", (e) => { const t = e.target.closest && e.target.closest("img.thumb"); if (t) showPeek(t); });
+document.addEventListener("mouseout", (e) => { if (e.target.closest && e.target.closest("img.thumb")) peek.hidden = true; });
+document.addEventListener("click", (e) => {        // phones: tap a picture to show it, tap anywhere to close
+  const t = e.target.closest && e.target.closest("img.thumb");
+  if (t && peek.hidden) showPeek(t); else peek.hidden = true;
+});
+addEventListener("scroll", () => { peek.hidden = true; }, { passive: true, capture: true });
+
 function need(c) {
   if (c.psa10.low == null) return "no PSA 10 listed";
   if (!c.m.pop) return c.pc ? "no pop on PriceCharting" : "pop to come";
