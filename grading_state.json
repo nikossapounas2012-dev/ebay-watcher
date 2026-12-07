@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-06",
+ "last_full": "2026-12-07",
  "specs": {},
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
@@ -25,11 +25,20 @@
   ],
   "Trafalgar Law | OP05-069 | Alt Art Manga | 68/23213/527019": [
    "v1|168537145004|0"
+  ],
+  "Boa Hancock | OP07-051 | Alt Art Manga | 68/23387/545841": [
+   "v1|860130404549|0"
+  ],
+  "Portgas.D.Ace | OP02-013 | Alt Art Manga | 68/17698/485862": [
+   "v1|920036172648|0"
+  ],
+  "Boa Hancock | OP01-078 | SP | 68/23024/516555": [
+   "v1|237173655951|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "n": 2,
   "per": [
    1,
