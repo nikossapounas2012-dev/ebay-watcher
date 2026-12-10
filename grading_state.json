@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-09",
+ "last_full": "2026-12-10",
  "specs": {},
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
@@ -28,7 +28,8 @@
   ],
   "Boa Hancock | OP07-051 | Alt Art Manga | 68/23387/545841": [
    "v1|860130404549|0",
-   "v1|227626851467|0"
+   "v1|227626851467|0",
+   "v1|227654026004|0"
   ],
   "Portgas.D.Ace | OP02-013 | Alt Art Manga | 68/17698/485862": [
    "v1|920036172648|0"
@@ -38,11 +39,17 @@
   ],
   "Shanks | OP01-120 | Manga | 68/23496/587708": [
    "v1|820370884554|0"
+  ],
+  "Shanks | OP09-004 | Gold SP | 68/24303/657442": [
+   "v1|377679062673|0"
+  ],
+  "Boa Hancock | EB03-026 | SP | 68/24545/672823": [
+   "v1|377319785856|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "n": 2,
   "per": [
    1,
