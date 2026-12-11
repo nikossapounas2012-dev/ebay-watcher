@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-10",
+ "last_full": "2026-12-11",
  "specs": {},
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
@@ -45,11 +45,14 @@
   ],
   "Boa Hancock | EB03-026 | SP | 68/24545/672823": [
    "v1|377319785856|0"
+  ],
+  "Roronoa Zoro | OP06-118 | Alt Art Manga | 68/23272/541660": [
+   "v1|336936743295|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "n": 2,
   "per": [
    1,
