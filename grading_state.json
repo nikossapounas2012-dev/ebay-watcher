@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-15",
+ "last_full": "2026-12-16",
  "specs": {},
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
@@ -15,7 +15,8 @@
    "v1|407346593505|0"
   ],
   "Roronoa Zoro | OP06-118 | Manga | 68/23496/587964": [
-   "v1|800974120173|0"
+   "v1|800974120173|0",
+   "v1|407185362065|0"
   ],
   "Tony Tony.Chopper | EB01-006 | Alt Art Manga | 68/23333/544532": [
    "v1|117526469105|0"
@@ -50,7 +51,8 @@
   ],
   "Roronoa Zoro | OP06-118 | Alt Art Manga | 68/23272/541660": [
    "v1|336936743295|0",
-   "v1|820466660455|0"
+   "v1|820466660455|0",
+   "v1|820486013361|0"
   ],
   "Buggy | OP09-051 | Gold SP | 68/24537/671453": [
    "v1|366814616534|0"
@@ -61,7 +63,7 @@
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "n": 2,
   "per": [
    1,
