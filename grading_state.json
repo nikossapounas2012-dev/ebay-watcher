@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-17",
+ "last_full": "2026-12-18",
  "specs": {},
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
@@ -62,11 +62,14 @@
   ],
   "Sabo | OP04-083 | Alt Art Manga | 68/23024/516558": [
    "v1|168349415296|0"
+  ],
+  "Kaido | OP17-062 | Manga | 68/24736/712090": [
+   "v1|960316185960|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "n": 2,
   "per": [
    1,
