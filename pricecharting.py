@@ -35,6 +35,7 @@ ITEMS_PER_RUN = 160          # card pages a day (~870 cards -> each about weekly
 MAX_SECONDS = 420            # stop reading card pages after this long (the rest follow the next day)
 INDEX_FILE = "pc_index.json"  # {date, sets: {set: [products]}, matches: {key: [set, uri, name]}}
 POPS_FILE = "pc_pops.json"   # {key: {set, uri, name, date, psa: {...}, cgc: {...}, history: [[month, psa, cgc]]}}
+# a new Riftbound set must be added here: PriceCharting's search page refuses scripts (403 since Dec 2026)
 RB_SETS = {"OGN": "riftbound-origins", "SFD": "riftbound-spiritforged", "UNL": "riftbound-unleashed",
            "VEN": "riftbound-vendetta", "RAD": "riftbound-radiance"}
 
@@ -84,14 +85,19 @@ def save_json(path, value):
 
 
 # ---------------- set lists ----------------
-def set_slugs():
-    """Every English One Piece set (incl. starter decks and promos) and every Riftbound set."""
-    page = get(f"{BASE}/category/one-piece-cards")
+def set_slugs(saved=()):
+    """Every English One Piece set (incl. starter decks and promos) and the Riftbound sets in RB_SETS.
+    saved: the sets read last time, used when PriceCharting's list of sets can't be read."""
+    try:
+        page = get(f"{BASE}/category/one-piece-cards")
+    except OSError as e:                       # HTTP errors (403...), no connection, timeout
+        if not saved:
+            raise
+        print(f"::warning::PriceCharting's list of sets not read ({e}) - using the saved list", flush=True)
+        return sorted(set(saved) | set(RB_SETS.values()))
     op = {html.unescape(s) for s in re.findall(r'href="/console/(one-piece-[^"]+)"', page)}
     op = {s for s in op if not re.search(r"japanese|chinese|carddass", s)}
-    page = get(f"{BASE}/search-products?" + urllib.parse.urlencode({"q": "riftbound", "type": "prices"}))
-    rb = set(re.findall(r'/console/(riftbound[a-z0-9%-]*)', page))
-    return sorted(op | rb | set(RB_SETS.values()))
+    return sorted(op | set(RB_SETS.values()))
 
 
 def set_products(slug):
@@ -216,7 +222,7 @@ def update(entries, data_dir):
     today = date.today()
     if not index.get("date") or (today - date.fromisoformat(index["date"])).days >= INDEX_DAYS:
         sets = {}
-        for slug in set_slugs():
+        for slug in set_slugs(index.get("sets") or {}):
             try:
                 sets[slug] = set_products(slug)
             except Exception as e:
