@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-24",
+ "last_full": "2026-12-25",
  "specs": {},
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
@@ -80,11 +80,14 @@
   ],
   "Portgas.D.Ace | OP13-002 | Alt Art | 68/24303/657253": [
    "v1|366895455020|0"
+  ],
+  "Edward.Newgate | OP17-005 | Manga | 68/24736/712083": [
+   "v1|820392372873|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "n": 2,
   "per": [
    1,
