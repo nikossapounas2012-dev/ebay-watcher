@@ -395,7 +395,7 @@
    "note": "6 versions on Cardmarket - add the right link to cardmarket_ids.txt"
   },
   "tcgplayer": {
-   "product": 476253,
+   "product": 21813,
    "note": ""
   }
  },
@@ -14094,7 +14094,7 @@
  "Kouzuki Oden | EB01-001 | SP | 68/23834/629086": {
   "tcgplayer": {
    "product": 629086,
-   "note": ""
+   "note": "no TCGplayer price"
   },
   "cardmarket": {
    "product": null,
