@@ -73,6 +73,14 @@ jobs:
         env:
           DATA_DIR: data
 
+      # once a day too: PSA's numbers for whole sets from SellerComps' free API (sellercomps.py) - no eBay calls
+      - name: PSA numbers
+        if: always() && !inputs.psa_now
+        run: python sellercomps.py
+        env:
+          DATA_DIR: data
+          SELLERCOMPS_KEY: ${{ secrets.SELLERCOMPS_KEY }}
+
       # save even if Telegram failed, so prices are not lost
       - name: Save data
         if: always()
