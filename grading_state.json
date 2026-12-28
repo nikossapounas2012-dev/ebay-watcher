@@ -1,6 +1,4352 @@
 {
  "last_full": "2026-12-28",
- "specs": {},
+ "specs": {
+  "Roronoa Zoro | OP01-001 | Alt Art | 68/3188/454513": {
+   "spec": 7949281,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2001,
+    "g10": 1695,
+    "g9": 260
+   },
+   "psa": "One Piece OP01-Romance Dawn 001 Roronoa Zoro Alternate Art"
+  },
+  "Trafalgar Law | OP01-002 | Alt Art | 68/3188/454514": {
+   "spec": 7911186,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1880,
+    "g10": 1603,
+    "g9": 241
+   },
+   "psa": "One Piece OP01-Romance Dawn 002 Trafalgar Law Alternate Art"
+  },
+  "Monkey.D.Luffy | OP01-003 | Alt Art | 68/3188/453506": {
+   "spec": 7944588,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2641,
+    "g10": 2197,
+    "g9": 384
+   },
+   "psa": "One Piece OP01-Romance Dawn 003 Monkey D. Luffy Alternate Art"
+  },
+  "Sanji | OP01-013 | Alt Art | 68/3188/454530": {
+   "spec": 7957551,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1356,
+    "g10": 1160,
+    "g9": 177
+   },
+   "psa": "One Piece OP01-Romance Dawn 013 Sanji Alternate Art"
+  },
+  "Nami | OP01-016 | Alt Art | 68/3188/454536": {
+   "spec": 7957591,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 4972,
+    "g10": 4376,
+    "g9": 486
+   },
+   "psa": "One Piece OP01-Romance Dawn 016 Nami Alternate Art"
+  },
+  "Monkey.D.Luffy | OP01-024 | Alt Art | 68/3188/453509": {
+   "spec": 7944654,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2393,
+    "g10": 2053,
+    "g9": 287
+   },
+   "psa": "One Piece OP01-Romance Dawn 024 Monkey D. Luffy Alternate Art"
+  },
+  "Roronoa Zoro | OP01-025 | Alt Art | 68/3188/453511": {
+   "spec": 7957689,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2672,
+    "g10": 2259,
+    "g9": 355
+   },
+   "psa": "One Piece OP01-Romance Dawn 025 Roronoa Zoro Alternate Art"
+  },
+  "Kouzuki Oden | OP01-031 | Alt Art | 68/3188/454552": {
+   "spec": 7917908,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 717,
+    "g10": 611,
+    "g9": 96
+   },
+   "psa": "One Piece OP01-Romance Dawn 031 Kozuki Oden Alternate Art"
+  },
+  "Trafalgar Law | OP01-047 | Alt Art | 68/3188/453515": {
+   "spec": 7977597,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1283,
+    "g10": 1083,
+    "g9": 173
+   },
+   "psa": "One Piece OP01-Romance Dawn 047 Trafalgar Law Alternate Art"
+  },
+  "Donquixote Doflamingo | OP01-060 | Alt Art | 68/3188/454586": {
+   "spec": 7958797,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1313,
+    "g10": 1198,
+    "g9": 102
+   },
+   "psa": "One Piece OP01-Romance Dawn 060 Donquixote Doflamingo Alternate Art"
+  },
+  "Kaido | OP01-061 | Alt Art | 68/3188/454587": {
+   "spec": 7982404,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1018,
+    "g10": 860,
+    "g9": 135
+   },
+   "psa": "One Piece OP01-Romance Dawn 061 Kaido Alternate Art"
+  },
+  "Crocodile | OP01-062 | Alt Art | 68/3188/454589": {
+   "spec": 7977617,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 976,
+    "g10": 847,
+    "g9": 118
+   },
+   "psa": "One Piece OP01-Romance Dawn 062 Crocodile Alternate Art"
+  },
+  "Dracule Mihawk | OP01-070 | Alt Art | 68/3188/454599": {
+   "spec": 7957826,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1245,
+    "g10": 1105,
+    "g9": 118
+   },
+   "psa": "One Piece OP01-Romance Dawn 070 Dracule Mihawk Alternate Art"
+  },
+  "Boa Hancock | OP01-078 | Alt Art | 68/3188/454609": {
+   "spec": 7945620,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2467,
+    "g10": 2106,
+    "g9": 314
+   },
+   "psa": "One Piece OP01-Romance Dawn 078 Boa Hancock Alternate Art"
+  },
+  "King | OP01-091 | Alt Art | 68/3188/454623": {
+   "spec": 7977618,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 796,
+    "g10": 656,
+    "g9": 127
+   },
+   "psa": "One Piece OP01-Romance Dawn 091 King Alternate Art"
+  },
+  "Shanks | OP01-120 | Alt Art | 68/3188/454665": {
+   "spec": 7945683,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1854,
+    "g10": 1501,
+    "g9": 307
+   },
+   "psa": "One Piece OP01-Romance Dawn 120 Shanks Alternate Art"
+  },
+  "Yamato | OP01-121 | Alt Art | 68/3188/454669": {
+   "spec": 7917855,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1848,
+    "g10": 1650,
+    "g9": 183
+   },
+   "psa": "One Piece OP01-Romance Dawn 121 Yamato Alternate Art"
+  },
+  "Nami | OP01-016 | SP | 68/23213/527035": {
+   "spec": 10080249,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3773,
+    "g10": 3455,
+    "g9": 256
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 016 Nami Special Alternate Art"
+  },
+  "Yamato | OP01-121 | SP | 68/23213/527036": {
+   "spec": 10080261,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2605,
+    "g10": 2371,
+    "g9": 196
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 121 Yamato Special Alternate Art"
+  },
+  "Uta | OP02-120 | SP | 68/23213/527038": {
+   "spec": 10080258,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2690,
+    "g10": 2466,
+    "g9": 185
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 120 Uta Special Alternate Art"
+  },
+  "Rob Lucci | OP03-092 | SP | 68/23213/527040": {
+   "spec": 10080254,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1738,
+    "g10": 1612,
+    "g9": 102
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 092 Rob Lucci Special Alternate Art"
+  },
+  "Kaido | OP04-044 | SP | 68/23213/527041": {
+   "spec": 10080251,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2365,
+    "g10": 2164,
+    "g9": 163
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 044 Kaido Special Alternate Art"
+  },
+  "Belo Betty | OP05-002 | Alt Art | 68/23213/527008": {
+   "spec": 10080164,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 916,
+    "g10": 831,
+    "g9": 71
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 002 Belo Betty Alternate Art"
+  },
+  "Monkey.D.Luffy | OP05-060 | Alt Art | 68/23213/527014": {
+   "spec": 10080186,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3166,
+    "g10": 2739,
+    "g9": 367
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 060 Monkey D. Luffy Alternate Art"
+  },
+  "Trafalgar Law | OP05-069 | Alt Art Manga | 68/23213/527019": {
+   "spec": 10080202,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1102,
+    "g10": 952,
+    "g9": 126
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 069 Trafalgar Law Manga Alternate Art"
+  },
+  "Eustass\"Captain\"Kid | OP05-074 | Alt Art Manga | 68/23213/527020": {
+   "spec": 10080211,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1358,
+    "g10": 1159,
+    "g9": 164
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 074 Eustass \"Captain\" Kid Manga Alternate Art"
+  },
+  "Enel | OP05-098 | Alt Art | 68/23213/527021": {
+   "spec": 10080201,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1515,
+    "g10": 1358,
+    "g9": 130
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 098 Enel Alternate Art"
+  },
+  "Enel | OP05-100 | SP | 68/23213/527043": {
+   "spec": 10080256,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2245,
+    "g10": 2054,
+    "g9": 165
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 100 Enel Special Alternate Art"
+  },
+  "Buggy | OP03-008 | SP | 68/23272/541665": {
+   "spec": 10601468,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1861,
+    "g10": 1608,
+    "g9": 214
+   },
+   "psa": "One Piece OP06-Wings of the Captain 008 Buggy Special Alternate Art"
+  },
+  "Charlotte Linlin | OP03-114 | SP | 68/23272/541666": {
+   "spec": 10601469,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1196,
+    "g10": 1076,
+    "g9": 97
+   },
+   "psa": "One Piece OP06-Wings of the Captain 114 Charlotte Linlin Special Alternate Art"
+  },
+  "Sugar | OP04-024 | SP | 68/23272/541667": {
+   "spec": 10601470,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1159,
+    "g10": 1066,
+    "g9": 71
+   },
+   "psa": "One Piece OP06-Wings of the Captain 024 Sugar Special Alternate Art"
+  },
+  "Ms. All Sunday | OP04-064 | SP | 68/23272/541668": {
+   "spec": 10601471,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2118,
+    "g10": 1930,
+    "g9": 161
+   },
+   "psa": "One Piece OP06-Wings of the Captain 064 MS. All Sunday Special Alternate Art"
+  },
+  "Borsalino | OP05-051 | SP | 68/23272/541669": {
+   "spec": 10601473,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 807,
+    "g10": 746,
+    "g9": 48
+   },
+   "psa": "One Piece OP06-Wings of the Captain 051 Borsalino Special Alternate Art"
+  },
+  "Rebecca | OP05-091 | SP | 68/23272/541670": {
+   "spec": 10601474,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1954,
+    "g10": 1784,
+    "g9": 141
+   },
+   "psa": "One Piece OP06-Wings of the Captain 091 Rebecca Special Alternate Art"
+  },
+  "Perona | OP06-021 | Alt Art | 68/23272/541044": {
+   "spec": 10601442,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1212,
+    "g10": 1115,
+    "g9": 84
+   },
+   "psa": "One Piece OP06-Wings of the Captain 021 Perona Alternate Art"
+  },
+  "Yamato | OP06-022 | Alt Art | 68/23272/539490": {
+   "spec": 10601443,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1816,
+    "g10": 1700,
+    "g9": 94
+   },
+   "psa": "One Piece OP06-Wings of the Captain 022 Yamato Alternate Art"
+  },
+  "Roronoa Zoro | OP06-118 | Alt Art | 68/23272/541659": {
+   "spec": 10601462,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2513,
+    "g10": 2246,
+    "g9": 221
+   },
+   "psa": "One Piece OP06-Wings of the Captain 118 Roronoa Zoro Alternate Art"
+  },
+  "Roronoa Zoro | OP06-118 | Alt Art Manga | 68/23272/541660": {
+   "spec": 10601477,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3318,
+    "g10": 2958,
+    "g9": 265
+   },
+   "psa": "One Piece OP06-Wings of the Captain 118 Roronoa Zoro Manga Alternate Art"
+  },
+  "Nami | ST01-007 | TR | 68/23272/541664": {
+   "spec": 10601557,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 6463,
+    "g10": 5679,
+    "g9": 653
+   },
+   "psa": "One Piece OP06-Wings of the Captain 007 Nami Treasure Rare"
+  },
+  "Portgas.D.Ace | OP02-013 | SP | 68/23462/558019": {
+   "spec": 11842914,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2901,
+    "g10": 2595,
+    "g9": 258
+   },
+   "psa": "One Piece OP08-Two Legends 013 Portgas D. Ace Special Alternate Art"
+  },
+  "Charlotte Pudding | OP03-112 | SP | 68/23462/558020": {
+   "spec": 11842915,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2005,
+    "g10": 1809,
+    "g9": 164
+   },
+   "psa": "One Piece OP08-Two Legends 112 Charlotte Pudding Special Alternate Art"
+  },
+  "Monkey.D.Luffy | OP07-109 | TR | 68/23462/564551": {
+   "spec": 11842921,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 7079,
+    "g10": 5830,
+    "g9": 1046
+   },
+   "psa": "One Piece OP08-Two Legends 109 Monkey D. Luffy Treasure Rare"
+  },
+  "Tony Tony.Chopper | OP08-001 | Alt Art | 68/23462/558022": {
+   "spec": 11842887,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1476,
+    "g10": 1300,
+    "g9": 152
+   },
+   "psa": "One Piece OP08-Two Legends 001 Tony Tony Chopper Alternate Art"
+  },
+  "Charlotte Pudding | OP08-058 | Alt Art | 68/23462/558089": {
+   "spec": 11842897,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 945,
+    "g10": 863,
+    "g9": 71
+   },
+   "psa": "One Piece OP08-Two Legends 058 Charlotte Pudding Alternate Art"
+  },
+  "Silvers Rayleigh | OP08-118 | Alt Art | 68/23462/558162": {
+   "spec": 11842909,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 645,
+    "g10": 555,
+    "g9": 78
+   },
+   "psa": "One Piece OP08-Two Legends 118 Silvers Rayleigh Alternate Art"
+  },
+  "Jewelry Bonney | ST02-007 | SP | 68/23462/558165": {
+   "spec": 11842916,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2467,
+    "g10": 2186,
+    "g9": 228
+   },
+   "psa": "One Piece OP08-Two Legends 007 Jewelry Bonney Special Alternate Art"
+  },
+  "Gecko Moria | ST03-004 | SP | 68/23462/558166": {
+   "spec": 11842917,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1341,
+    "g10": 1184,
+    "g9": 128
+   },
+   "psa": "One Piece OP08-Two Legends 004 Gecko Moria Special Alternate Art"
+  },
+  "Tashigi | ST06-006 | SP | 68/23462/558168": {
+   "spec": 11842919,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1745,
+    "g10": 1558,
+    "g9": 156
+   },
+   "psa": "One Piece OP08-Two Legends 006 Tashigi Special Alternate Art"
+  },
+  "Donquixote Rosinante | OP04-119 | SP | 68/23589/596912": {
+   "spec": 12372882,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1230,
+    "g10": 1102,
+    "g9": 102
+   },
+   "psa": "One Piece OP09-Emperors in the New World 119 Donquixote Rosinante Special Alternate Art"
+  },
+  "Zoro-Juurou | OP05-067 | SP | 68/23589/596913": {
+   "spec": 12372879,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2425,
+    "g10": 2181,
+    "g9": 196
+   },
+   "psa": "One Piece OP09-Emperors in the New World 067 Zoro-Juurou Special Alternate Art"
+  },
+  "Rob Lucci | OP05-093 | SP | 68/23589/596914": {
+   "spec": 12372880,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1123,
+    "g10": 1022,
+    "g9": 88
+   },
+   "psa": "One Piece OP09-Emperors in the New World 093 Rob Lucci Special Alternate Art"
+  },
+  "Monkey.D.Luffy | OP05-119 | Wanted Poster | 68/23589/596915": {
+   "spec": 12372868,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3959,
+    "g10": 3493,
+    "g9": 369
+   },
+   "psa": "One Piece OP09-Emperors in the New World 119 Monkey D. Luffy Wanted Alternate Art"
+  },
+  "Monkey.D.Dragon | OP07-015 | SP | 68/23589/596916": {
+   "spec": 12372877,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1403,
+    "g10": 1260,
+    "g9": 127
+   },
+   "psa": "One Piece OP09-Emperors in the New World 015 Monkey D. Dragon Special Alternate Art"
+  },
+  "Boa Hancock | OP07-051 | SP | 68/23589/596917": {
+   "spec": 12372878,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2422,
+    "g10": 2197,
+    "g9": 185
+   },
+   "psa": "One Piece OP09-Emperors in the New World 051 Boa Hancock Special Alternate Art"
+  },
+  "Nami | OP08-106 | SP | 68/23589/596918": {
+   "spec": 12372881,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2718,
+    "g10": 2479,
+    "g9": 182
+   },
+   "psa": "One Piece OP09-Emperors in the New World 106 Nami Special Alternate Art"
+  },
+  "Shanks | OP09-004 | Manga | 68/23589/596925": {
+   "spec": 12372871,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1218,
+    "g10": 1059,
+    "g9": 119
+   },
+   "psa": "One Piece OP09-Emperors in the New World 004 Shanks Manga Alternate Art"
+  },
+  "Shanks | OP09-004 | Wanted Poster | 68/23589/596927": {
+   "spec": 12372865,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2861,
+    "g10": 2528,
+    "g9": 274
+   },
+   "psa": "One Piece OP09-Emperors in the New World 004 Shanks Wanted Alternate Art"
+  },
+  "Buggy | OP09-042 | Alt Art | 68/23589/596971": {
+   "spec": 12372849,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1247,
+    "g10": 1028,
+    "g9": 200
+   },
+   "psa": "One Piece OP09-Emperors in the New World 042 Buggy Alternate Art"
+  },
+  "Buggy | OP09-051 | Manga | 68/23589/596984": {
+   "spec": 12372872,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1050,
+    "g10": 881,
+    "g9": 146
+   },
+   "psa": "One Piece OP09-Emperors in the New World 051 Buggy Manga Alternate Art"
+  },
+  "Buggy | OP09-051 | Wanted Poster | 68/23589/596986": {
+   "spec": 12372866,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2442,
+    "g10": 2164,
+    "g9": 222
+   },
+   "psa": "One Piece OP09-Emperors in the New World 051 Buggy Wanted Alternate Art"
+  },
+  "Monkey.D.Luffy | OP09-061 | Alt Art | 68/23589/596997": {
+   "spec": 12372854,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3561,
+    "g10": 3174,
+    "g9": 335
+   },
+   "psa": "One Piece OP09-Emperors in the New World 061 Monkey D. Luffy Alternate Art"
+  },
+  "Nico Robin | OP09-062 | Alt Art | 68/23589/596999": {
+   "spec": 12372855,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1429,
+    "g10": 1255,
+    "g9": 151
+   },
+   "psa": "One Piece OP09-Emperors in the New World 062 Nico Robin Alternate Art"
+  },
+  "Marshall.D.Teach | OP09-093 | Manga | 68/23589/597035": {
+   "spec": 12372873,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1163,
+    "g10": 1013,
+    "g9": 129
+   },
+   "psa": "One Piece OP09-Emperors in the New World 093 Marshall D. Teach Manga Alternate Art"
+  },
+  "Marshall.D.Teach | OP09-093 | Wanted Poster | 68/23589/597037": {
+   "spec": 12372867,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2491,
+    "g10": 2195,
+    "g9": 226
+   },
+   "psa": "One Piece OP09-Emperors in the New World 093 Marshall D. Teach Wanted Alternate Art"
+  },
+  "Gol.D.Roger | OP09-118 | Alt Art | 68/23589/597066": {
+   "spec": 12372863,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2442,
+    "g10": 2186,
+    "g9": 214
+   },
+   "psa": "One Piece OP09-Emperors in the New World 118 Gol D. Roger Alternate Art"
+  },
+  "Shirahoshi | EB01-057 | SP | 68/24241/632502": {
+   "spec": 13619652,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2326,
+    "g10": 1976,
+    "g9": 315
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 057 Shirahoshi Special Alternate Art"
+  },
+  "Monkey.D.Luffy | OP05-119 | Gold SP | 68/24241/632504": {
+   "spec": 13619673,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1058,
+    "g10": 850,
+    "g9": 175
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 119 Monkey D. Luffy 3rd Anniversary-Gold"
+  },
+  "Monkey.D.Luffy | OP05-119 | SP | 68/24241/632503": {
+   "spec": 13619674,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1188,
+    "g10": 921,
+    "g9": 220
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 119 Monkey D. Luffy 3rd Anniversary-Silver"
+  },
+  "Sanji | OP06-119 | SP | 68/24241/632505": {
+   "spec": 13619653,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2598,
+    "g10": 2010,
+    "g9": 526
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 119 Sanji Special Alternate Art"
+  },
+  "Stussy | OP07-085 | SP | 68/24241/632506": {
+   "spec": 13619654,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2439,
+    "g10": 1856,
+    "g9": 534
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 085 Stussy Special Alternate Art"
+  },
+  "Silvers Rayleigh | OP09-005 | SP | 68/24241/632507": {
+   "spec": 13619655,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1796,
+    "g10": 1365,
+    "g9": 382
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 005 Silvers Rayleigh Special Alternate Art"
+  },
+  "Shirahoshi | OP11-022 | Alt Art | 68/24241/632383": {
+   "spec": 13619630,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 862,
+    "g10": 714,
+    "g9": 131
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 022 Shirahoshi Alternate Art"
+  },
+  "Monkey.D.Luffy | OP11-040 | Alt Art | 68/24241/632404": {
+   "spec": 13619633,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2178,
+    "g10": 1907,
+    "g9": 240
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 040 Monkey D. Luffy Alternate Art"
+  },
+  "Nami | OP11-041 | Alt Art | 68/24241/632406": {
+   "spec": 13619634,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2451,
+    "g10": 2146,
+    "g9": 277
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 041 Nami Alternate Art"
+  },
+  "Gear Two | OP11-080 | Alt Art | 68/24241/632453": {
+   "spec": 13619642,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 7146,
+    "g10": 6533,
+    "g9": 491
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 080 Gear Two Alternate Art"
+  },
+  "Gum-Gum Fire-Fist Pistol Red Hawk | OP11-114 | Alt Art | 68/24241/632493": {
+   "spec": 13619648,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3384,
+    "g10": 3130,
+    "g9": 201
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 114 Gum-Gum Fire-Fist Pistol Red Hawk Alternate Art"
+  },
+  "Monkey.D.Luffy | OP11-118 | Manga | 68/24241/632499": {
+   "spec": 13619672,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 4028,
+    "g10": 3288,
+    "g9": 619
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 118 Monkey D. Luffy Manga Alternate Art"
+  },
+  "Shanks | ST16-004 | SP | 68/24241/632508": {
+   "spec": 13619656,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2617,
+    "g10": 1976,
+    "g9": 564
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 004 Shanks Special Alternate Art"
+  },
+  "Luffy-Tarou | ST18-005 | SP | 68/24241/632509": {
+   "spec": 13619657,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3915,
+    "g10": 3115,
+    "g9": 696
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 005 Luffy-Tarou Special Alternate Art"
+  },
+  "Tashigi | OP06-050 | SP | 68/24302/646565": {
+   "spec": 14348643,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1640,
+    "g10": 1458,
+    "g9": 155
+   },
+   "psa": "One Piece OP12-Legacy of the Master 050 Tashigi Special Alternate Art"
+  },
+  "Marshall.D.Teach | OP09-093 | Gold SP | 68/24302/646573": {
+   "spec": 14348647,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 991,
+    "g10": 890,
+    "g9": 80
+   },
+   "psa": "One Piece OP12-Legacy of the Master 093 Marshall D. Teach 3rd Anniversary-Gold"
+  },
+  "Kuzan | OP10-082 | SP | 68/24302/646567": {
+   "spec": 14348639,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1618,
+    "g10": 1470,
+    "g9": 126
+   },
+   "psa": "One Piece OP12-Legacy of the Master 082 Kuzan Special Alternate Art"
+  },
+  "Roronoa Zoro | OP12-020 | Alt Art | 68/24302/643748": {
+   "spec": 14348614,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2531,
+    "g10": 2334,
+    "g9": 166
+   },
+   "psa": "One Piece OP12-Legacy of the Master 020 Roronoa Zoro Alternate Art"
+  },
+  "Perona | OP12-034 | Alt Art | 68/24302/643765": {
+   "spec": 14348617,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 597,
+    "g10": 489,
+    "g9": 97
+   },
+   "psa": "One Piece OP12-Legacy of the Master 034 Perona Alternate Art"
+  },
+  "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game | OP12-037 | Alt Art | 68/24302/643769": {
+   "spec": 14345214,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 4973,
+    "g10": 4261,
+    "g9": 613
+   },
+   "psa": "One Piece OP12-Legacy of the Master 037 Demon Aura Nine-Sword Style Asura Blades Drawn Dead Man's Game Alternate Art"
+  },
+  "Boeuf Burst | OP12-060 | Alt Art | 68/24302/643797": {
+   "spec": 14348622,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3553,
+    "g10": 3083,
+    "g9": 388
+   },
+   "psa": "One Piece OP12-Legacy of the Master 060 Boeuf Burst Alternate Art"
+  },
+  "Jewelry Bonney | OP12-118 | Manga | 68/24302/643867": {
+   "spec": 14348486,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3284,
+    "g10": 2915,
+    "g9": 311
+   },
+   "psa": "One Piece OP12-Legacy of the Master 118 Jewelry Bonney Manga Alternate Art"
+  },
+  "Portgas.D.Ace | ST13-011 | SP | 68/24302/646571": {
+   "spec": 14348640,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2848,
+    "g10": 2536,
+    "g9": 250
+   },
+   "psa": "One Piece OP12-Legacy of the Master 011 Portgas D. Ace Special Alternate Art"
+  },
+  "Zoro-Juurou | ST18-004 | SP | 68/24302/646566": {
+   "spec": 14348638,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3258,
+    "g10": 2927,
+    "g9": 279
+   },
+   "psa": "One Piece OP12-Legacy of the Master 004 Zoro-Juurou Special Alternate Art"
+  },
+  "Monkey.D.Luffy | EB02-061 | SP | 68/24305/654533": {
+   "spec": 14634530,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2154,
+    "g10": 1901,
+    "g9": 222
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 061 Monkey D. Luffy Special Alternate Art"
+  },
+  "Shanks | OP06-007 | SP | 68/24305/654141": {
+   "spec": 14634532,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1573,
+    "g10": 1400,
+    "g9": 157
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 007 Shanks Special Alternate Art"
+  },
+  "Charlotte Pudding | OP06-047 | SP | 68/24305/654142": {
+   "spec": 14634533,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 939,
+    "g10": 826,
+    "g9": 107
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 047 Charlotte Pudding Special Alternate Art"
+  },
+  "Sanji | OP06-119 | Manga | 68/24305/654637": {
+   "spec": 14634527,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1682,
+    "g10": 1314,
+    "g9": 318
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 119 Sanji Manga Alternate Art"
+  },
+  "Carrot | OP08-023 | SP | 68/24305/654143": {
+   "spec": 14634534,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 761,
+    "g10": 658,
+    "g9": 92
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 023 Carrot Special Alternate Art"
+  },
+  "Come On!! We'll Fight You!! | OP09-020 | Alt Art | 68/24305/653833": {
+   "spec": 14634520,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1602,
+    "g10": 1375,
+    "g9": 205
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 020 Come on!! We'll Fight You!! Alternate Art"
+  },
+  "Cross Guild | OP09-057 | Alt Art | 68/24305/653834": {
+   "spec": 14634521,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1636,
+    "g10": 1401,
+    "g9": 214
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 057 Cross Guild Alternate Art"
+  },
+  "Roronoa Zoro | OP09-076 | Alt Art | 68/24305/654099": {
+   "spec": 14634492,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 580,
+    "g10": 511,
+    "g9": 64
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 076 Roronoa Zoro Alternate Art"
+  },
+  "Gum-Gum Giant | OP09-078 | Alt Art | 68/24305/653835": {
+   "spec": 14634522,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2031,
+    "g10": 1554,
+    "g9": 427
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 078 Gum-Gum Giant Alternate Art"
+  },
+  "Jesus Burgess | OP09-086 | Alt Art | 68/24305/654098": {
+   "spec": 14634493,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 89,
+    "g10": 79,
+    "g9": 9
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 086 Jesus Burgess Alternate Art"
+  },
+  "My Era...Begins!! | OP09-096 | Alt Art | 68/24305/653836": {
+   "spec": 14634523,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1184,
+    "g10": 995,
+    "g9": 182
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 096 My ERA...Begins!! Alternate Art"
+  },
+  "Trafalgar Law | OP10-119 | SP | 68/24305/654636": {
+   "spec": 14634497,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1009,
+    "g10": 844,
+    "g9": 151
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 119 Trafalgar Law Special Alternate Art"
+  },
+  "Lucky.Roux | PRB02-003 | Alt Art | 68/24305/653262": {
+   "spec": 14634504,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 145,
+    "g10": 135,
+    "g9": 7
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 003 Lucky Roux Alternate Art"
+  },
+  "Marco | PRB02-008 | Alt Art | 68/24305/653586": {
+   "spec": 14634509,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 401,
+    "g10": 359,
+    "g9": 36
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 008 Marco Alternate Art"
+  },
+  "Boa Hancock | PRB02-017 | Alt Art | 68/24305/653858": {
+   "spec": 14634518,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 903,
+    "g10": 793,
+    "g9": 102
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 017 Boa Hancock Alternate Art"
+  },
+  "Shanks | ST16-004 | Alt Art | 68/24305/653839": {
+   "spec": 14634500,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 116,
+    "g10": 106,
+    "g9": 9
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 004 Shanks Alternate Art"
+  },
+  "Portgas.D.Ace | EB02-028 | SP | 68/24303/654923": {
+   "spec": 14861781,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2319,
+    "g10": 2040,
+    "g9": 236
+   },
+   "psa": "One Piece OP13-Carrying on His Will 028 Portgas D. Ace Special Alternate Art"
+  },
+  "Lilith | OP07-111 | SP | 68/24303/655081": {
+   "spec": 14796688,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1470,
+    "g10": 1300,
+    "g9": 141
+   },
+   "psa": "One Piece OP13-Carrying on His Will 111 Lilith Special Alternate Art"
+  },
+  "Sabo | OP07-118 | SP | 68/24303/655082": {
+   "spec": 14796689,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1865,
+    "g10": 1654,
+    "g9": 179
+   },
+   "psa": "One Piece OP13-Carrying on His Will 118 Sabo Special Alternate Art"
+  },
+  "Shanks | OP09-004 | Gold SP | 68/24303/657442": {
+   "spec": 14796701,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1413,
+    "g10": 1072,
+    "g9": 300
+   },
+   "psa": "One Piece OP13-Carrying on His Will 004 Shanks 3rd Anniversary-Gold"
+  },
+  "Benn.Beckman | OP09-009 | SP | 68/24303/657444": {
+   "spec": 14796690,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1178,
+    "g10": 1042,
+    "g9": 121
+   },
+   "psa": "One Piece OP13-Carrying on His Will 009 Benn Beckman Special Alternate Art"
+  },
+  "Monkey.D.Luffy | OP09-119 | SP | 68/24303/657448": {
+   "spec": 14796691,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3461,
+    "g10": 3044,
+    "g9": 346
+   },
+   "psa": "One Piece OP13-Carrying on His Will 119 Monkey D. Luffy Special Alternate Art"
+  },
+  "Smoker | OP10-030 | SP | 68/24303/657449": {
+   "spec": 14796692,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1429,
+    "g10": 1265,
+    "g9": 136
+   },
+   "psa": "One Piece OP13-Carrying on His Will 030 Smoker Special Alternate Art"
+  },
+  "Monkey.D.Luffy | OP13-001 | Alt Art | 68/24303/657251": {
+   "spec": 14796638,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3744,
+    "g10": 3221,
+    "g9": 489
+   },
+   "psa": "One Piece OP13-Carrying on His Will 001 Monkey D. Luffy Alternate Art"
+  },
+  "Divine Departure | OP13-076 | Alt Art | 68/24303/657341": {
+   "spec": 14796653,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3200,
+    "g10": 2932,
+    "g9": 215
+   },
+   "psa": "One Piece OP13-Carrying on His Will 076 Divine Departure Alternate Art"
+  },
+  "St. Ethanbaron V. Nusjuro | OP13-080 | Alt Art | 68/24303/657348": {
+   "spec": 14796655,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1222,
+    "g10": 1112,
+    "g9": 87
+   },
+   "psa": "One Piece OP13-Carrying on His Will 080 St. Ethanbaron V. Nusjuro Alternate Art"
+  },
+  "St. Jaygarcia Saturn | OP13-083 | Alt Art | 68/24303/657354": {
+   "spec": 14796657,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1139,
+    "g10": 1040,
+    "g9": 82
+   },
+   "psa": "One Piece OP13-Carrying on His Will 083 St. Jaygarcia Saturn Alternate Art"
+  },
+  "St. Shepherd Ju Peter | OP13-084 | Alt Art | 68/24303/657357": {
+   "spec": 14796658,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1167,
+    "g10": 1060,
+    "g9": 87
+   },
+   "psa": "One Piece OP13-Carrying on His Will 084 St. Shepherd JU Peter Alternate Art"
+  },
+  "St. Topman Warcury | OP13-089 | Alt Art | 68/24303/657364": {
+   "spec": 14796659,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1068,
+    "g10": 901,
+    "g9": 147
+   },
+   "psa": "One Piece OP13-Carrying on His Will 089 St. Topman Warcury Alternate Art"
+  },
+  "St. Marcus Mars | OP13-091 | Alt Art | 68/24303/657368": {
+   "spec": 14796660,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1331,
+    "g10": 1163,
+    "g9": 150
+   },
+   "psa": "One Piece OP13-Carrying on His Will 091 St. Marcus Mars Alternate Art"
+  },
+  "Monkey.D.Luffy | OP13-118 | Alt Art | 68/24303/657403": {
+   "spec": 14796666,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 6849,
+    "g10": 5896,
+    "g9": 825
+   },
+   "psa": "One Piece OP13-Carrying on His Will 118 Monkey D. Luffy Alternate Art"
+  },
+  "Monkey.D.Luffy | OP13-118 | Red Super Alt Art | 68/24303/657401": {
+   "spec": 14796674,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 477,
+    "g10": 370,
+    "g9": 77
+   },
+   "psa": "One Piece OP13-Carrying on His Will 118 Monkey D. Luffy Red Manga Alternate Art"
+  },
+  "Monkey.D.Luffy | OP13-118 | Super Alt Art | 68/24303/657402": {
+   "spec": 14796669,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1992,
+    "g10": 1587,
+    "g9": 352
+   },
+   "psa": "One Piece OP13-Carrying on His Will 118 Monkey D. Luffy Manga Alternate Art"
+  },
+  "Monkey.D.Luffy | OP13-118 | Wanted Poster | 68/24303/657404": {
+   "spec": 14796694,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3270,
+    "g10": 2879,
+    "g9": 312
+   },
+   "psa": "One Piece OP13-Carrying on His Will 118 Monkey D. Luffy Wanted Alternate Art"
+  },
+  "Portgas.D.Ace | OP13-119 | Super Alt Art | 68/24303/657407": {
+   "spec": 14796670,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1636,
+    "g10": 1368,
+    "g9": 234
+   },
+   "psa": "One Piece OP13-Carrying on His Will 119 Portgas D. Ace Manga Alternate Art"
+  },
+  "Portgas.D.Ace | OP13-119 | Wanted Poster | 68/24303/657409": {
+   "spec": 14796695,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3317,
+    "g10": 2907,
+    "g9": 314
+   },
+   "psa": "One Piece OP13-Carrying on His Will 119 Portgas D. Ace Wanted Alternate Art"
+  },
+  "Sabo | OP13-120 | Red Super Alt Art | 68/24303/657411": {
+   "spec": 14796676,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 408,
+    "g10": 331,
+    "g9": 58
+   },
+   "psa": "One Piece OP13-Carrying on His Will 120 Sabo Red Manga Alternate Art"
+  },
+  "Sabo | OP13-120 | Super Alt Art | 68/24303/657412": {
+   "spec": 14796671,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1556,
+    "g10": 1274,
+    "g9": 241
+   },
+   "psa": "One Piece OP13-Carrying on His Will 120 Sabo Manga Alternate Art"
+  },
+  "Sabo | OP13-120 | Wanted Poster | 68/24303/657414": {
+   "spec": 14796696,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2115,
+    "g10": 1886,
+    "g9": 188
+   },
+   "psa": "One Piece OP13-Carrying on His Will 120 Sabo Wanted Alternate Art"
+  },
+  "Kid & Killer | EB01-003 | SP | 68/24537/671449": {
+   "spec": 15173628,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1620,
+    "g10": 1425,
+    "g9": 163
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 003 Kid & Killer Special Alternate Art"
+  },
+  "Rosinante & Law | EB04-038 | Alt Art | 68/24537/669240": {
+   "spec": 15173385,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 523,
+    "g10": 451,
+    "g9": 63
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 038 Rosinante & Law Alternate Art"
+  },
+  "Eustass\"Captain\"Kid | EB04-039 | SP | 68/24537/671450": {
+   "spec": 15173625,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1586,
+    "g10": 1402,
+    "g9": 156
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 039 Eustass \"Captain\" Kid Special Alternate Art"
+  },
+  "Perona | OP06-093 | SP | 68/24537/671451": {
+   "spec": 15173629,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1727,
+    "g10": 1517,
+    "g9": 177
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 093 Perona Special Alternate Art"
+  },
+  "Sengoku | OP07-046 | SP | 68/24537/671452": {
+   "spec": 15173630,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1245,
+    "g10": 1087,
+    "g9": 137
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 046 Sengoku Special Alternate Art"
+  },
+  "Buggy | OP09-051 | Gold SP | 68/24537/671453": {
+   "spec": 15173641,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 995,
+    "g10": 902,
+    "g9": 79
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 051 Buggy 3rd Anniversary-Gold"
+  },
+  "Buggy | OP09-051 | SP | 68/24537/671454": {
+   "spec": 15173640,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 958,
+    "g10": 865,
+    "g9": 80
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 051 Buggy 3rd Anniversary-Silver"
+  },
+  "Sugar | OP10-065 | SP | 68/24537/671455": {
+   "spec": 15173631,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1393,
+    "g10": 1235,
+    "g9": 127
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 065 Sugar Special Alternate Art"
+  },
+  "Dracule Mihawk | OP12-030 | SP | 68/24537/671456": {
+   "spec": 15173632,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2056,
+    "g10": 1820,
+    "g9": 206
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 030 Dracule Mihawk Special Alternate Art"
+  },
+  "Trafalgar Law | OP14-001 | Alt Art | 68/24537/666519": {
+   "spec": 15173579,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 997,
+    "g10": 868,
+    "g9": 118
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 001 Trafalgar Law Alternate Art"
+  },
+  "Nami | OP14-031 | Alt Art | 68/24537/670254": {
+   "spec": 15173585,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3050,
+    "g10": 2671,
+    "g9": 315
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 031 Nami Alternate Art"
+  },
+  "Boa Hancock | OP14-041 | Alt Art | 68/24537/668335": {
+   "spec": 15173588,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3049,
+    "g10": 2675,
+    "g9": 354
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 041 Boa Hancock Alternate Art"
+  },
+  "Ms. All Sunday | OP14-084 | Alt Art | 68/24537/666913": {
+   "spec": 15173596,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1910,
+    "g10": 1678,
+    "g9": 193
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 084 MS. All Sunday Alternate Art"
+  },
+  "Ground Death | OP14-096 | Alt Art | 68/24537/670874": {
+   "spec": 15173599,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2052,
+    "g10": 1857,
+    "g9": 160
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 096 Ground Death Alternate Art"
+  },
+  "Gecko Moria | OP14-104 | Alt Art | 68/24537/666575": {
+   "spec": 15173600,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 302,
+    "g10": 266,
+    "g9": 31
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 104 Gecko Moria Alternate Art"
+  },
+  "Boa Hancock | OP14-112 | Alt Art | 68/24537/668343": {
+   "spec": 15173602,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2078,
+    "g10": 1831,
+    "g9": 193
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 112 Boa Hancock Alternate Art"
+  },
+  "Boa Hancock | OP14-112 | SP | 68/24537/671457": {
+   "spec": 15173633,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3115,
+    "g10": 2713,
+    "g9": 340
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 112 Boa Hancock Special Alternate Art"
+  },
+  "You'll Frighten Me... | OP14-118 | Alt Art | 68/24537/670875": {
+   "spec": 15173603,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 4132,
+    "g10": 3603,
+    "g9": 454
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 118 You'll Frighten Me... Alternate Art"
+  },
+  "Dracule Mihawk | OP14-119 | Manga | 68/24537/671448": {
+   "spec": 15173635,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3940,
+    "g10": 3549,
+    "g9": 344
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 119 Dracule Mihawk Manga Alternate Art"
+  },
+  "Crocodile | OP14-120 | Alt Art | 68/24537/668642": {
+   "spec": 15173605,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 778,
+    "g10": 680,
+    "g9": 82
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 120 Crocodile Alternate Art"
+  },
+  "Roronoa Zoro | PRB02-006 | SP | 68/24537/670642": {
+   "spec": 15173626,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 4131,
+    "g10": 3562,
+    "g9": 476
+   },
+   "psa": "One Piece OP14-EB04-the Azure Sea's Seven 006 Roronoa Zoro Special Alternate Art"
+  },
+  "Enel | EB02-052 | SP | 68/24637/685008": {
+   "spec": 15653476,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1081,
+    "g10": 907,
+    "g9": 164
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 052 Enel Special Alternate Art"
+  },
+  "Smoker & Tashigi | EB04-003 | SP | 68/24637/685482": {
+   "spec": 15653477,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 855,
+    "g10": 695,
+    "g9": 147
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 003 Smoker & Tashigi Special Alternate Art"
+  },
+  "Roronoa Zoro | EB04-007 | Alt Art | 68/24637/685304": {
+   "spec": 15653225,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 716,
+    "g10": 657,
+    "g9": 49
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 007 Roronoa Zoro Alternate Art"
+  },
+  "Koby | EB04-044 | Manga | 68/24637/685313": {
+   "spec": 15653233,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1393,
+    "g10": 1189,
+    "g9": 182
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 044 Koby Manga Alternate Art"
+  },
+  "Borsalino | EB04-058 | Alt Art | 68/24637/685330": {
+   "spec": 15653230,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 230,
+    "g10": 203,
+    "g9": 24
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 058 Borsalino Alternate Art"
+  },
+  "Zeus | OP11-106 | SP | 68/24637/685009": {
+   "spec": 15653478,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2108,
+    "g10": 1876,
+    "g9": 209
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 106 Zeus Special Alternate Art"
+  },
+  "Boa Hancock | OP12-014 | SP | 68/24637/685011": {
+   "spec": 15653479,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2403,
+    "g10": 2085,
+    "g9": 283
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 014 Boa Hancock Special Alternate Art"
+  },
+  "Trafalgar Law | OP13-031 | SP | 68/24637/685017": {
+   "spec": 15653480,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1143,
+    "g10": 946,
+    "g9": 180
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 031 Trafalgar Law Special Alternate Art"
+  },
+  "Edward.Newgate | OP13-042 | SP | 68/24637/685019": {
+   "spec": 15653481,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1093,
+    "g10": 966,
+    "g9": 116
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 042 Edward Newgate Special Alternate Art"
+  },
+  "Brook | OP15-022 | Alt Art | 68/24637/685363": {
+   "spec": 15653427,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1178,
+    "g10": 1091,
+    "g9": 82
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 022 Brook Alternate Art"
+  },
+  "Lightning Dragon | OP15-077 | Alt Art | 68/24637/685428": {
+   "spec": 15653437,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1273,
+    "g10": 1183,
+    "g9": 71
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 077 Lightning Dragon Alternate Art"
+  },
+  "Mamaragan | OP15-078 | Alt Art | 68/24637/685430": {
+   "spec": 15653438,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 175,
+    "g10": 154,
+    "g9": 19
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 078 Mamaragan Alternate Art"
+  },
+  "Nami | OP15-086 | Alt Art | 68/24637/685439": {
+   "spec": 15653439,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 4921,
+    "g10": 4375,
+    "g9": 474
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 086 Nami Alternate Art"
+  },
+  "Monkey.D.Luffy | OP15-098 | Alt Art | 68/24637/685453": {
+   "spec": 15653441,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2010,
+    "g10": 1766,
+    "g9": 238
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 098 Monkey D. Luffy Alternate Art"
+  },
+  "Gum-Gum Golden Rifle | OP15-116 | Alt Art | 68/24637/685475": {
+   "spec": 15653445,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1308,
+    "g10": 1209,
+    "g9": 82
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 116 Gum-Gum Golden Rifle Alternate Art"
+  },
+  "Enel | OP15-118 | Manga | 68/24637/685479": {
+   "spec": 15653451,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1473,
+    "g10": 1242,
+    "g9": 209
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 118 Enel Manga Alternate Art"
+  },
+  "Sabo | P-105 | SP | 68/24637/685031": {
+   "spec": 15653482,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 994,
+    "g10": 872,
+    "g9": 106
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 105 Sabo Special Alternate Art"
+  },
+  "Sabo | PRB02-014 | SP | 68/24637/685032": {
+   "spec": 15653483,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1531,
+    "g10": 1355,
+    "g9": 162
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 014 Sabo Special Alternate Art"
+  },
+  "Monkey.D.Luffy | ST26-005 | SP | 68/24637/685194": {
+   "spec": 15653484,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2634,
+    "g10": 2256,
+    "g9": 337
+   },
+   "psa": "One Piece OP15-EB04-Adventure on Kami's Island 005 Monkey D. Luffy Special Alternate Art"
+  },
+  "Kin'emon | OP01-040 | Alt Art | 68/3188/454564": {
+   "spec": 7958908,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 492,
+    "g10": 435,
+    "g9": 50
+   },
+   "psa": "One Piece OP01-Romance Dawn 040 Kin'Emon Alternate Art"
+  },
+  "Eustass\"Captain\"Kid | OP01-051 | Alt Art | 68/3188/454576": {
+   "spec": 7957824,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 844,
+    "g10": 726,
+    "g9": 101
+   },
+   "psa": "One Piece OP01-Romance Dawn 051 Eustass \"Captain\" Kid Alternate Art"
+  },
+  "Crocodile | OP01-067 | Alt Art | 68/3188/454594": {
+   "spec": 7958889,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 416,
+    "g10": 385,
+    "g9": 26
+   },
+   "psa": "One Piece OP01-Romance Dawn 067 Crocodile Alternate Art"
+  },
+  "Donquixote Doflamingo | OP01-073 | Alt Art | 68/3188/454603": {
+   "spec": 7957879,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 827,
+    "g10": 746,
+    "g9": 75
+   },
+   "psa": "One Piece OP01-Romance Dawn 073 Donquixote Doflamingo Alternate Art"
+  },
+  "Ulti | OP01-093 | Alt Art | 68/3188/454626": {
+   "spec": 7957881,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 734,
+    "g10": 679,
+    "g9": 46
+   },
+   "psa": "One Piece OP01-Romance Dawn 093 Ulti Alternate Art"
+  },
+  "Kaido | OP01-094 | Alt Art | 68/3188/454627": {
+   "spec": 7917862,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 676,
+    "g10": 583,
+    "g9": 80
+   },
+   "psa": "One Piece OP01-Romance Dawn 094 Kaido Alternate Art"
+  },
+  "King | OP01-096 | Alt Art | 68/3188/454630": {
+   "spec": 7967104,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 541,
+    "g10": 482,
+    "g9": 55
+   },
+   "psa": "One Piece OP01-Romance Dawn 096 King Alternate Art"
+  },
+  "Queen | OP01-097 | Alt Art | 68/3188/454632": {
+   "spec": 7958910,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 398,
+    "g10": 349,
+    "g9": 43
+   },
+   "psa": "One Piece OP01-Romance Dawn 097 Queen Alternate Art"
+  },
+  "Jack | OP01-102 | Alt Art | 68/3188/454638": {
+   "spec": 7917901,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 289,
+    "g10": 265,
+    "g9": 21
+   },
+   "psa": "One Piece OP01-Romance Dawn 102 Jack Alternate Art"
+  },
+  "Shanks | OP01-120 | Alt Art Manga | 68/3188/454666": {
+   "spec": 7891842,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1899,
+    "g10": 1627,
+    "g9": 229
+   },
+   "psa": "One Piece OP01-Romance Dawn 120 Shanks Manga Alternate Art"
+  },
+  "Shanks | OP01-120 | SEC | 68/3188/454664": {
+   "spec": 7911210,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1388,
+    "g10": 1201,
+    "g9": 166
+   },
+   "psa": "One Piece OP01-Romance Dawn 120 Shanks"
+  },
+  "Yamato | OP01-121 | SEC | 68/3188/454667": {
+   "spec": 7917772,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1239,
+    "g10": 1097,
+    "g9": 127
+   },
+   "psa": "One Piece OP01-Romance Dawn 121 Yamato"
+  },
+  "Sabo | OP05-001 | Alt Art | 68/23213/527007": {
+   "spec": 10080162,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1207,
+    "g10": 1054,
+    "g9": 130
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 001 Sabo Alternate Art"
+  },
+  "Donquixote Rosinante | OP05-022 | Alt Art | 68/23213/527010": {
+   "spec": 10080172,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 924,
+    "g10": 811,
+    "g9": 94
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 022 Donquixote Rosinante Alternate Art"
+  },
+  "Pica | OP05-032 | Alt Art | 68/23213/528578": {
+   "spec": 10080174,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 206,
+    "g10": 188,
+    "g9": 15
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 032 Pica Alternate Art"
+  },
+  "Sakazuki | OP05-041 | Alt Art | 68/23213/527011": {
+   "spec": 10080178,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1214,
+    "g10": 1127,
+    "g9": 71
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 041 Sakazuki Alternate Art"
+  },
+  "Borsalino | OP05-051 | Alt Art | 68/23213/527843": {
+   "spec": 10080182,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 292,
+    "g10": 269,
+    "g9": 18
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 051 Borsalino Alternate Art"
+  },
+  "X.Drake | OP05-055 | Alt Art | 68/23213/528314": {
+   "spec": 10080183,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 185,
+    "g10": 171,
+    "g9": 10
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 055 X Drake Alternate Art"
+  },
+  "Zoro-Juurou | OP05-067 | Alt Art | 68/23213/527665": {
+   "spec": 10080189,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1155,
+    "g10": 985,
+    "g9": 143
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 067 Zoro-Juurou Alternate Art"
+  },
+  "Trafalgar Law | OP05-069 | Alt Art | 68/23213/527662": {
+   "spec": 10080191,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 768,
+    "g10": 690,
+    "g9": 61
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 069 Trafalgar Law Alternate Art"
+  },
+  "Mansherry | OP05-088 | Alt Art | 68/23213/528037": {
+   "spec": 10080195,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 427,
+    "g10": 378,
+    "g9": 43
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 088 Mansherry Alternate Art"
+  },
+  "Rebecca | OP05-091 | Alt Art | 68/23213/528166": {
+   "spec": 10080197,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1016,
+    "g10": 934,
+    "g9": 64
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 091 Rebecca Alternate Art"
+  },
+  "Rob Lucci | OP05-093 | Alt Art | 68/23213/527666": {
+   "spec": 10080199,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 572,
+    "g10": 535,
+    "g9": 31
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 093 Rob Lucci Alternate Art"
+  },
+  "Enel | OP05-100 | Alt Art | 68/23213/527661": {
+   "spec": 10080204,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 393,
+    "g10": 349,
+    "g9": 36
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 100 Enel Alternate Art"
+  },
+  "Gedatsu | OP05-102 | Alt Art | 68/23213/528169": {
+   "spec": 10080207,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 208,
+    "g10": 185,
+    "g9": 19
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 102 Gedatsu Alternate Art"
+  },
+  "Kaido | OP05-118 | SEC | 68/23213/527045": {
+   "spec": 10080308,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 826,
+    "g10": 694,
+    "g9": 113
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 118 Kaido"
+  },
+  "Monkey.D.Luffy | OP05-119 | Alt Art Manga | 68/23213/527026": {
+   "spec": 10080215,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1419,
+    "g10": 1227,
+    "g9": 155
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 119 Monkey D. Luffy Manga Alternate Art"
+  },
+  "Monkey.D.Luffy | OP05-119 | SEC | 68/23213/527024": {
+   "spec": 10080309,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 4508,
+    "g10": 3834,
+    "g9": 575
+   },
+   "psa": "One Piece OP05-Awakening of the New Era 119 Monkey D. Luffy"
+  },
+  "Uta | OP06-001 | Alt Art | 68/23272/539285": {
+   "spec": 10601437,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1148,
+    "g10": 1063,
+    "g9": 68
+   },
+   "psa": "One Piece OP06-Wings of the Captain 001 Uta Alternate Art"
+  },
+  "Shanks | OP06-007 | Alt Art | 68/23272/539283": {
+   "spec": 10601438,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 630,
+    "g10": 575,
+    "g9": 48
+   },
+   "psa": "One Piece OP06-Wings of the Captain 007 Shanks Alternate Art"
+  },
+  "Shuraiya | OP06-009 | Alt Art | 68/23272/539279": {
+   "spec": 10601439,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 139,
+    "g10": 130,
+    "g9": 8
+   },
+   "psa": "One Piece OP06-Wings of the Captain 009 Shuraiya Alternate Art"
+  },
+  "Monkey.D.Luffy | OP06-013 | Alt Art | 68/23272/539278": {
+   "spec": 10601441,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1019,
+    "g10": 894,
+    "g9": 104
+   },
+   "psa": "One Piece OP06-Wings of the Captain 013 Monkey D. Luffy Alternate Art"
+  },
+  "Hody Jones | OP06-020 | Alt Art | 68/23272/539768": {
+   "spec": 10601440,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 409,
+    "g10": 376,
+    "g9": 30
+   },
+   "psa": "One Piece OP06-Wings of the Captain 020 Hody Jones Alternate Art"
+  },
+  "Camie | OP06-025 | Alt Art | 68/23272/539789": {
+   "spec": 10601444,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 231,
+    "g10": 217,
+    "g9": 14
+   },
+   "psa": "One Piece OP06-Wings of the Captain 025 Camie Alternate Art"
+  },
+  "Vinsmoke Reiju | OP06-042 | Alt Art | 68/23272/541007": {
+   "spec": 10601446,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1086,
+    "g10": 1024,
+    "g9": 50
+   },
+   "psa": "One Piece OP06-Wings of the Captain 042 Vinsmoke Reiju Alternate Art"
+  },
+  "Aramaki | OP06-043 | Alt Art | 68/23272/541049": {
+   "spec": 10601447,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 151,
+    "g10": 136,
+    "g9": 12
+   },
+   "psa": "One Piece OP06-Wings of the Captain 043 Aramaki Alternate Art"
+  },
+  "Tashigi | OP06-050 | Alt Art | 68/23272/541051": {
+   "spec": 10601448,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 246,
+    "g10": 232,
+    "g9": 13
+   },
+   "psa": "One Piece OP06-Wings of the Captain 050 Tashigi Alternate Art"
+  },
+  "Vinsmoke Ichiji | OP06-061 | Alt Art | 68/23272/541069": {
+   "spec": 10601449,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 194,
+    "g10": 180,
+    "g9": 14
+   },
+   "psa": "One Piece OP06-Wings of the Captain 061 Vinsmoke Ichiji Alternate Art"
+  },
+  "Vinsmoke Judge | OP06-062 | Alt Art | 68/23272/541062": {
+   "spec": 10601451,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 135,
+    "g10": 126,
+    "g9": 7
+   },
+   "psa": "One Piece OP06-Wings of the Captain 062 Vinsmoke Judge Alternate Art"
+  },
+  "Gecko Moria | OP06-080 | Alt Art | 68/23272/541054": {
+   "spec": 10601453,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 722,
+    "g10": 664,
+    "g9": 51
+   },
+   "psa": "One Piece OP06-Wings of the Captain 080 Gecko Moria Alternate Art"
+  },
+  "Absalom | OP06-081 | Alt Art | 68/23272/541058": {
+   "spec": 10601454,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 127,
+    "g10": 117,
+    "g9": 8
+   },
+   "psa": "One Piece OP06-Wings of the Captain 081 Absalom Alternate Art"
+  },
+  "Perona | OP06-093 | Alt Art | 68/23272/541060": {
+   "spec": 10601458,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1098,
+    "g10": 1002,
+    "g9": 80
+   },
+   "psa": "One Piece OP06-Wings of the Captain 093 Perona Alternate Art"
+  },
+  "O-Nami | OP06-101 | Alt Art | 68/23272/539492": {
+   "spec": 10601459,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1705,
+    "g10": 1534,
+    "g9": 143
+   },
+   "psa": "One Piece OP06-Wings of the Captain 101 O-Nami Alternate Art"
+  },
+  "Kouzuki Momonosuke | OP06-107 | Alt Art | 68/23272/539500": {
+   "spec": 10601461,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 245,
+    "g10": 224,
+    "g9": 21
+   },
+   "psa": "One Piece OP06-Wings of the Captain 107 Kozuki Momonosuke Alternate Art"
+  },
+  "Roronoa Zoro | OP06-118 | SEC | 68/23272/541661": {
+   "spec": 10601433,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2274,
+    "g10": 2063,
+    "g9": 174
+   },
+   "psa": "One Piece OP06-Wings of the Captain 118 Roronoa Zoro"
+  },
+  "Sanji | OP06-119 | Alt Art | 68/23272/541663": {
+   "spec": 10601463,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 818,
+    "g10": 726,
+    "g9": 78
+   },
+   "psa": "One Piece OP06-Wings of the Captain 119 Sanji Alternate Art"
+  },
+  "Sanji | OP06-119 | SEC | 68/23272/541662": {
+   "spec": 10601434,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1132,
+    "g10": 1021,
+    "g9": 91
+   },
+   "psa": "One Piece OP06-Wings of the Captain 119 Sanji"
+  },
+  "Marco | OP08-002 | Alt Art | 68/23462/558024": {
+   "spec": 11842888,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 609,
+    "g10": 543,
+    "g9": 52
+   },
+   "psa": "One Piece OP08-Two Legends 002 Marco Alternate Art"
+  },
+  "Tony Tony.Chopper | OP08-007 | Alt Art | 68/23462/558030": {
+   "spec": 11842889,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1345,
+    "g10": 1128,
+    "g9": 182
+   },
+   "psa": "One Piece OP08-Two Legends 007 Tony Tony Chopper Alternate Art"
+  },
+  "Dr.Kureha | OP08-015 | Alt Art | 68/23462/558039": {
+   "spec": 11842890,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 148,
+    "g10": 135,
+    "g9": 12
+   },
+   "psa": "One Piece OP08-Two Legends 015 DR. Kureha Alternate Art"
+  },
+  "Carrot | OP08-021 | Alt Art | 68/23462/558046": {
+   "spec": 11842891,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 597,
+    "g10": 540,
+    "g9": 43
+   },
+   "psa": "One Piece OP08-Two Legends 021 Carrot Alternate Art"
+  },
+  "Carrot | OP08-023 | Alt Art | 68/23462/558049": {
+   "spec": 11842892,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 474,
+    "g10": 432,
+    "g9": 31
+   },
+   "psa": "One Piece OP08-Two Legends 023 Carrot Alternate Art"
+  },
+  "Pedro | OP08-030 | Alt Art | 68/23462/558057": {
+   "spec": 11842893,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 120,
+    "g10": 108,
+    "g9": 12
+   },
+   "psa": "One Piece OP08-Two Legends 030 Pedro Alternate Art"
+  },
+  "Edward.Newgate | OP08-043 | Alt Art | 68/23462/558071": {
+   "spec": 11842894,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 327,
+    "g10": 279,
+    "g9": 45
+   },
+   "psa": "One Piece OP08-Two Legends 043 Edward Newgate Alternate Art"
+  },
+  "Portgas.D.Ace | OP08-052 | Alt Art | 68/23462/558081": {
+   "spec": 11842895,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 695,
+    "g10": 605,
+    "g9": 83
+   },
+   "psa": "One Piece OP08-Two Legends 052 Portgas D. Ace Alternate Art"
+  },
+  "King | OP08-057 | Alt Art | 68/23462/558087": {
+   "spec": 11842896,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 414,
+    "g10": 387,
+    "g9": 22
+   },
+   "psa": "One Piece OP08-Two Legends 057 King Alternate Art"
+  },
+  "Charlotte Pudding | OP08-067 | Alt Art | 68/23462/558099": {
+   "spec": 11842898,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 372,
+    "g10": 339,
+    "g9": 28
+   },
+   "psa": "One Piece OP08-Two Legends 067 Charlotte Pudding Alternate Art"
+  },
+  "Charlotte Linlin | OP08-069 | Alt Art | 68/23462/558102": {
+   "spec": 11842899,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 257,
+    "g10": 234,
+    "g9": 20
+   },
+   "psa": "One Piece OP08-Two Legends 069 Charlotte Linlin Alternate Art"
+  },
+  "Black Maria | OP08-074 | Alt Art | 68/23462/558108": {
+   "spec": 11842900,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 300,
+    "g10": 261,
+    "g9": 32
+   },
+   "psa": "One Piece OP08-Two Legends 074 Black Maria Alternate Art"
+  },
+  "Kaido | OP08-079 | Alt Art | 68/23462/558114": {
+   "spec": 11842901,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 336,
+    "g10": 309,
+    "g9": 23
+   },
+   "psa": "One Piece OP08-Two Legends 079 Kaido Alternate Art"
+  },
+  "Queen | OP08-080 | Alt Art | 68/23462/558116": {
+   "spec": 11842902,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 146,
+    "g10": 125,
+    "g9": 19
+   },
+   "psa": "One Piece OP08-Two Legends 080 Queen Alternate Art"
+  },
+  "Jack | OP08-084 | Alt Art | 68/23462/558121": {
+   "spec": 11842903,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 178,
+    "g10": 161,
+    "g9": 15
+   },
+   "psa": "One Piece OP08-Two Legends 084 Jack Alternate Art"
+  },
+  "Kalgara | OP08-098 | Alt Art | 68/23462/558136": {
+   "spec": 11842904,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 413,
+    "g10": 371,
+    "g9": 34
+   },
+   "psa": "One Piece OP08-Two Legends 098 Kalgara Alternate Art"
+  },
+  "Jewelry Bonney | OP08-105 | Alt Art | 68/23462/558144": {
+   "spec": 11842905,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 330,
+    "g10": 296,
+    "g9": 29
+   },
+   "psa": "One Piece OP08-Two Legends 105 Jewelry Bonney Alternate Art"
+  },
+  "Nami | OP08-106 | Alt Art | 68/23462/558146": {
+   "spec": 11842906,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1658,
+    "g10": 1459,
+    "g9": 171
+   },
+   "psa": "One Piece OP08-Two Legends 106 Nami Alternate Art"
+  },
+  "Wyper | OP08-110 | Alt Art | 68/23462/558151": {
+   "spec": 11842907,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 89,
+    "g10": 80,
+    "g9": 7
+   },
+   "psa": "One Piece OP08-Two Legends 110 Wyper Alternate Art"
+  },
+  "S-Snake | OP08-112 | Alt Art | 68/23462/558154": {
+   "spec": 11842908,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 550,
+    "g10": 486,
+    "g9": 49
+   },
+   "psa": "One Piece OP08-Two Legends 112 S-Snake Alternate Art"
+  },
+  "Silvers Rayleigh | OP08-118 | Alt Art Manga | 68/23462/558162": {
+   "spec": 11841729,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2883,
+    "g10": 2346,
+    "g9": 445
+   },
+   "psa": "One Piece OP08-Two Legends 118 Silvers Rayleigh Manga Alternate Art"
+  },
+  "Silvers Rayleigh | OP08-118 | SEC | 68/23462/558160": {
+   "spec": 11842865,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1125,
+    "g10": 982,
+    "g9": 116
+   },
+   "psa": "One Piece OP08-Two Legends 118 Silvers Rayleigh"
+  },
+  "Kaido & Linlin | OP08-119 | Alt Art | 68/23462/558164": {
+   "spec": 11842910,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 265,
+    "g10": 233,
+    "g9": 28
+   },
+   "psa": "One Piece OP08-Two Legends 119 Kaido & Linlin Alternate Art"
+  },
+  "Kaido & Linlin | OP08-119 | SEC | 68/23462/558163": {
+   "spec": 11842866,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 525,
+    "g10": 449,
+    "g9": 67
+   },
+   "psa": "One Piece OP08-Two Legends 119 Kaido & Linlin"
+  },
+  "Queen | ST04-005 | SP | 68/23462/558167": {
+   "spec": 11842918,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1185,
+    "g10": 1054,
+    "g9": 108
+   },
+   "psa": "One Piece OP08-Two Legends 005 Queen Special Alternate Art"
+  },
+  "Shanks | OP09-001 | Alt Art | 68/23589/596920": {
+   "spec": 12372841,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1710,
+    "g10": 1479,
+    "g9": 204
+   },
+   "psa": "One Piece OP09-Emperors in the New World 001 Shanks Alternate Art"
+  },
+  "Uta | OP09-002 | Alt Art | 68/23589/596922": {
+   "spec": 12372842,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 213,
+    "g10": 193,
+    "g9": 18
+   },
+   "psa": "One Piece OP09-Emperors in the New World 002 Uta Alternate Art"
+  },
+  "Shanks | OP09-004 | Alt Art | 68/23589/596926": {
+   "spec": 12372843,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 930,
+    "g10": 829,
+    "g9": 88
+   },
+   "psa": "One Piece OP09-Emperors in the New World 004 Shanks Alternate Art"
+  },
+  "Benn.Beckman | OP09-009 | Alt Art | 68/23589/596933": {
+   "spec": 12372844,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 183,
+    "g10": 164,
+    "g9": 18
+   },
+   "psa": "One Piece OP09-Emperors in the New World 009 Benn Beckman Alternate Art"
+  },
+  "Lim | OP09-022 | Alt Art | 68/23589/596947": {
+   "spec": 12372845,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 498,
+    "g10": 436,
+    "g9": 52
+   },
+   "psa": "One Piece OP09-Emperors in the New World 022 Lim Alternate Art"
+  },
+  "Adio | OP09-023 | Alt Art | 68/23589/596949": {
+   "spec": 12372846,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 127,
+    "g10": 111,
+    "g9": 13
+   },
+   "psa": "One Piece OP09-Emperors in the New World 023 Adio Alternate Art"
+  },
+  "Perona | OP09-034 | Alt Art | 68/23589/596961": {
+   "spec": 12372847,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 256,
+    "g10": 222,
+    "g9": 30
+   },
+   "psa": "One Piece OP09-Emperors in the New World 034 Perona Alternate Art"
+  },
+  "Lim | OP09-037 | Alt Art | 68/23589/596965": {
+   "spec": 12372848,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 195,
+    "g10": 173,
+    "g9": 18
+   },
+   "psa": "One Piece OP09-Emperors in the New World 037 Lim Alternate Art"
+  },
+  "Crocodile | OP09-046 | Alt Art | 68/23589/596976": {
+   "spec": 12372850,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 215,
+    "g10": 187,
+    "g9": 21
+   },
+   "psa": "One Piece OP09-Emperors in the New World 046 Crocodile Alternate Art"
+  },
+  "Dracule Mihawk | OP09-048 | Alt Art | 68/23589/596979": {
+   "spec": 12372851,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 230,
+    "g10": 210,
+    "g9": 17
+   },
+   "psa": "One Piece OP09-Emperors in the New World 048 Dracule Mihawk Alternate Art"
+  },
+  "Nami | OP09-050 | Alt Art | 68/23589/596982": {
+   "spec": 12372852,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1208,
+    "g10": 1089,
+    "g9": 106
+   },
+   "psa": "One Piece OP09-Emperors in the New World 050 Nami Alternate Art"
+  },
+  "Buggy | OP09-051 | Alt Art | 68/23589/596985": {
+   "spec": 12372853,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1057,
+    "g10": 925,
+    "g9": 116
+   },
+   "psa": "One Piece OP09-Emperors in the New World 051 Buggy Alternate Art"
+  },
+  "Sanji | OP09-065 | Alt Art | 68/23589/597003": {
+   "spec": 12372856,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 408,
+    "g10": 377,
+    "g9": 22
+   },
+   "psa": "One Piece OP09-Emperors in the New World 065 Sanji Alternate Art"
+  },
+  "Trafalgar Law | OP09-069 | Alt Art | 68/23589/597008": {
+   "spec": 12372857,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 508,
+    "g10": 461,
+    "g9": 44
+   },
+   "psa": "One Piece OP09-Emperors in the New World 069 Trafalgar Law Alternate Art"
+  },
+  "Franky | OP09-072 | Alt Art | 68/23589/597012": {
+   "spec": 12372858,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 282,
+    "g10": 249,
+    "g9": 27
+   },
+   "psa": "One Piece OP09-Emperors in the New World 072 Franky Alternate Art"
+  },
+  "Marshall.D.Teach | OP09-081 | Alt Art | 68/23589/597022": {
+   "spec": 12372859,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1178,
+    "g10": 1027,
+    "g9": 135
+   },
+   "psa": "One Piece OP09-Emperors in the New World 081 Marshall D. Teach Alternate Art"
+  },
+  "Marshall.D.Teach | OP09-093 | Alt Art | 68/23589/597036": {
+   "spec": 12372860,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 528,
+    "g10": 478,
+    "g9": 42
+   },
+   "psa": "One Piece OP09-Emperors in the New World 093 Marshall D. Teach Alternate Art"
+  },
+  "Koala | OP09-103 | Alt Art | 68/23589/597048": {
+   "spec": 12372861,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 192,
+    "g10": 167,
+    "g9": 22
+   },
+   "psa": "One Piece OP09-Emperors in the New World 103 Koala Alternate Art"
+  },
+  "Nico Robin | OP09-107 | Alt Art | 68/23589/597053": {
+   "spec": 12372862,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1355,
+    "g10": 1200,
+    "g9": 132
+   },
+   "psa": "One Piece OP09-Emperors in the New World 107 Nico Robin Alternate Art"
+  },
+  "Gol.D.Roger | OP09-118 | Manga | 68/23589/597065": {
+   "spec": 12372885,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 423,
+    "g10": 352,
+    "g9": 49
+   },
+   "psa": "One Piece OP09-Emperors in the New World 118 Gol D. Roger Gold Manga Alternate Art"
+  },
+  "Gol.D.Roger | OP09-118 | SEC | 68/23589/597064": {
+   "spec": 12372835,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1925,
+    "g10": 1605,
+    "g9": 271
+   },
+   "psa": "One Piece OP09-Emperors in the New World 118 Gol D. Roger"
+  },
+  "Monkey.D.Luffy | OP09-119 | Alt Art | 68/23589/597069": {
+   "spec": 12515821,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2073,
+    "g10": 1867,
+    "g9": 173
+   },
+   "psa": "One Piece OP09-Emperors in the New World 119 Monkey D. Luffy Alternate Art"
+  },
+  "Monkey.D.Luffy | OP09-119 | Manga | 68/23589/597068": {
+   "spec": 12372874,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1309,
+    "g10": 1122,
+    "g9": 149
+   },
+   "psa": "One Piece OP09-Emperors in the New World 119 Monkey D. Luffy Manga Alternate Art"
+  },
+  "Monkey.D.Luffy | OP09-119 | SEC | 68/23589/597067": {
+   "spec": 12372836,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2792,
+    "g10": 2345,
+    "g9": 371
+   },
+   "psa": "One Piece OP09-Emperors in the New World 119 Monkey D. Luffy"
+  },
+  "Zoro-Juurou | ST18-004 | TR | 68/23589/600658": {
+   "spec": 12372886,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3995,
+    "g10": 3495,
+    "g9": 421
+   },
+   "psa": "One Piece OP09-Emperors in the New World 004 Zoro-Juurou Treasure Rare"
+  },
+  "Lucky.Roux | OP09-015 | TR | 68/24241/632773": {
+   "spec": 13619651,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1565,
+    "g10": 1393,
+    "g9": 142
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 015 Lucky Roux Treasure Rare"
+  },
+  "Koby | OP11-001 | Alt Art | 68/24241/632356": {
+   "spec": 13619624,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 656,
+    "g10": 558,
+    "g9": 85
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 001 Koby Alternate Art"
+  },
+  "Kujyaku | OP11-004 | Alt Art | 68/24241/632360": {
+   "spec": 13619625,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 378,
+    "g10": 345,
+    "g9": 28
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 004 Kujyaku Alternate Art"
+  },
+  "Doll | OP11-008 | Alt Art | 68/24241/632365": {
+   "spec": 13619626,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 147,
+    "g10": 120,
+    "g9": 23
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 008 Doll Alternate Art"
+  },
+  "Hibari | OP11-010 | Alt Art | 68/24241/632368": {
+   "spec": 13619627,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 282,
+    "g10": 264,
+    "g9": 15
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 010 Hibari Alternate Art"
+  },
+  "Honesty Impact | OP11-018 | Alt Art | 68/24241/632377": {
+   "spec": 13619628,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2891,
+    "g10": 2646,
+    "g9": 201
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 018 Honesty Impact Alternate Art"
+  },
+  "Jinbe | OP11-021 | Alt Art | 68/24241/632381": {
+   "spec": 13619629,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 417,
+    "g10": 359,
+    "g9": 51
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 021 Jinbe Alternate Art"
+  },
+  "Arlong | OP11-023 | Alt Art | 68/24241/632385": {
+   "spec": 13619631,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 136,
+    "g10": 122,
+    "g9": 10
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 023 Arlong Alternate Art"
+  },
+  "Jinbe | OP11-031 | Alt Art | 68/24241/632394": {
+   "spec": 13619632,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 144,
+    "g10": 132,
+    "g9": 11
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 031 Jinbe Alternate Art"
+  },
+  "Vinsmoke Reiju | OP11-047 | Alt Art | 68/24241/632413": {
+   "spec": 13619635,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 399,
+    "g10": 358,
+    "g9": 37
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 047 Vinsmoke Reiju Alternate Art"
+  },
+  "Sanji | OP11-051 | Alt Art | 68/24241/632418": {
+   "spec": 13619636,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 384,
+    "g10": 326,
+    "g9": 53
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 051 Sanji Alternate Art"
+  },
+  "Nami | OP11-054 | Alt Art | 68/24241/632422": {
+   "spec": 13619637,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1574,
+    "g10": 1391,
+    "g9": 161
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 054 Nami Alternate Art"
+  },
+  "Charlotte Katakuri | OP11-062 | Alt Art | 68/24241/632431": {
+   "spec": 13619638,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 652,
+    "g10": 541,
+    "g9": 99
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 062 Charlotte Katakuri Alternate Art"
+  },
+  "Charlotte Katakuri | OP11-067 | Alt Art | 68/24241/632437": {
+   "spec": 13619639,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 387,
+    "g10": 361,
+    "g9": 21
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 067 Charlotte Katakuri Alternate Art"
+  },
+  "Charlotte Pudding | OP11-070 | Alt Art | 68/24241/632441": {
+   "spec": 13619640,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 417,
+    "g10": 367,
+    "g9": 44
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 070 Charlotte Pudding Alternate Art"
+  },
+  "Charlotte Linlin | OP11-073 | Alt Art | 68/24241/632445": {
+   "spec": 13619641,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 153,
+    "g10": 142,
+    "g9": 11
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 073 Charlotte Linlin Alternate Art"
+  },
+  "Kuzan | OP11-084 | Alt Art | 68/24241/632458": {
+   "spec": 13619643,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 179,
+    "g10": 163,
+    "g9": 15
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 084 Kuzan Alternate Art"
+  },
+  "Helmeppo | OP11-092 | Alt Art | 68/24241/632467": {
+   "spec": 13619644,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 125,
+    "g10": 117,
+    "g9": 6
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 092 Helmeppo Alternate Art"
+  },
+  "Monkey.D.Garp | OP11-095 | Alt Art | 68/24241/632471": {
+   "spec": 13619645,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 280,
+    "g10": 237,
+    "g9": 40
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 095 Monkey D. Garp Alternate Art"
+  },
+  "Capone\"Gang\"Bege | OP11-101 | Alt Art | 68/24241/632478": {
+   "spec": 13619646,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 134,
+    "g10": 118,
+    "g9": 14
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 101 Capone \"Gang\" Bege Alternate Art"
+  },
+  "Zeus | OP11-106 | Alt Art | 68/24241/632484": {
+   "spec": 13619647,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1541,
+    "g10": 1376,
+    "g9": 134
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 106 Zeus Alternate Art"
+  },
+  "Monkey.D.Luffy | OP11-118 | Alt Art | 68/24241/632498": {
+   "spec": 13619649,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1670,
+    "g10": 1465,
+    "g9": 178
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 118 Monkey D. Luffy Alternate Art"
+  },
+  "Monkey.D.Luffy | OP11-118 | SEC | 68/24241/632497": {
+   "spec": 13619618,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1945,
+    "g10": 1704,
+    "g9": 185
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 118 Monkey D. Luffy"
+  },
+  "Koby | OP11-119 | Alt Art | 68/24241/632501": {
+   "spec": 13619650,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 474,
+    "g10": 441,
+    "g9": 29
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 119 Koby Alternate Art"
+  },
+  "Koby | OP11-119 | SEC | 68/24241/632500": {
+   "spec": 13619619,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 506,
+    "g10": 433,
+    "g9": 68
+   },
+   "psa": "One Piece OP11-A Fist of Divine Speed 119 Koby"
+  },
+  "Yasopp | OP09-013 | SP | 68/24302/646563": {
+   "spec": 14348641,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1495,
+    "g10": 1340,
+    "g9": 129
+   },
+   "psa": "One Piece OP12-Legacy of the Master 013 Yasopp Special Alternate Art"
+  },
+  "Lim | OP09-037 | SP | 68/24302/646564": {
+   "spec": 14348642,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1206,
+    "g10": 1127,
+    "g9": 66
+   },
+   "psa": "One Piece OP12-Legacy of the Master 037 Lim Special Alternate Art"
+  },
+  "Marshall.D.Teach | OP09-093 | SP | 68/24302/646572": {
+   "spec": 14326064,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 915,
+    "g10": 811,
+    "g9": 83
+   },
+   "psa": "One Piece OP12-Legacy of the Master 093 Marshall D. Teach 3rd Anniversary-Silver"
+  },
+  "Vinsmoke Sanji | OP10-063 | TR | 68/24302/644882": {
+   "spec": 14429883,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2898,
+    "g10": 2309,
+    "g9": 515
+   },
+   "psa": "One Piece OP12-Legacy of the Master 063 Vinsmoke Sanji Treasure Rare"
+  },
+  "Silvers Rayleigh | OP12-001 | Alt Art | 68/24302/643724": {
+   "spec": 14348610,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1238,
+    "g10": 1128,
+    "g9": 98
+   },
+   "psa": "One Piece OP12-Legacy of the Master 001 Silvers Rayleigh Alternate Art"
+  },
+  "Shanks | OP12-008 | Alt Art | 68/24302/643733": {
+   "spec": 14348611,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 456,
+    "g10": 370,
+    "g9": 74
+   },
+   "psa": "One Piece OP12-Legacy of the Master 008 Shanks Alternate Art"
+  },
+  "Boa Hancock | OP12-014 | Alt Art | 68/24302/643740": {
+   "spec": 14348612,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1359,
+    "g10": 1111,
+    "g9": 210
+   },
+   "psa": "One Piece OP12-Legacy of the Master 014 Boa Hancock Alternate Art"
+  },
+  "Monkey.D.Luffy | OP12-015 | Alt Art | 68/24302/643742": {
+   "spec": 14348613,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 887,
+    "g10": 753,
+    "g9": 119
+   },
+   "psa": "One Piece OP12-Legacy of the Master 015 Monkey D. Luffy Alternate Art"
+  },
+  "Dracule Mihawk | OP12-030 | Alt Art | 68/24302/643759": {
+   "spec": 14348615,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 490,
+    "g10": 401,
+    "g9": 76
+   },
+   "psa": "One Piece OP12-Legacy of the Master 030 Dracule Mihawk Alternate Art"
+  },
+  "Tashigi | OP12-031 | Alt Art | 68/24302/643761": {
+   "spec": 14348616,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 624,
+    "g10": 519,
+    "g9": 88
+   },
+   "psa": "One Piece OP12-Legacy of the Master 031 Tashigi Alternate Art"
+  },
+  "Kuzan | OP12-040 | Alt Art | 68/24302/643773": {
+   "spec": 14348618,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 545,
+    "g10": 488,
+    "g9": 53
+   },
+   "psa": "One Piece OP12-Legacy of the Master 040 Kuzan Alternate Art"
+  },
+  "Sanji | OP12-041 | Alt Art | 68/24302/643775": {
+   "spec": 14348619,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 885,
+    "g10": 808,
+    "g9": 71
+   },
+   "psa": "One Piece OP12-Legacy of the Master 041 Sanji Alternate Art"
+  },
+  "Kuzan | OP12-043 | Alt Art | 68/24302/643778": {
+   "spec": 14348620,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 327,
+    "g10": 263,
+    "g9": 55
+   },
+   "psa": "One Piece OP12-Legacy of the Master 043 Kuzan Alternate Art"
+  },
+  "Monkey.D.Garp | OP12-056 | Alt Art | 68/24302/643792": {
+   "spec": 14348621,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 242,
+    "g10": 208,
+    "g9": 26
+   },
+   "psa": "One Piece OP12-Legacy of the Master 056 Monkey D. Garp Alternate Art"
+  },
+  "Donquixote Rosinante | OP12-061 | Alt Art | 68/24302/643799": {
+   "spec": 14348623,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 607,
+    "g10": 545,
+    "g9": 58
+   },
+   "psa": "One Piece OP12-Legacy of the Master 061 Donquixote Rosinante Alternate Art"
+  },
+  "Vinsmoke Reiju | OP12-063 | Alt Art | 68/24302/643802": {
+   "spec": 14348624,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 428,
+    "g10": 370,
+    "g9": 50
+   },
+   "psa": "One Piece OP12-Legacy of the Master 063 Vinsmoke Reiju Alternate Art"
+  },
+  "Sanji | OP12-070 | Alt Art | 68/24302/643810": {
+   "spec": 14348625,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 310,
+    "g10": 254,
+    "g9": 52
+   },
+   "psa": "One Piece OP12-Legacy of the Master 070 Sanji Alternate Art"
+  },
+  "Trafalgar Law | OP12-073 | Alt Art | 68/24302/643814": {
+   "spec": 14348626,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 295,
+    "g10": 257,
+    "g9": 32
+   },
+   "psa": "One Piece OP12-Legacy of the Master 073 Trafalgar Law Alternate Art"
+  },
+  "Koala | OP12-081 | Alt Art | 68/24302/643823": {
+   "spec": 14348627,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 695,
+    "g10": 642,
+    "g9": 48
+   },
+   "psa": "One Piece OP12-Legacy of the Master 081 Koala Alternate Art"
+  },
+  "Koala | OP12-086 | Alt Art | 68/24302/643829": {
+   "spec": 14348628,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 247,
+    "g10": 213,
+    "g9": 30
+   },
+   "psa": "One Piece OP12-Legacy of the Master 086 Koala Alternate Art"
+  },
+  "Nico Robin | OP12-087 | Alt Art | 68/24302/643831": {
+   "spec": 14348629,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2158,
+    "g10": 1821,
+    "g9": 294
+   },
+   "psa": "One Piece OP12-Legacy of the Master 087 Nico Robin Alternate Art"
+  },
+  "Monkey.D.Dragon | OP12-094 | Alt Art | 68/24302/643839": {
+   "spec": 14348630,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 259,
+    "g10": 214,
+    "g9": 39
+   },
+   "psa": "One Piece OP12-Legacy of the Master 094 Monkey D. Dragon Alternate Art"
+  },
+  "Shirahoshi | OP12-102 | Alt Art | 68/24302/643848": {
+   "spec": 14348631,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 341,
+    "g10": 297,
+    "g9": 35
+   },
+   "psa": "One Piece OP12-Legacy of the Master 102 Shirahoshi Alternate Art"
+  },
+  "Donquixote Rosinante | OP12-108 | Alt Art | 68/24302/643855": {
+   "spec": 14348632,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 239,
+    "g10": 204,
+    "g9": 31
+   },
+   "psa": "One Piece OP12-Legacy of the Master 108 Donquixote Rosinante Alternate Art"
+  },
+  "Jewelry Bonney | OP12-118 | Alt Art | 68/24302/643866": {
+   "spec": 14348633,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 721,
+    "g10": 604,
+    "g9": 100
+   },
+   "psa": "One Piece OP12-Legacy of the Master 118 Jewelry Bonney Alternate Art"
+  },
+  "Jewelry Bonney | OP12-118 | SEC | 68/24302/643865": {
+   "spec": 14348604,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1853,
+    "g10": 1680,
+    "g9": 145
+   },
+   "psa": "One Piece OP12-Legacy of the Master 118 Jewelry Bonney"
+  },
+  "Bartholomew Kuma | OP12-119 | Alt Art | 68/24302/643869": {
+   "spec": 14348634,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 825,
+    "g10": 702,
+    "g9": 105
+   },
+   "psa": "One Piece OP12-Legacy of the Master 119 Bartholomew Kuma Alternate Art"
+  },
+  "Bartholomew Kuma | OP12-119 | SEC | 68/24302/643868": {
+   "spec": 14348605,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1727,
+    "g10": 1541,
+    "g9": 156
+   },
+   "psa": "One Piece OP12-Legacy of the Master 119 Bartholomew Kuma"
+  },
+  "Scratchmen Apoo | EB01-015 | Alt Art | 68/24305/653917": {
+   "spec": 14634480,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 41,
+    "g10": 36,
+    "g9": 5
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 015 Scratchmen Apoo Alternate Art"
+  },
+  "Finger Pistol | EB01-051 | Alt Art | 68/24305/655992": {
+   "spec": 14815857,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 79,
+    "g10": 71,
+    "g9": 7
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 051 Finger Pistol Alternate Art"
+  },
+  "Gum-Gum Rain | OP02-068 | Alt Art | 68/24305/656006": {
+   "spec": 14634481,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 370,
+    "g10": 323,
+    "g9": 40
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 068 Gum-Gum Rain Alternate Art"
+  },
+  "Gum-Gum Jet Gatling | OP03-072 | Alt Art | 68/24305/656019": {
+   "spec": 14634482,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 265,
+    "g10": 214,
+    "g9": 47
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 072 Gum-Gum Jet Gatling Alternate Art"
+  },
+  "Bad Manners Kick Course | OP04-016 | Alt Art | 68/24305/656022": {
+   "spec": 14634483,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 104,
+    "g10": 92,
+    "g9": 9
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 016 Bad Manners Kick Course Alternate Art"
+  },
+  "Donquixote Rosinante | OP05-030 | Alt Art | 68/24305/654096": {
+   "spec": 14634484,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 111,
+    "g10": 97,
+    "g9": 14
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 030 Donquixote Rosinante Alternate Art"
+  },
+  "Mary Geoise | OP05-097 | Alt Art | 68/24305/656105": {
+   "spec": 14634485,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 105,
+    "g10": 94,
+    "g9": 10
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 097 Mary Geoise Alternate Art"
+  },
+  "Gravity Blade Raging Tiger | OP06-058 | Alt Art | 68/24305/656130": {
+   "spec": 14634486,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 137,
+    "g10": 117,
+    "g9": 16
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 058 Gravity Blade Raging Tiger Alternate Art"
+  },
+  "You're the One Who Should Disappear | OP06-115 | Alt Art | 68/24305/656158": {
+   "spec": 14634487,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 169,
+    "g10": 139,
+    "g9": 29
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 115 You're the One Who Should Disappear. Alternate Art"
+  },
+  "Urouge | OP07-021 | Alt Art | 68/24305/653918": {
+   "spec": 14634488,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 58,
+    "g10": 48,
+    "g9": 9
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 021 Urouge Alternate Art"
+  },
+  "Crocodile | OP07-040 | Alt Art | 68/24305/656200": {
+   "spec": 14634489,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 87,
+    "g10": 71,
+    "g9": 15
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 040 Crocodile Alternate Art"
+  },
+  "Limejuice | OP09-014 | Alt Art | 68/24305/656038": {
+   "spec": 14634490,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 47,
+    "g10": 40,
+    "g9": 6
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 014 Limejuice Alternate Art"
+  },
+  "Mr.3 | OP09-056 | Alt Art | 68/24305/654097": {
+   "spec": 14634491,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 83,
+    "g10": 80,
+    "g9": 3
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 056 Mr. 3 Alternate Art"
+  },
+  "Tony Tony.Chopper | OP10-011 | Alt Art | 68/24305/654102": {
+   "spec": 14634494,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 245,
+    "g10": 222,
+    "g9": 22
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 011 Tony Tony Chopper Alternate Art"
+  },
+  "Roronoa Zoro | OP10-095 | Alt Art | 68/24305/654022": {
+   "spec": 14692089,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 360,
+    "g10": 316,
+    "g9": 37
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 095 Roronoa Zoro Alternate Art"
+  },
+  "Basil Hawkins | OP10-109 | Alt Art | 68/24305/654093": {
+   "spec": 14634495,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 109,
+    "g10": 78,
+    "g9": 27
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 109 Basil Hawkins Alternate Art"
+  },
+  "X.Drake | OP10-114 | Alt Art | 68/24305/656151": {
+   "spec": 14634496,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 48,
+    "g10": 41,
+    "g9": 6
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 114 X Drake Alternate Art"
+  },
+  "Jinbe | P-063 | Alt Art | 68/24305/654101": {
+   "spec": 14634498,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 79,
+    "g10": 71,
+    "g9": 7
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 063 Jinbe Alternate Art"
+  },
+  "Koby | PRB02-001 | Alt Art | 68/24305/653429": {
+   "spec": 14634503,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 323,
+    "g10": 285,
+    "g9": 36
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 001 Koby Alternate Art"
+  },
+  "Trafalgar Law | PRB02-002 | Alt Art | 68/24305/653423": {
+   "spec": 14634501,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 350,
+    "g10": 315,
+    "g9": 32
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 002 Trafalgar Law Alternate Art"
+  },
+  "Jewelry Bonney | PRB02-004 | Alt Art | 68/24305/653264": {
+   "spec": 14634505,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 378,
+    "g10": 332,
+    "g9": 42
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 004 Jewelry Bonney Alternate Art"
+  },
+  "Monkey.D.Luffy | PRB02-005 | Alt Art | 68/24305/653266": {
+   "spec": 14634506,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 730,
+    "g10": 635,
+    "g9": 86
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 005 Monkey D. Luffy Alternate Art"
+  },
+  "Roronoa Zoro | PRB02-006 | Alt Art | 68/24305/653431": {
+   "spec": 14634507,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 785,
+    "g10": 716,
+    "g9": 65
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 006 Roronoa Zoro Alternate Art"
+  },
+  "Jinbe | PRB02-007 | Alt Art | 68/24305/653603": {
+   "spec": 14634508,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 123,
+    "g10": 112,
+    "g9": 10
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 007 Jinbe Alternate Art"
+  },
+  "Mr.3 | PRB02-009 | Alt Art | 68/24305/653398": {
+   "spec": 14634510,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 80,
+    "g10": 68,
+    "g9": 10
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 009 Mr. 3 Alternate Art"
+  },
+  "Charlotte Pudding | PRB02-010 | Alt Art | 68/24305/653536": {
+   "spec": 14634511,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 454,
+    "g10": 397,
+    "g9": 51
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 010 Charlotte Pudding Alternate Art"
+  },
+  "Donquixote Doflamingo | PRB02-011 | Alt Art | 68/24305/653544": {
+   "spec": 14634512,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 191,
+    "g10": 164,
+    "g9": 22
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 011 Donquixote Doflamingo Alternate Art"
+  },
+  "Nami | PRB02-012 | Alt Art | 68/24305/653393": {
+   "spec": 14634513,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1118,
+    "g10": 997,
+    "g9": 109
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 012 Nami Alternate Art"
+  },
+  "Gecko Moria | PRB02-013 | Alt Art | 68/24305/653843": {
+   "spec": 14634514,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 312,
+    "g10": 288,
+    "g9": 21
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 013 Gecko Moria Alternate Art"
+  },
+  "Sabo | PRB02-014 | Alt Art | 68/24305/653841": {
+   "spec": 14634515,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 374,
+    "g10": 331,
+    "g9": 40
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 014 Sabo Alternate Art"
+  },
+  "Shiryu | PRB02-015 | Alt Art | 68/24305/653404": {
+   "spec": 14634516,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 97,
+    "g10": 89,
+    "g9": 7
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 015 Shiryu Alternate Art"
+  },
+  "Otama | PRB02-016 | Alt Art | 68/24305/653401": {
+   "spec": 14634517,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 286,
+    "g10": 251,
+    "g9": 32
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 016 Otama Alternate Art"
+  },
+  "Portgas.D.Ace | PRB02-018 | Alt Art | 68/24305/653860": {
+   "spec": 14634519,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 371,
+    "g10": 332,
+    "g9": 37
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 018 Portgas D. Ace Alternate Art"
+  },
+  "Edward.Newgate | ST15-002 | Alt Art | 68/24305/653838": {
+   "spec": 14634499,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 271,
+    "g10": 249,
+    "g9": 19
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 002 Edward Newgate Alternate Art"
+  },
+  "Trafalgar Law | ST17-002 | Alt Art | 68/24305/653914": {
+   "spec": 14634526,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 104,
+    "g10": 81,
+    "g9": 21
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 002 Trafalgar Law Alternate Art-ST17"
+  },
+  "Uso-Hachi | ST18-001 | Alt Art | 68/24305/656031": {
+   "spec": 14634502,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 269,
+    "g10": 242,
+    "g9": 26
+   },
+   "psa": "One Piece PRB02-Premium Booster -One Piece Card the Best- Vol.2 001 Uso-Hachi Alternate Art"
+  },
+  "Shanks | OP09-004 | SP | 68/24303/657443": {
+   "spec": 14796698,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1215,
+    "g10": 987,
+    "g9": 195
+   },
+   "psa": "One Piece OP13-Carrying on His Will 004 Shanks 3rd Anniversary-Silver"
+  },
+  "Monkey.D.Luffy | OP11-058 | TR | 68/24303/659982": {
+   "spec": 14796720,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 7416,
+    "g10": 6601,
+    "g9": 660
+   },
+   "psa": "One Piece OP13-Carrying on His Will 058 Monkey D. Luffy Treasure Rare"
+  },
+  "Portgas.D.Ace | OP13-002 | Alt Art | 68/24303/657253": {
+   "spec": 14796639,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1766,
+    "g10": 1418,
+    "g9": 321
+   },
+   "psa": "One Piece OP13-Carrying on His Will 002 Portgas D. Ace Alternate Art"
+  },
+  "Gol.D.Roger | OP13-003 | Alt Art | 68/24303/657255": {
+   "spec": 14796640,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1873,
+    "g10": 1602,
+    "g9": 253
+   },
+   "psa": "One Piece OP13-Carrying on His Will 003 Gol D. Roger Alternate Art"
+  },
+  "Sabo | OP13-004 | Alt Art | 68/24303/657257": {
+   "spec": 14796641,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1264,
+    "g10": 1089,
+    "g9": 161
+   },
+   "psa": "One Piece OP13-Carrying on His Will 004 Sabo Alternate Art"
+  },
+  "Ace & Sabo & Luffy | OP13-007 | Alt Art | 68/24303/657261": {
+   "spec": 14796642,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2286,
+    "g10": 1961,
+    "g9": 272
+   },
+   "psa": "One Piece OP13-Carrying on His Will 007 Ace & Sabo & Luffy Alternate Art"
+  },
+  "Monkey.D.Garp | OP13-016 | Alt Art | 68/24303/657271": {
+   "spec": 14796643,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 444,
+    "g10": 403,
+    "g9": 35
+   },
+   "psa": "One Piece OP13-Carrying on His Will 016 Monkey D. Garp Alternate Art"
+  },
+  "Uta | OP13-023 | Alt Art | 68/24303/657279": {
+   "spec": 14796644,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 664,
+    "g10": 573,
+    "g9": 75
+   },
+   "psa": "One Piece OP13-Carrying on His Will 023 Uta Alternate Art"
+  },
+  "Sanji | OP13-027 | Alt Art | 68/24303/657284": {
+   "spec": 14796645,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 483,
+    "g10": 441,
+    "g9": 33
+   },
+   "psa": "One Piece OP13-Carrying on His Will 027 Sanji Alternate Art"
+  },
+  "Shanks | OP13-028 | Alt Art | 68/24303/657286": {
+   "spec": 14796646,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 465,
+    "g10": 418,
+    "g9": 40
+   },
+   "psa": "One Piece OP13-Carrying on His Will 028 Shanks Alternate Art"
+  },
+  "Edward.Newgate | OP13-042 | Alt Art | 68/24303/657301": {
+   "spec": 14796647,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 526,
+    "g10": 468,
+    "g9": 47
+   },
+   "psa": "One Piece OP13-Carrying on His Will 042 Edward Newgate Alternate Art"
+  },
+  "Boa Hancock | OP13-051 | Alt Art | 68/24303/657311": {
+   "spec": 14796648,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2480,
+    "g10": 2187,
+    "g9": 260
+   },
+   "psa": "One Piece OP13-Carrying on His Will 051 Boa Hancock Alternate Art"
+  },
+  "Yamato | OP13-054 | Alt Art | 68/24303/657315": {
+   "spec": 14796649,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1281,
+    "g10": 1148,
+    "g9": 106
+   },
+   "psa": "One Piece OP13-Carrying on His Will 054 Yamato Alternate Art"
+  },
+  "Gol.D.Roger | OP13-064 | Alt Art | 68/24303/657326": {
+   "spec": 14796650,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 980,
+    "g10": 841,
+    "g9": 112
+   },
+   "psa": "One Piece OP13-Carrying on His Will 064 Gol D. Roger Alternate Art"
+  },
+  "Shanks | OP13-065 | Alt Art | 68/24303/657328": {
+   "spec": 14796651,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 789,
+    "g10": 699,
+    "g9": 83
+   },
+   "psa": "One Piece OP13-Carrying on His Will 065 Shanks Alternate Art"
+  },
+  "Silvers Rayleigh | OP13-066 | Alt Art | 68/24303/657330": {
+   "spec": 14796652,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 345,
+    "g10": 294,
+    "g9": 44
+   },
+   "psa": "One Piece OP13-Carrying on His Will 066 Silvers Rayleigh Alternate Art"
+  },
+  "Imu | OP13-079 | Alt Art | 68/24303/657345": {
+   "spec": 14796654,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2205,
+    "g10": 1366,
+    "g9": 758
+   },
+   "psa": "One Piece OP13-Carrying on His Will 079 Imu Alternate Art"
+  },
+  "Five Elders | OP13-082 | Alt Art | 68/24303/657351": {
+   "spec": 14796656,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 920,
+    "g10": 832,
+    "g9": 67
+   },
+   "psa": "One Piece OP13-Carrying on His Will 082 Five Elders Alternate Art"
+  },
+  "Jewelry Bonney | OP13-100 | Alt Art | 68/24303/657378": {
+   "spec": 14796661,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1217,
+    "g10": 1015,
+    "g9": 187
+   },
+   "psa": "One Piece OP13-Carrying on His Will 100 Jewelry Bonney Alternate Art"
+  },
+  "Jewelry Bonney | OP13-108 | Alt Art | 68/24303/657387": {
+   "spec": 14796662,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 660,
+    "g10": 556,
+    "g9": 96
+   },
+   "psa": "One Piece OP13-Carrying on His Will 108 Jewelry Bonney Alternate Art"
+  },
+  "Stussy | OP13-110 | Alt Art | 68/24303/657390": {
+   "spec": 14796663,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1444,
+    "g10": 1282,
+    "g9": 139
+   },
+   "psa": "One Piece OP13-Carrying on His Will 110 Stussy Alternate Art"
+  },
+  "Lilith | OP13-113 | Alt Art | 68/24303/657394": {
+   "spec": 14796664,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 512,
+    "g10": 445,
+    "g9": 57
+   },
+   "psa": "One Piece OP13-Carrying on His Will 113 Lilith Alternate Art"
+  },
+  "S-Snake | OP13-114 | Alt Art | 68/24303/657396": {
+   "spec": 14796665,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 510,
+    "g10": 443,
+    "g9": 60
+   },
+   "psa": "One Piece OP13-Carrying on His Will 114 S-Snake Alternate Art"
+  },
+  "Monkey.D.Luffy | OP13-118 | SEC | 68/24303/657400": {
+   "spec": 14796634,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3000,
+    "g10": 2568,
+    "g9": 378
+   },
+   "psa": "One Piece OP13-Carrying on His Will 118 Monkey D. Luffy"
+  },
+  "Portgas.D.Ace | OP13-119 | Alt Art | 68/24303/657408": {
+   "spec": 14796667,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 3369,
+    "g10": 2925,
+    "g9": 377
+   },
+   "psa": "One Piece OP13-Carrying on His Will 119 Portgas D. Ace Alternate Art"
+  },
+  "Portgas.D.Ace | OP13-119 | Red Super Alt Art | 68/24303/657406": {
+   "spec": 14796675,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 446,
+    "g10": 341,
+    "g9": 84
+   },
+   "psa": "One Piece OP13-Carrying on His Will 119 Portgas D. Ace Red Manga Alternate Art"
+  },
+  "Portgas.D.Ace | OP13-119 | SEC | 68/24303/657405": {
+   "spec": 14796635,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1261,
+    "g10": 1095,
+    "g9": 136
+   },
+   "psa": "One Piece OP13-Carrying on His Will 119 Portgas D. Ace"
+  },
+  "Sabo | OP13-120 | Alt Art | 68/24303/657413": {
+   "spec": 14796668,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 2609,
+    "g10": 2247,
+    "g9": 305
+   },
+   "psa": "One Piece OP13-Carrying on His Will 120 Sabo Alternate Art"
+  },
+  "Sabo | OP13-120 | SEC | 68/24303/657410": {
+   "spec": 14796636,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1367,
+    "g10": 1171,
+    "g9": 171
+   },
+   "psa": "One Piece OP13-Carrying on His Will 120 Sabo"
+  },
+  "Kai'Sa, Daughter of the Void | OGN-299/298 | Legend | 89/24344/653093": {
+   "spec": 14804153,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1501,
+    "g10": 1285,
+    "g9": 193
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 299 Kai'SA - Daughter of the Void Overnumber"
+  },
+  "Volibear, Relentless Storm | OGN-300/298 | Legend | 89/24344/653095": {
+   "spec": 14804154,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 477,
+    "g10": 419,
+    "g9": 55
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 300 Volibear - Relentless Storm Overnumber"
+  },
+  "Jinx, Loose Cannon | OGN-301/298 | Legend | 89/24344/653097": {
+   "spec": 14804155,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 933,
+    "g10": 834,
+    "g9": 88
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 301 Jinx - Loose Cannon Overnumber"
+  },
+  "Darius, Hand of Noxus | OGN-302/298 | Legend | 89/24344/653099": {
+   "spec": 14804156,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 530,
+    "g10": 469,
+    "g9": 57
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 302 Darius - Hand of Noxus Overnumber"
+  },
+  "Ahri, Nine-Tailed Fox | OGN-303/298 | Legend | 89/24344/653101": {
+   "spec": 14804157,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1824,
+    "g10": 1601,
+    "g9": 204
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 303 Ahri - Nine-Tailed Fox Overnumber"
+  },
+  "Lee Sin, Blind Monk | OGN-304/298 | Legend | 89/24344/653103": {
+   "spec": 14804158,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1019,
+    "g10": 899,
+    "g9": 107
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 304 Lee Sin - Blind Monk Overnumber"
+  },
+  "Yasuo, Unforgiven | OGN-305/298 | Legend | 89/24344/653105": {
+   "spec": 14804159,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 742,
+    "g10": 629,
+    "g9": 99
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 305 Yasuo - Unforgiven Overnumber"
+  },
+  "Leona, Radiant Dawn | OGN-306/298 | Legend | 89/24344/653107": {
+   "spec": 14804160,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 499,
+    "g10": 456,
+    "g9": 38
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 306 Leona - Radiant Dawn Overnumber"
+  },
+  "Teemo, Swift Scout | OGN-307/298 | Legend | 89/24344/653109": {
+   "spec": 14804161,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 1033,
+    "g10": 903,
+    "g9": 111
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 307 Teemo - Swift Scout Overnumber"
+  },
+  "Viktor, Herald of the Arcane | OGN-308/298 | Legend | 89/24344/653111": {
+   "spec": 14804162,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 575,
+    "g10": 514,
+    "g9": 56
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 308 Viktor - Herald of the Arcane Overnumber"
+  },
+  "Miss Fortune, Bounty Hunter | OGN-309/298 | Legend | 89/24344/653113": {
+   "spec": 14804163,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 903,
+    "g10": 790,
+    "g9": 102
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 309 Miss Fortune - Bounty Hunter Overnumber"
+  },
+  "Sett, The Boss | OGN-310/298 | Legend | 89/24344/653115": {
+   "spec": 14804164,
+   "from": "SellerComps",
+   "pop": {
+    "date": "2026-12-28",
+    "total": 517,
+    "g10": 452,
+    "g9": 58
+   },
+   "psa": "Riftbound: League of Legends Ogn-Origins 310 Sett - the Boss Overnumber"
+  }
+ },
  "tried_certs": {
   "Monkey.D.Luffy | EB02-061 | Manga | 68/23834/629167": [
    "v1|327467833632|0"
