@@ -1855,7 +1855,7 @@
    "note": "3 versions on Cardmarket - add the right link to cardmarket_ids.txt"
   },
   "tcgplayer": {
-   "product": 276776,
+   "product": 276775,
    "note": ""
   }
  },
@@ -7022,7 +7022,7 @@
  "Sorcery | Death Dealer | Alpha | Foil | alpha/frazetta -beta | 77/23335/521665 | 25/910843": {
   "tcgplayer": {
    "product": 521665,
-   "note": ""
+   "note": "no TCGplayer price"
   },
   "cardmarket": {
    "product": 910843,
