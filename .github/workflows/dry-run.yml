@@ -27,4 +27,5 @@ jobs:
         run: python sellercomps_test.py
         env:
           WHAT: ${{ inputs.what }}
+          DATA_DIR: data
           SELLERCOMPS_KEY: ${{ secrets.SELLERCOMPS_KEY }}
