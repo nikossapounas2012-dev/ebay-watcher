@@ -342,7 +342,7 @@ addEventListener("scroll", () => { peek.hidden = true; }, { passive: true, captu
 
 function need(c) {
   if (c.psa10.low == null) return "no PSA 10 listed";
-  if (!c.m.pop) return c.pc ? "no pop on PriceCharting" : "pop to come";
+  if (!c.m.pop) return c.pc ? "no pop numbers" : "pop to come";
   return "no raw price";
 }
 function heat(s) {   // red → amber → green, faint so the number stays readable

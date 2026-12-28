@@ -46,12 +46,14 @@ VARIETIES = {
     "Alt Art": ["alternate art"],
     "Alt Art Manga": ["manga alternate art"],
     "Manga": ["manga alternate art", "gold manga alternate art"],
-    "SP": ["special alternate art"],
-    "Gold SP": ["gold special alternate art", "special alternate art-gold"],
+    "SP": ["special alternate art", "3rd anniversary-silver"],
+    "Gold SP": ["3rd anniversary-gold"],
     "Wanted Poster": ["wanted alternate art"],
     "TR": ["treasure rare"],
-    "Full Art": ["full art"],
+    "Super Alt Art": ["super alternate art", "manga alternate art"],     # OP13's are "Manga" at PSA
+    "Red Super Alt Art": ["red manga alternate art"],
     "SEC": [""],
+    # "Full Art" (PRB01) is left out: PSA has "Holofoil" and "Jolly Roger Foil", and it isn't clear which it is
 }
 
 
@@ -127,7 +129,8 @@ def same_name(a, b):
 
 
 def match(entry, rows):
-    """The PSA rows of a card: one, or two when PSA counts the corrected ("Errata") printing apart."""
+    """(rank, PSA rows) of a card: one row, or two when PSA counts the corrected ("Errata") printing apart.
+    rank: the place of PSA's variety in the version's list (0 = the version's own name). None = no clear match."""
     if entry["kind"] == "rbcard":
         number, varieties = entry["rb_number"], ["overnumber"]
     else:
@@ -135,24 +138,30 @@ def match(entry, rows):
     same = [r for r in rows if r[0].isdigit() and int(r[0]) == int(number) and same_name(r[1], entry["name"])]
     home = entry.get("op_code", "").split("-")[0].lower()      # PRB02 has two Laws "002": PRB02's and "...-ST17"
     varieties = [f"{v}-{home}".lstrip("-") for v in varieties if home] + varieties
-    for variety in varieties:
+    for rank, variety in enumerate(varieties):
         hits = [r for r in same if r[2].lower() == variety]
         if len(hits) == 1:
-            return hits + [r for r in same if r[2].lower() == f"{variety}-errata".lstrip("-")]
+            return rank, hits + [r for r in same if r[2].lower() == f"{variety}-errata".lstrip("-")]
         if hits:
-            return []
-    return []
+            return None
+    return None
 
 
 def match_all(entries, pops):
-    """{card key: PSA rows}; a PSA card that two watched cards both fit is given to neither."""
-    found, users = {}, {}
+    """{card key: PSA rows}. When two watched cards fit the same PSA card, the one whose own name it is keeps it;
+    if that doesn't settle it, neither gets it."""
+    users = {}
     for e in entries:
-        rows = match(e, (pops.get(entry_set(e)) or {}).get("rows", []))
-        if rows:
-            found[e["key"]] = rows
-            users.setdefault(rows[0][3], []).append(e["key"])
-    return {k: rows for k, rows in found.items() if len(users[rows[0][3]]) == 1}
+        hit = match(e, (pops.get(entry_set(e)) or {}).get("rows", []))
+        if hit:
+            users.setdefault(hit[1][0][3], []).append((hit[0], e["key"], hit[1]))
+    out = {}
+    for fits in users.values():
+        best = min(rank for rank, _, _ in fits)
+        first = [(key, rows) for rank, key, rows in fits if rank == best]
+        if len(first) == 1:
+            out[first[0][0]] = first[0][1]
+    return out
 
 
 # ---------------- the daily run ----------------
