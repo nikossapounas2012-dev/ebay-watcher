@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-28",
+ "last_full": "2026-12-29",
  "specs": {
   "Roronoa Zoro | OP01-001 | Alt Art | 68/3188/454513": {
    "spec": 7949281,
@@ -7913,11 +7913,14 @@
   ],
   "King | OP01-096 | Alt Art | 68/3188/454630": [
    "v1|147032651268|0"
+  ],
+  "Charlotte Linlin | OP17-112 | Manga | 68/24736/708072": [
+   "v1|366778487773|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "n": 2,
   "per": [
    1,
