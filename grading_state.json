@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-29",
+ "last_full": "2026-12-30",
  "specs": {
   "Roronoa Zoro | OP01-001 | Alt Art | 68/3188/454513": {
    "spec": 7949281,
@@ -8818,11 +8818,20 @@
   ],
   "Charlotte Linlin | OP17-112 | Manga | 68/24736/708072": [
    "v1|366778487773|0"
+  ],
+  "Gol.D.Roger | OP09-118 | SP | 68/24303/657446": [
+   "v1|178513344710|0"
+  ],
+  "Luffy & Ace | ST30-001 | Alt Art | 68/24678/693257": [
+   "v1|267821584779|0"
+  ],
+  "Monkey.D.Luffy | ST01-012 | Alt Art | 68/23213/527027": [
+   "v1|880245527806|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "n": 2,
   "per": [
    1,
