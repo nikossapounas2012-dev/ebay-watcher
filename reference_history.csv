@@ -101492,3 +101492,101 @@ date,card,source,product,price,low,avg30
 2026-12-31,Sorcery | Headless Haunt | Promo (Buy-a-Box) | Foil | frazetta/promo | 77/23336/528811 | 25/912790,cardmarket,912790,4.0,3.3,4.02
 2026-12-31,Sorcery | Occult Ritual | Promo (Kickstarter) | Standard | frazetta/kickstarter/pledge | 77/23335/530297 | 25/912797,cardmarket,912797,,49.23,
 2026-12-31,Sorcery | Witherwing Hero | Promo (Alpha Investments) | Foil | frazetta/promo | 77/23336/528833 | 25/912837,cardmarket,912837,,833.65,
+2026-12-31,Murders at Karlov Manor | MKM | Play | Karlov Manor,cardmarket,748053,120.07,104.31,
+2026-12-31,Outlaws of Thunder Junction | OTJ | Play | Thunder Junction,cardmarket,758329,128.94,116.83,
+2026-12-31,Modern Horizons 3 | MH3 | Play | Modern Horizons 3 / MH3,cardmarket,758482,238.53,166.06,
+2026-12-31,Bloomburrow | BLB | Play,cardmarket,774109,153.17,79.28,
+2026-12-31,Duskmourn: House of Horror | DSK | Play | Duskmourn,cardmarket,776443,135.26,99.3,
+2026-12-31,Foundations | FDN | Play,cardmarket,781940,118.78,107.65,
+2026-12-31,Innistrad Remastered | INR | Play,cardmarket,795091,215.6,175.24,
+2026-12-31,Aetherdrift | DFT | Play,cardmarket,803868,82.56,66.76,
+2026-12-31,Tarkir: Dragonstorm | TDM | Play | Dragonstorm,cardmarket,813081,137.45,108.48,
+2026-12-31,Final Fantasy | FIN | Play,cardmarket,812574,159.86,129.34,
+2026-12-31,Edge of Eternities | EOE | Play,cardmarket,813290,175.34,161.89,
+2026-12-31,Marvel's Spider-Man | SPM | Play | Spider-Man / Spiderman,cardmarket,814386,85.0,75.09,
+2026-12-31,Avatar: The Last Airbender | TLA | Play | Avatar,cardmarket,842629,119.9,99.3,
+2026-12-31,Lorwyn Eclipsed | ECL | Play,cardmarket,851272,98.92,87.62,
+2026-12-31,Teenage Mutant Ninja Turtles | TMT | Play | Ninja Turtles / TMNT,cardmarket,853674,61.24,49.23,
+2026-12-31,Secrets of Strixhaven | SOS | Play,cardmarket,869356,105.54,87.61,
+2026-12-31,Marvel Super Heroes | MSH | Play,cardmarket,869494,83.26,71.56,
+2026-12-31,The Hobbit | HOB | Play | Hobbit,cardmarket,885551,109.79,93.46,
+2026-12-31,Reality Fracture | FRA | Play,cardmarket,885562,100.61,88.45,
+2026-12-31,Star Trek | TRK | Play,cardmarket,897524,88.54,75.02,
+2026-12-31,Murders at Karlov Manor | MKM | Collector | Karlov Manor,cardmarket,748052,286.3,203.61,
+2026-12-31,Fallout | PIP | Collector,cardmarket,745340,1293.26,834.48,
+2026-12-31,Outlaws of Thunder Junction | OTJ | Collector | Thunder Junction,cardmarket,758326,366.23,325.45,
+2026-12-31,Modern Horizons 3 | MH3 | Collector | Modern Horizons 3 / MH3,cardmarket,758483,695.34,517.38,
+2026-12-31,Assassin's Creed | ACR | Collector,cardmarket,758498,399.03,250.34,
+2026-12-31,Bloomburrow | BLB | Collector,cardmarket,774110,862.89,788.58,
+2026-12-31,Duskmourn: House of Horror | DSK | Collector | Duskmourn,cardmarket,776442,448.07,388.03,
+2026-12-31,Foundations | FDN | Collector,cardmarket,781941,529.29,458.12,
+2026-12-31,Innistrad Remastered | INR | Collector,cardmarket,795092,378.95,324.61,
+2026-12-31,Aetherdrift | DFT | Collector,cardmarket,803869,206.65,166.9,
+2026-12-31,Tarkir: Dragonstorm | TDM | Collector | Dragonstorm,cardmarket,813080,416.22,333.78,
+2026-12-31,Final Fantasy | FIN | Collector,cardmarket,812573,937.14,730.17,
+2026-12-31,Edge of Eternities | EOE | Collector,cardmarket,813293,569.7,396.38,
+2026-12-31,Marvel's Spider-Man | SPM | Collector | Spider-Man / Spiderman,cardmarket,814380,287.64,249.43,
+2026-12-31,Avatar: The Last Airbender | TLA | Collector | Avatar,cardmarket,842564,323.33,283.71,
+2026-12-31,Lorwyn Eclipsed | ECL | Collector,cardmarket,851271,299.51,258.69,
+2026-12-31,Teenage Mutant Ninja Turtles | TMT | Collector | Ninja Turtles / TMNT,cardmarket,853671,242.96,225.31,
+2026-12-31,Secrets of Strixhaven | SOS | Collector,cardmarket,869357,335.09,283.64,
+2026-12-31,Marvel Super Heroes | MSH | Collector,cardmarket,869496,273.78,241.16,
+2026-12-31,The Hobbit | HOB | Collector | Hobbit,cardmarket,885552,458.22,375.52,
+2026-12-31,Reality Fracture | FRA | Collector,cardmarket,885563,247.35,225.31,
+2026-12-31,Star Trek | TRK | Collector,cardmarket,897523,272.42,246.17,
+2026-12-31,MTG | Field Marshal | Secret Lair 1168 | Standard | frazetta | 1/2576/456567 | 1/688272,cardmarket,688272,6.62,3.34,5.81
+2026-12-31,MTG | Field Marshal | Secret Lair 1168 | Foil | frazetta | 1/2576/456567 | 1/688272,cardmarket,688272,4.63,3.34,5.16
+2026-12-31,MTG | Temporal Manipulation | Secret Lair 1169 | Standard | frazetta | 1/2576/456565 | 1/688277,cardmarket,688277,9.55,8.14,10.66
+2026-12-31,MTG | Temporal Manipulation | Secret Lair 1169 | Foil | frazetta | 1/2576/456565 | 1/688277,cardmarket,688277,13.4,10.83,12.49
+2026-12-31,MTG | Dark Ritual | Secret Lair 1170 | Standard | frazetta | 1/2576/456562 | 1/688249,cardmarket,688249,95.08,83.45,88.5
+2026-12-31,MTG | Dark Ritual | Secret Lair 1170 | Foil | frazetta | 1/2576/456562 | 1/688249,cardmarket,688249,153.17,121.0,128.22
+2026-12-31,MTG | Midnight Reaper | Secret Lair 1171 | Standard | frazetta | 1/2576/456561 | 1/688244,cardmarket,688244,16.7,15.0,16.51
+2026-12-31,MTG | Midnight Reaper | Secret Lair 1171 | Foil | frazetta | 1/2576/456561 | 1/688244,cardmarket,688244,22.82,20.82,20.52
+2026-12-31,MTG | Seize the Day | Secret Lair 1172 | Standard | frazetta | 1/2576/456558 | 1/688331,cardmarket,688331,19.03,13.99,20.23
+2026-12-31,MTG | Seize the Day | Secret Lair 1172 | Foil | frazetta | 1/2576/456558 | 1/688331,cardmarket,688331,22.16,19.99,22.2
+2026-12-31,MTG | Lightning Strike | Secret Lair 724 | Standard | frazetta | 1/2576/477319 | 1/701170,cardmarket,701170,4.91,3.75,4.96
+2026-12-31,MTG | Lightning Strike | Secret Lair 724 | Foil | frazetta | 1/2576/477319 | 1/701170,cardmarket,701170,5.59,4.58,5.46
+2026-12-31,MTG | Deadly Dispute | Secret Lair 1980 | Standard | frazetta | 1/2576/637703 | 1/829806,cardmarket,829806,6.78,6.18,6.29
+2026-12-31,MTG | Deadly Dispute | Secret Lair 1980 | Foil | frazetta | 1/2576/637704 | 1/829806,cardmarket,829806,7.3,6.18,7.29
+2026-12-31,MTG | Murderous Rider | Secret Lair 1981 | Standard | frazetta | 1/2576/637707 | 1/829807,cardmarket,829807,3.2,2.31,3.21
+2026-12-31,MTG | Murderous Rider | Secret Lair 1981 | Foil | frazetta | 1/2576/637708 | 1/829807,cardmarket,829807,2.97,2.31,3.16
+2026-12-31,MTG | Zulaport Cutthroat | Secret Lair 1982 | Standard | frazetta | 1/2576/637709 | 1/829808,cardmarket,829808,13.99,13.35,13.95
+2026-12-31,MTG | Zulaport Cutthroat | Secret Lair 1982 | Foil | frazetta | 1/2576/637710 | 1/829808,cardmarket,829808,16.51,15.02,16.47
+2026-12-31,MTG | Aggravated Assault | Secret Lair 1983 | Standard | frazetta | 1/2576/637701 | 1/829809,cardmarket,829809,16.73,14.18,15.0
+2026-12-31,MTG | Aggravated Assault | Secret Lair 1983 | Foil | frazetta | 1/2576/637702 | 1/829809,cardmarket,829809,17.07,14.98,16.24
+2026-12-31,MTG | Desperate Ritual | Secret Lair 1984 | Standard | frazetta | 1/2576/637705 | 1/829810,cardmarket,829810,13.15,10.85,12.27
+2026-12-31,MTG | Desperate Ritual | Secret Lair 1984 | Foil | frazetta | 1/2576/637706 | 1/829810,cardmarket,829810,16.11,13.35,16.16
+2026-12-31,Sorcery | Death Dealer | Alpha | Standard | alpha/frazetta -beta | 77/23335/521562 | 25/910843,cardmarket,910843,,395.54,
+2026-12-31,Sorcery | Death Dealer | Alpha | Foil | alpha/frazetta -beta | 77/23335/521665 | 25/910843,cardmarket,910843,,4172.4,
+2026-12-31,Sorcery | Courtesan Thaïs | Alpha | Standard | alpha/frazetta -beta | 77/23335/522109 | 25/910831,cardmarket,910831,,312.93,
+2026-12-31,Sorcery | Ruler of Thul | Alpha | Standard | alpha/frazetta -beta | 77/23335/522301 | 25/911374,cardmarket,911374,,287.06,
+2026-12-31,Sorcery | Ruler of Thul | Alpha | Foil | alpha/frazetta -beta | 77/23335/522302 | 25/911374,cardmarket,911374,,2919.85,
+2026-12-31,Sorcery | Vile Imp | Alpha | Standard | alpha/frazetta -beta | 77/23335/522446 | 25/911463,cardmarket,911463,6.3,5.8,5.52
+2026-12-31,Sorcery | Vile Imp | Alpha | Foil | alpha/frazetta -beta | 77/23335/522451 | 25/911463,cardmarket,911463,,563.27,
+2026-12-31,Sorcery | Headless Haunt | Promo (Buy-a-Box) | Foil | frazetta/promo | 77/23336/528811 | 25/912790,cardmarket,912790,4.0,3.3,4.02
+2026-12-31,Sorcery | Occult Ritual | Promo (Kickstarter) | Standard | frazetta/kickstarter/pledge | 77/23335/530297 | 25/912797,cardmarket,912797,,49.23,
+2026-12-31,Sorcery | Witherwing Hero | Promo (Alpha Investments) | Foil | frazetta/promo | 77/23336/528833 | 25/912837,cardmarket,912837,,833.65,
+2026-12-31,Romance Dawn | OP01 | Romance Dawn | 68/3188/557280 | 18/691244,cardmarket,691244,949.64,734.34,
+2026-12-31,Paramount War | OP02 | Paramount War | 68/17698/455866 | 18/696241,cardmarket,696241,275.8,267.03,
+2026-12-31,Pillars of Strength | OP03 | Pillars of Strength | 68/22890/477176 | 18/714443,cardmarket,714443,244.79,233.65,
+2026-12-31,Kingdoms of Intrigue | OP04 | Kingdoms of Intrigue | 68/23024/485833 | 18/714444,cardmarket,714444,246.95,225.31,
+2026-12-31,Awakening of the New Era | OP05 | Awakening of the New Era | 68/23213/498734 | 18/725745,cardmarket,725745,539.92,534.06,
+2026-12-31,Wings of the Captain | OP06 | Wings of the Captain | 68/23272/515080 | 18/741105,cardmarket,741105,227.7,216.96,
+2026-12-31,500 Years in the Future | OP07 | 500 Years in the Future / 500 Years into the Future | 68/23387/532106 | 18/750069,cardmarket,750069,172.54,166.9,
+2026-12-31,Two Legends | OP08 | Two Legends | 68/23462/542504 | 18/753001,cardmarket,753001,137.27,131.01,
+2026-12-31,Emperors in the New World | OP09 | Emperors in the New World | 68/23589/563834 | 18/768727,cardmarket,768727,282.21,232.82,
+2026-12-31,Royal Blood | OP10 | Royal Blood | 68/23766/586671 | 18/802153,cardmarket,802153,127.75,129.3,
+2026-12-31,A Fist of Divine Speed | OP11 | Fist of Divine Speed | 68/24241/620180 | 18/812462,cardmarket,812462,280.92,191.93,
+2026-12-31,Legacy of the Master | OP12 | Legacy of the Master | 68/24302/628346 | 18/830647,cardmarket,830647,163.58,158.54,
+2026-12-31,Carrying On His Will | OP13 | Carrying On His Will | 68/24303/628352 | 18/830651,cardmarket,830651,263.82,208.62,
+2026-12-31,The Azure Sea's Seven | OP14 | Azure Sea's Seven / Azure Seas Seven | 68/24537/665598 | 18/864452,cardmarket,864452,143.35,133.43,
+2026-12-31,Adventure on Kami's Island | OP15 | Adventure on Kami's Island / Kamis Island | 68/24637/682057 | 18/867939,cardmarket,867939,146.46,125.16,
+2026-12-31,The Time of Battle | OP16 | Time of Battle | 68/24664/689336 | 18/867938,cardmarket,867938,136.5,124.34,
+2026-12-31,The World's Strongest Warriors | OP17 | World's Strongest Warriors / Worlds Strongest Warriors | 68/24736/704752 | 18/873067,cardmarket,873067,157.71,141.86,
+2026-12-31,The Dominance of God | OP18 | Dominance of God | 68/24833/712901 | 18/910146,cardmarket,910146,112.28,106.39,
+2026-12-31,Memorial Collection | EB01 | Memorial Collection | 68/23333/521161 | 18/750063,cardmarket,750063,431.05,400.47,
+2026-12-31,Anime 25th Collection | EB02 | Anime 25th Collection | 68/23834/594069 | 18/809496,cardmarket,809496,407.53,283.72,
+2026-12-31,One Piece Heroines Edition | EB03 | Heroines Edition -vol | 68/24545/666891 | 18/867331,cardmarket,867331,176.98,166.9,
+2026-12-31,One Piece Heroines Edition Vol. 2 | EB05 | Heroines Edition Vol 2 / Heroines Edition Vol2 / Heroines Vol 2 / Heroines Vol2 | 68/24820/711385 | 18/884761,cardmarket,884761,133.0,104.31,
+2026-12-31,Premium Booster -The Best- | PRB01 | Premium Booster / The Best -vol | 68/23496/545399 | 18/776438,cardmarket,776438,442.68,283.72,
+2026-12-31,Premium Booster -The Best- Vol. 2 | PRB02 | Premium Booster Vol 2 / Premium Booster Vol2 / The Best Vol 2 / The Best Vol2 | 68/24305/628452 | 18/840415,cardmarket,840415,188.81,146.03,
