@@ -1,5 +1,5 @@
 {
- "last_full": "2026-12-30",
+ "last_full": "2026-12-31",
  "specs": {
   "Roronoa Zoro | OP01-001 | Alt Art | 68/3188/454513": {
    "spec": 7949281,
@@ -8827,11 +8827,17 @@
   ],
   "Monkey.D.Luffy | ST01-012 | Alt Art | 68/23213/527027": [
    "v1|880245527806|0"
+  ],
+  "Monkey.D.Luffy | ST13-003 | Alt Art | 68/23349/543624": [
+   "v1|267868837373|0"
+  ],
+  "Silvers Rayleigh | OP14-108 | SP | 68/24736/712120": [
+   "v1|820508494341|0"
   ]
  },
  "psa_status": "account 1: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}; account 2: PSA error 403 {\"Message\":\"Access to this API is limited to approved customers.\"}",
  "psa_calls": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "n": 2,
   "per": [
    1,
