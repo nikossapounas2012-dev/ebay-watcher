@@ -103181,3 +103181,450 @@ date,card,source,product,price,low,avg30
 2026-12-31,"Yone, Blademaster | RAD-181/167 | Heartsteel Champion | 89/24819/721354",tcgplayer,721354,29.5,26.33,
 2026-12-31,"Kayn, Unleashed | RAD-182/167 | Heartsteel Champion | 89/24819/721356",tcgplayer,721356,26.05,24.79,
 2026-12-31,"Sett, Kingpin | RAD-183/167 | Heartsteel Champion | 89/24819/721357",tcgplayer,721357,59.47,55.08,
+2027-01-01,Murders at Karlov Manor | MKM | Play | Karlov Manor,cardmarket,748053,121.36,104.12,
+2027-01-01,Outlaws of Thunder Junction | OTJ | Play | Thunder Junction,cardmarket,758329,128.97,120.7,
+2027-01-01,Modern Horizons 3 | MH3 | Play | Modern Horizons 3 / MH3,cardmarket,758482,238.82,165.77,
+2027-01-01,Bloomburrow | BLB | Play,cardmarket,774109,154.1,79.13,
+2027-01-01,Duskmourn: House of Horror | DSK | Play | Duskmourn,cardmarket,776443,136.7,99.13,
+2027-01-01,Foundations | FDN | Play,cardmarket,781940,120.39,107.46,
+2027-01-01,Innistrad Remastered | INR | Play,cardmarket,795091,218.2,174.93,
+2027-01-01,Aetherdrift | DFT | Play,cardmarket,803868,83.15,66.64,
+2027-01-01,Tarkir: Dragonstorm | TDM | Play | Dragonstorm,cardmarket,813081,137.42,108.29,
+2027-01-01,Final Fantasy | FIN | Play,cardmarket,812574,158.86,129.11,
+2027-01-01,Edge of Eternities | EOE | Play,cardmarket,813290,174.56,161.6,
+2027-01-01,Marvel's Spider-Man | SPM | Play | Spider-Man / Spiderman,cardmarket,814386,85.11,74.96,
+2027-01-01,Avatar: The Last Airbender | TLA | Play | Avatar,cardmarket,842629,118.79,99.13,
+2027-01-01,Lorwyn Eclipsed | ECL | Play,cardmarket,851272,99.43,87.46,
+2027-01-01,Teenage Mutant Ninja Turtles | TMT | Play | Ninja Turtles / TMNT,cardmarket,853674,62.07,49.14,
+2027-01-01,Secrets of Strixhaven | SOS | Play,cardmarket,869356,105.62,87.46,
+2027-01-01,Marvel Super Heroes | MSH | Play,cardmarket,869494,82.68,71.43,
+2027-01-01,The Hobbit | HOB | Play | Hobbit,cardmarket,885551,108.61,94.13,
+2027-01-01,Reality Fracture | FRA | Play,cardmarket,885562,100.58,88.3,
+2027-01-01,Star Trek | TRK | Play,cardmarket,897524,88.59,74.89,
+2027-01-01,Murders at Karlov Manor | MKM | Collector | Karlov Manor,cardmarket,748052,285.79,203.25,
+2027-01-01,Fallout | PIP | Collector,cardmarket,745340,1290.97,833.0,
+2027-01-01,Outlaws of Thunder Junction | OTJ | Collector | Thunder Junction,cardmarket,758326,365.58,324.87,
+2027-01-01,Modern Horizons 3 | MH3 | Collector | Modern Horizons 3 / MH3,cardmarket,758483,694.11,516.46,
+2027-01-01,Assassin's Creed | ACR | Collector,cardmarket,758498,408.39,249.9,
+2027-01-01,Bloomburrow | BLB | Collector,cardmarket,774110,861.36,787.18,
+2027-01-01,Duskmourn: House of Horror | DSK | Collector | Duskmourn,cardmarket,776442,447.28,408.17,
+2027-01-01,Foundations | FDN | Collector,cardmarket,781941,528.36,457.31,
+2027-01-01,Innistrad Remastered | INR | Collector,cardmarket,795092,378.28,324.04,
+2027-01-01,Aetherdrift | DFT | Collector,cardmarket,803869,206.28,166.6,
+2027-01-01,Tarkir: Dragonstorm | TDM | Collector | Dragonstorm,cardmarket,813080,415.37,333.19,
+2027-01-01,Final Fantasy | FIN | Collector,cardmarket,812573,959.83,728.88,
+2027-01-01,Edge of Eternities | EOE | Collector,cardmarket,813293,565.76,395.67,
+2027-01-01,Marvel's Spider-Man | SPM | Collector | Spider-Man / Spiderman,cardmarket,814380,290.12,248.98,
+2027-01-01,Avatar: The Last Airbender | TLA | Collector | Avatar,cardmarket,842564,322.75,283.21,
+2027-01-01,Lorwyn Eclipsed | ECL | Collector,cardmarket,851271,296.9,258.23,
+2027-01-01,Teenage Mutant Ninja Turtles | TMT | Collector | Ninja Turtles / TMNT,cardmarket,853671,245.82,224.91,
+2027-01-01,Secrets of Strixhaven | SOS | Collector,cardmarket,869357,334.15,283.14,
+2027-01-01,Marvel Super Heroes | MSH | Collector,cardmarket,869496,275.01,240.74,
+2027-01-01,The Hobbit | HOB | Collector | Hobbit,cardmarket,885552,454.89,374.85,
+2027-01-01,Reality Fracture | FRA | Collector,cardmarket,885563,247.8,224.91,
+2027-01-01,Star Trek | TRK | Collector,cardmarket,897523,273.77,245.73,
+2027-01-01,Aino | Gothic | Standard,cardmarket,912248,39.64,31.71,44.98
+2027-01-01,Aino | Gothic | Foil,cardmarket,912248,,374.02,
+2027-01-01,Algor Omphalos | Gothic | Standard,cardmarket,912251,36.32,30.82,36.38
+2027-01-01,Algor Omphalos | Gothic | Foil,cardmarket,912251,183.74,199.09,177.43
+2027-01-01,All Mortals Gone | Gothic | Standard,cardmarket,912252,3.55,3.33,3.98
+2027-01-01,All Mortals Gone | Gothic | Foil,cardmarket,912252,41.64,33.31,41.64
+2027-01-01,Altar of Malachai | Gothic | Standard,cardmarket,912253,7.45,5.83,6.47
+2027-01-01,Altar of Malachai | Gothic | Foil,cardmarket,912253,,74.97,
+2027-01-01,Apostles of Thamariel | Gothic | Standard,cardmarket,912257,3.47,3.67,3.89
+2027-01-01,Apostles of Thamariel | Gothic | Foil,cardmarket,912257,,74.97,
+2027-01-01,Archangel Gabriel | Gothic | Standard,cardmarket,912260,19.17,16.11,17.08
+2027-01-01,Archangel Gabriel | Gothic | Foil,cardmarket,912260,74.97,91.63,74.97
+2027-01-01,Archangel Michael | Gothic | Standard,cardmarket,912261,78.77,70.8,72.96
+2027-01-01,Archangel Michael | Gothic | Foil,cardmarket,912261,,791.35,
+2027-01-01,Archangel Raphael | Gothic | Standard,cardmarket,912262,34.13,28.7,33.15
+2027-01-01,Archangel Raphael | Gothic | Foil,cardmarket,912262,187.42,170.72,187.42
+2027-01-01,Archangel Samael | Gothic | Standard,cardmarket,912263,12.79,8.33,11.5
+2027-01-01,Archangel Samael | Gothic | Foil,cardmarket,912263,104.6,83.68,104.6
+2027-01-01,Armageddon | Gothic | Standard,cardmarket,912265,3.57,2.07,3.69
+2027-01-01,Armageddon | Gothic | Foil,cardmarket,912265,,56.23,
+2027-01-01,Army of the Dead | Gothic | Standard,cardmarket,912266,10.06,8.23,10.05
+2027-01-01,Army of the Dead | Gothic | Foil,cardmarket,912266,,45.81,
+2027-01-01,Asmodeus | Gothic | Standard,cardmarket,912268,11.45,12.49,11.59
+2027-01-01,Asmodeus | Gothic | Foil,cardmarket,912268,,83.3,
+2027-01-01,Baba Yaga's Hut | Gothic | Standard,cardmarket,912290,4.31,3.45,4.44
+2027-01-01,Baba Yaga's Hut | Gothic | Foil,cardmarket,912290,,107.46,
+2027-01-01,Balor of the Evil Eye | Gothic | Standard,cardmarket,912292,58.83,48.6,60.81
+2027-01-01,Balor of the Evil Eye | Gothic | Foil,cardmarket,912292,249.9,199.92,291.13
+2027-01-01,Bane of Aventis | Gothic | Standard,cardmarket,912293,20.18,19.16,20.02
+2027-01-01,Bane of Aventis | Gothic | Foil,cardmarket,912293,,99.96,
+2027-01-01,Black Mass | Gothic | Standard,cardmarket,912310,17.51,14.7,18.96
+2027-01-01,Black Mass | Gothic | Foil,cardmarket,912310,,58.72,
+2027-01-01,Blasphemy | Gothic | Standard,cardmarket,912322,3.65,2.49,3.67
+2027-01-01,Blasphemy | Gothic | Foil,cardmarket,912322,,40.82,
+2027-01-01,Blaze of Glory | Gothic | Standard,cardmarket,912324,5.58,5.0,6.46
+2027-01-01,Blaze of Glory | Gothic | Foil,cardmarket,912324,,149.94,
+2027-01-01,Blood Mana | Gothic | Standard,cardmarket,912346,8.92,7.5,8.68
+2027-01-01,Blood Mana | Gothic | Foil,cardmarket,912346,,41.65,
+2027-01-01,Bodach Bogeyman | Gothic | Standard,cardmarket,912348,3.96,3.33,4.45
+2027-01-01,Bodach Bogeyman | Gothic | Foil,cardmarket,912348,,45.81,
+2027-01-01,Book of Blessings | Gothic | Standard,cardmarket,912357,4.1,3.33,4.17
+2027-01-01,Book of Blessings | Gothic | Foil,cardmarket,912357,,48.31,
+2027-01-01,Book of the Dead | Gothic | Standard,cardmarket,912359,16.39,14.99,16.29
+2027-01-01,Book of the Dead | Gothic | Foil,cardmarket,912359,,82.47,
+2027-01-01,Cage of Sidrak | Gothic | Standard,cardmarket,912371,5.47,4.79,5.11
+2027-01-01,Cage of Sidrak | Gothic | Foil,cardmarket,912371,,35.4,
+2027-01-01,Chaoswish | Gothic | Standard,cardmarket,912376,4.95,4.83,4.76
+2027-01-01,Chaoswish | Gothic | Foil,cardmarket,912376,,99.96,
+2027-01-01,Char Omphalos | Gothic | Standard,cardmarket,912377,34.3,33.15,35.84
+2027-01-01,Char Omphalos | Gothic | Foil,cardmarket,912377,166.6,166.6,166.6
+2027-01-01,Chorus of Condemnation | Gothic | Standard,cardmarket,912382,2.9,2.5,3.08
+2027-01-01,Chorus of Condemnation | Gothic | Foil,cardmarket,912382,24.98,19.98,24.98
+2027-01-01,City of Plenty | Gothic | Standard,cardmarket,912386,4.57,3.78,4.41
+2027-01-01,City of Plenty | Gothic | Foil,cardmarket,912386,,87.46,
+2027-01-01,City of Souls | Gothic | Standard,cardmarket,912389,11.83,10.0,11.77
+2027-01-01,City of Souls | Gothic | Foil,cardmarket,912389,,124.95,
+2027-01-01,City of Traitors | Gothic | Standard,cardmarket,912391,4.83,3.87,5.46
+2027-01-01,City of Traitors | Gothic | Foil,cardmarket,912391,6.24,57.48,28.8
+2027-01-01,Dank Omphalos | Gothic | Standard,cardmarket,912421,61.98,43.32,58.75
+2027-01-01,Dank Omphalos | Gothic | Foil,cardmarket,912421,179.09,204.08,179.09
+2027-01-01,Darkest Dungeon | Gothic | Standard,cardmarket,912425,1.7,1.19,2.64
+2027-01-01,Darkest Dungeon | Gothic | Foil,cardmarket,912425,,66.64,
+2027-01-01,Day of Judgment | Gothic | Standard,cardmarket,912427,4.55,4.17,4.36
+2027-01-01,Day of Judgment | Gothic | Foil,cardmarket,912427,37.48,29.99,37.48
+2027-01-01,De Vermis Mysteriis | Gothic | Standard,cardmarket,912429,5.59,5.41,5.43
+2027-01-01,De Vermis Mysteriis | Gothic | Foil,cardmarket,912429,45.81,49.94,45.81
+2027-01-01,Deathwish | Gothic | Standard,cardmarket,912432,3.62,3.25,3.72
+2027-01-01,Deathwish | Gothic | Foil,cardmarket,912432,62.47,41.65,62.47
+2027-01-01,Defiler Spire | Gothic | Standard,cardmarket,912434,5.48,3.33,4.94
+2027-01-01,Defiler Spire | Gothic | Foil,cardmarket,912434,,49.14,
+2027-01-01,Deliverance | Gothic | Standard,cardmarket,912435,3.9,2.5,4.14
+2027-01-01,Deliverance | Gothic | Foil,cardmarket,912435,,45.81,
+2027-01-01,Divine Intervention | Gothic | Standard,cardmarket,912446,3.99,1.66,4.08
+2027-01-01,Divine Intervention | Gothic | Foil,cardmarket,912446,16.66,74.93,16.66
+2027-01-01,Doctor Demetrius | Gothic | Standard,cardmarket,912448,10.35,10.83,10.95
+2027-01-01,Doctor Demetrius | Gothic | Foil,cardmarket,912448,,74.97,
+2027-01-01,Draconian Bonekite | Gothic | Standard,cardmarket,912453,3.19,2.24,3.2
+2027-01-01,Draconian Bonekite | Gothic | Foil,cardmarket,912453,,79.13,
+2027-01-01,Eclipse | Gothic | Standard,cardmarket,912466,19.37,18.24,20.82
+2027-01-01,Eclipse | Gothic | Foil,cardmarket,912466,,112.45,
+2027-01-01,Endless Fence | Gothic | Standard,cardmarket,912470,4.6,3.96,4.14
+2027-01-01,Endless Fence | Gothic | Foil,cardmarket,912470,49.14,41.65,43.31
+2027-01-01,Ether Core | Gothic | Standard,cardmarket,912481,21.46,22.32,23.32
+2027-01-01,Ether Core | Gothic | Foil,cardmarket,912481,,174.92,
+2027-01-01,Evil Twin | Gothic | Standard,cardmarket,912482,4.64,4.08,5.03
+2027-01-01,Evil Twin | Gothic | Foil,cardmarket,912482,41.65,41.65,41.65
+2027-01-01,Flame of the First Ones | Gothic | Standard,cardmarket,912513,2.31,1.62,2.25
+2027-01-01,Flame of the First Ones | Gothic | Foil,cardmarket,912513,2.5,37.48,3.33
+2027-01-01,Garden of Eden | Gothic | Standard,cardmarket,912544,33.2,29.15,30.45
+2027-01-01,Garden of Eden | Gothic | Foil,cardmarket,912544,170.76,174.93,172.85
+2027-01-01,Gilman House | Gothic | Standard,cardmarket,912556,13.2,12.49,13.34
+2027-01-01,Gilman House | Gothic | Foil,cardmarket,912556,63.31,99.97,71.22
+2027-01-01,Goat for Azazel | Gothic | Standard,cardmarket,912559,5.89,4.17,5.43
+2027-01-01,Goat for Azazel | Gothic | Foil,cardmarket,912559,48.31,49.98,48.31
+2027-01-01,Golden Dawn | Gothic | Standard,cardmarket,912560,1.94,1.49,2.52
+2027-01-01,Golden Dawn | Gothic | Foil,cardmarket,912560,1.87,49.98,2.19
+2027-01-01,Grigori Rasputin | Gothic | Standard,cardmarket,912568,21.48,20.82,23.3
+2027-01-01,Grigori Rasputin | Gothic | Foil,cardmarket,912568,,91.62,
+2027-01-01,Hellmouth | Gothic | Standard,cardmarket,912580,4.33,4.66,5.54
+2027-01-01,Hellmouth | Gothic | Foil,cardmarket,912580,58.3,66.64,47.9
+2027-01-01,Hellstar | Gothic | Standard,cardmarket,912581,4.68,3.33,4.28
+2027-01-01,Hellstar | Gothic | Foil,cardmarket,912581,,37.48,
+2027-01-01,Horns of Behemoth | Gothic | Standard,cardmarket,912592,13.81,15.66,14.44
+2027-01-01,Horns of Behemoth | Gothic | Foil,cardmarket,912592,,73.3,
+2027-01-01,Howl from Beyond | Gothic | Standard,cardmarket,912595,5.49,3.32,5.29
+2027-01-01,Howl from Beyond | Gothic | Foil,cardmarket,912595,33.32,24.99,33.32
+2027-01-01,I Am Colossus! | Gothic | Standard,cardmarket,912597,3.76,2.92,3.72
+2027-01-01,I Am Colossus! | Gothic | Foil,cardmarket,912597,,29.15,
+2027-01-01,Innsmouth Dock | Gothic | Standard,cardmarket,912602,25.65,27.48,24.77
+2027-01-01,Innsmouth Dock | Gothic | Foil,cardmarket,912602,116.62,149.94,116.62
+2027-01-01,Jack the Ripper | Gothic | Standard,cardmarket,912610,17.97,12.49,15.98
+2027-01-01,Jack the Ripper | Gothic | Foil,cardmarket,912610,,56.64,
+2027-01-01,Key to the City | Gothic | Standard,cardmarket,912611,62.13,58.31,57.09
+2027-01-01,Key to the City | Gothic | Foil,cardmarket,912611,224.08,241.57,236.99
+2027-01-01,Kiss of Judas | Gothic | Standard,cardmarket,912614,7.95,7.41,9.6
+2027-01-01,Kiss of Judas | Gothic | Foil,cardmarket,912614,,99.96,
+2027-01-01,Kor Crematory | Gothic | Standard,cardmarket,912616,14.2,10.04,12.87
+2027-01-01,Kor Crematory | Gothic | Foil,cardmarket,912616,,58.31,
+2027-01-01,Koschei's Egg | Gothic | Standard,cardmarket,912617,3.57,3.05,3.5
+2027-01-01,Koschei's Egg | Gothic | Foil,cardmarket,912617,,33.32,
+2027-01-01,Lifewish | Gothic | Standard,cardmarket,912624,3.58,3.25,3.57
+2027-01-01,Lifewish | Gothic | Foil,cardmarket,912624,,70.8,
+2027-01-01,Lilith | Gothic | Standard,cardmarket,912625,57.14,45.81,59.18
+2027-01-01,Lilith | Gothic | Foil,cardmarket,912625,208.25,291.55,187.42
+2027-01-01,Locusts of Illyria | Gothic | Standard,cardmarket,912626,4.25,3.96,4.17
+2027-01-01,Locusts of Illyria | Gothic | Foil,cardmarket,912626,,49.97,
+2027-01-01,"Maiden, Mother, Crone | Gothic | Standard",cardmarket,912634,32.3,25.84,34.93
+2027-01-01,"Maiden, Mother, Crone | Gothic | Foil",cardmarket,912634,,304.04,
+2027-01-01,Mephistopheles | Gothic | Standard,cardmarket,912644,11.23,10.0,10.74
+2027-01-01,Mephistopheles | Gothic | Foil,cardmarket,912644,,99.96,
+2027-01-01,Mount Ussar Sanctuary | Gothic | Standard,cardmarket,912653,37.49,30.0,35.5
+2027-01-01,Mount Ussar Sanctuary | Gothic | Foil,cardmarket,912653,49.98,154.1,49.98
+2027-01-01,Mover of Mountains | Gothic | Standard,cardmarket,912655,21.21,18.33,18.19
+2027-01-01,Mover of Mountains | Gothic | Foil,cardmarket,912655,78.3,70.72,68.31
+2027-01-01,Myrrh's Trophy Room | Gothic | Standard,cardmarket,912659,4.61,5.33,5.11
+2027-01-01,Nosferatu | Gothic | Standard,cardmarket,912670,7.01,5.82,7.0
+2027-01-01,Nosferatu | Gothic | Foil,cardmarket,912670,,65.81,
+2027-01-01,Old Mortimer's Den | Gothic | Standard,cardmarket,912674,4.47,3.32,4.41
+2027-01-01,Old Mortimer's Den | Gothic | Foil,cardmarket,912674,66.64,66.64,
+2027-01-01,Orpheus' Crossing | Gothic | Standard,cardmarket,912689,6.56,5.0,5.96
+2027-01-01,Orpheus' Crossing | Gothic | Foil,cardmarket,912689,41.65,79.13,41.65
+2027-01-01,Peace Offering | Gothic | Standard,cardmarket,912695,4.54,4.14,4.32
+2027-01-01,Peace Offering | Gothic | Foil,cardmarket,912695,,49.15,
+2027-01-01,Pied Piper of Hameln | Gothic | Standard,cardmarket,912701,37.82,33.32,38.31
+2027-01-01,Pied Piper of Hameln | Gothic | Foil,cardmarket,912701,166.6,149.94,166.6
+2027-01-01,Plate of the Whale | Gothic | Standard,cardmarket,912707,4.96,3.92,4.46
+2027-01-01,Plate of the Whale | Gothic | Foil,cardmarket,912707,,49.98,
+2027-01-01,Powerwish | Gothic | Standard,cardmarket,912708,5.52,4.83,5.15
+2027-01-01,Powerwish | Gothic | Foil,cardmarket,912708,,32.49,
+2027-01-01,Purgatory | Gothic | Standard,cardmarket,912710,3.39,2.07,3.16
+2027-01-01,Purgatory | Gothic | Foil,cardmarket,912710,,43.32,
+2027-01-01,Putrid Presence | Gothic | Standard,cardmarket,912711,5.43,4.98,5.6
+2027-01-01,Putrid Presence | Gothic | Foil,cardmarket,912711,,37.48,
+2027-01-01,Red Rock of Ravannis | Gothic | Standard,cardmarket,912717,4.18,4.16,4.39
+2027-01-01,Red Rock of Ravannis | Gothic | Foil,cardmarket,912717,,59.98,
+2027-01-01,Returned King | Gothic | Standard,cardmarket,912815,30.56,26.96,38.18
+2027-01-01,Saint of Redemption | Gothic | Standard,cardmarket,912853,10.05,8.33,10.25
+2027-01-01,Saint of Redemption | Gothic | Foil,cardmarket,912853,,81.63,
+2027-01-01,Saintweald | Gothic | Standard,cardmarket,912854,7.06,6.58,7.21
+2027-01-01,Saintweald | Gothic | Foil,cardmarket,912854,,56.64,
+2027-01-01,Salt the Earth | Gothic | Standard,cardmarket,912855,11.44,9.91,12.17
+2027-01-01,Salt the Earth | Gothic | Foil,cardmarket,912855,,36.64,
+2027-01-01,Satanic Panic | Gothic | Standard,cardmarket,912857,3.84,3.24,3.8
+2027-01-01,Satanic Panic | Gothic | Foil,cardmarket,912857,,49.97,
+2027-01-01,Sea of Ash | Gothic | Standard,cardmarket,912864,7.57,6.06,7.59
+2027-01-01,Sea of Ash | Gothic | Foil,cardmarket,912864,,58.31,
+2027-01-01,Sister Stefánia | Gothic | Standard,cardmarket,912882,24.3,24.16,25.48
+2027-01-01,Sister Stefánia | Gothic | Foil,cardmarket,912882,128.55,187.42,123.01
+2027-01-01,Sow the Earth | Gothic | Standard,cardmarket,912891,10.18,9.16,10.9
+2027-01-01,Sow the Earth | Gothic | Foil,cardmarket,912891,,79.13,
+2027-01-01,Tabula Rasa | Gothic | Standard,cardmarket,912907,4.76,4.17,5.19
+2027-01-01,Tabula Rasa | Gothic | Foil,cardmarket,912907,,70.54,
+2027-01-01,Temple of Moloch | Gothic | Standard,cardmarket,912908,14.55,12.13,14.98
+2027-01-01,Temple of Moloch | Gothic | Foil,cardmarket,912908,,116.62,
+2027-01-01,The Apex of Babel | Gothic | Standard,cardmarket,912910,7.16,5.67,7.28
+2027-01-01,The Apex of Babel | Gothic | Foil,cardmarket,912910,,65.81,
+2027-01-01,The Doom of Dilmun | Gothic | Standard,cardmarket,912912,20.48,19.16,20.14
+2027-01-01,The Doom of Dilmun | Gothic | Foil,cardmarket,912912,,133.27,
+2027-01-01,The Empyrean | Gothic | Standard,cardmarket,912913,3.36,2.68,3.49
+2027-01-01,The Empyrean | Gothic | Foil,cardmarket,912913,,49.98,
+2027-01-01,The Flood | Gothic | Standard,cardmarket,912914,7.41,7.49,8.47
+2027-01-01,The Flood | Gothic | Foil,cardmarket,912914,,58.31,
+2027-01-01,The Hexham Haunts | Gothic | Standard,cardmarket,912915,6.46,6.25,6.51
+2027-01-01,The Hexham Haunts | Gothic | Foil,cardmarket,912915,29.15,,29.15
+2027-01-01,The Inquisition | Gothic | Standard,cardmarket,912916,14.28,12.49,14.11
+2027-01-01,The Inquisition | Gothic | Foil,cardmarket,912916,83.3,99.92,83.3
+2027-01-01,The Malleus Maleficarum | Gothic | Standard,cardmarket,912917,4.22,3.33,4.75
+2027-01-01,The Malleus Maleficarum | Gothic | Foil,cardmarket,912917,,33.32,
+2027-01-01,The Manor at Daperyll Hill | Gothic | Standard,cardmarket,912918,21.4,20.74,18.58
+2027-01-01,The Manor at Daperyll Hill | Gothic | Foil,cardmarket,912918,58.31,108.29,58.31
+2027-01-01,The Pallid Bust | Gothic | Standard,cardmarket,912919,5.7,5.82,6.21
+2027-01-01,The Pallid Bust | Gothic | Foil,cardmarket,912919,,56.52,
+2027-01-01,The Rack | Gothic | Standard,cardmarket,912920,25.24,20.18,24.02
+2027-01-01,The Rack | Gothic | Foil,cardmarket,912920,,99.96,
+2027-01-01,The Void | Gothic | Standard,cardmarket,912921,22.38,18.33,20.02
+2027-01-01,The Void | Gothic | Foil,cardmarket,912921,99.96,124.95,99.96
+2027-01-01,Thing in the Ice | Gothic | Standard,cardmarket,912923,4.94,4.12,4.42
+2027-01-01,Thing in the Ice | Gothic | Foil,cardmarket,912923,,54.14,
+2027-01-01,Torrid Omphalos | Gothic | Standard,cardmarket,912929,44.44,43.72,44.44
+2027-01-01,Torrid Omphalos | Gothic | Foil,cardmarket,912929,158.26,233.24,158.26
+2027-01-01,Varistus the Evictor | Gothic | Standard,cardmarket,912941,4.83,4.16,4.71
+2027-01-01,Varistus the Evictor | Gothic | Foil,cardmarket,912941,,45.81,
+2027-01-01,Watery Grave | Gothic | Standard,cardmarket,912947,11.35,10.0,11.56
+2027-01-01,Watery Grave | Gothic | Foil,cardmarket,912947,58.31,82.47,58.31
+2027-01-01,Yog-Sothoth | Gothic | Standard,cardmarket,912957,2.17,1.52,2.42
+2027-01-01,Yog-Sothoth | Gothic | Foil,cardmarket,912957,,37.48,
+2027-01-01,Young Master Damion | Gothic | Standard,cardmarket,912958,10.8,10.83,13.44
+2027-01-01,Young Master Damion | Gothic | Foil,cardmarket,912958,,58.31,
+2027-01-01,13 Treasures of Britain | Arthurian Legends | Standard,cardmarket,911846,4.02,3.33,4.24
+2027-01-01,13 Treasures of Britain | Arthurian Legends | Foil,cardmarket,911846,24.99,36.65,24.99
+2027-01-01,A Midsummer Night's Dream | Arthurian Legends | Standard,cardmarket,911847,5.06,4.99,5.1
+2027-01-01,Amulet of Niniane | Arthurian Legends | Standard,cardmarket,911848,12.33,12.49,14.45
+2027-01-01,Amulet of Niniane | Arthurian Legends | Foil,cardmarket,911848,66.63,66.64,66.63
+2027-01-01,Avalon | Arthurian Legends | Standard,cardmarket,911854,4.07,3.33,3.87
+2027-01-01,Avalon | Arthurian Legends | Foil,cardmarket,911854,12.49,24.99,12.49
+2027-01-01,Blunderbore | Arthurian Legends | Standard,cardmarket,911865,3.76,3.32,3.87
+2027-01-01,Blunderbore | Arthurian Legends | Foil,cardmarket,911865,26.66,16.66,23.73
+2027-01-01,Boudicca | Arthurian Legends | Standard,cardmarket,911870,35.65,33.32,37.78
+2027-01-01,Boudicca | Arthurian Legends | Foil,cardmarket,911870,67.3,82.47,72.46
+2027-01-01,Bower of Bliss | Arthurian Legends | Standard,cardmarket,911871,5.06,4.17,5.06
+2027-01-01,Bower of Bliss | Arthurian Legends | Foil,cardmarket,911871,,43.32,
+2027-01-01,Brocéliande | Arthurian Legends | Standard,cardmarket,911873,3.98,3.08,3.79
+2027-01-01,Brocéliande | Arthurian Legends | Foil,cardmarket,911873,33.32,58.31,33.32
+2027-01-01,Bruin | Arthurian Legends | Standard,cardmarket,911876,0.42,0.12,0.33
+2027-01-01,Caerleon-Upon-Usk | Arthurian Legends | Standard,cardmarket,911878,14.7,14.99,17.64
+2027-01-01,Caerleon-Upon-Usk | Arthurian Legends | Foil,cardmarket,911878,71.64,74.97,76.05
+2027-01-01,Camelot | Arthurian Legends | Standard,cardmarket,911879,4.44,4.17,4.42
+2027-01-01,Camelot | Arthurian Legends | Foil,cardmarket,911879,29.15,33.32,29.15
+2027-01-01,Dame Britomart | Arthurian Legends | Standard,cardmarket,911895,0.28,0.07,0.26
+2027-01-01,Dame Britomart | Arthurian Legends | Foil,cardmarket,911895,7.21,5.0,6.87
+2027-01-01,Dozmary Pool | Arthurian Legends | Standard,cardmarket,911899,3.39,2.74,3.53
+2027-01-01,Dozmary Pool | Arthurian Legends | Foil,cardmarket,911899,,15.41,
+2027-01-01,Excalibur | Arthurian Legends | Standard,cardmarket,911913,5.31,5.0,5.79
+2027-01-01,Excalibur | Arthurian Legends | Foil,cardmarket,911913,45.81,49.98,45.81
+2027-01-01,Fail-not Bow | Arthurian Legends | Standard,cardmarket,911917,3.37,3.14,3.88
+2027-01-01,Fail-not Bow | Arthurian Legends | Foil,cardmarket,911917,28.32,30.82,28.32
+2027-01-01,Feast for Crows | Arthurian Legends | Standard,cardmarket,911918,7.64,6.58,9.18
+2027-01-01,Feast for Crows | Arthurian Legends | Foil,cardmarket,911918,,49.9,
+2027-01-01,Fields of Camlann | Arthurian Legends | Standard,cardmarket,911920,26.21,23.32,25.13
+2027-01-01,Fields of Camlann | Arthurian Legends | Foil,cardmarket,911920,49.8,62.47,64.97
+2027-01-01,Four Waters of Paradise | Arthurian Legends | Standard,cardmarket,911941,19.05,18.32,20.87
+2027-01-01,Four Waters of Paradise | Arthurian Legends | Foil,cardmarket,911941,,116.61,
+2027-01-01,Glastonbury Tor | Arthurian Legends | Standard,cardmarket,911948,21.27,15.77,21.12
+2027-01-01,Glastonbury Tor | Arthurian Legends | Foil,cardmarket,911948,,99.96,
+2027-01-01,Joyous Garde | Arthurian Legends | Standard,cardmarket,911992,27.84,20.74,30.91
+2027-01-01,Joyous Garde | Arthurian Legends | Foil,cardmarket,911992,,149.94,
+2027-01-01,Lady Iseult | Arthurian Legends | Standard,cardmarket,912013,12.34,10.95,12.01
+2027-01-01,Lady Iseult | Arthurian Legends | Foil,cardmarket,912013,37.48,41.65,39.57
+2027-01-01,Merlin | Arthurian Legends | Standard,cardmarket,912032,10.26,12.49,10.85
+2027-01-01,Merlin | Arthurian Legends | Foil,cardmarket,912032,72.1,79.13,69.41
+2027-01-01,Merlin's Staff | Arthurian Legends | Standard,cardmarket,912039,3.92,2.66,3.72
+2027-01-01,Merlin's Staff | Arthurian Legends | Foil,cardmarket,912039,45.81,33.24,45.81
+2027-01-01,Merlin's Tower | Arthurian Legends | Standard,cardmarket,912040,7.79,8.32,7.69
+2027-01-01,Merlin's Tower | Arthurian Legends | Foil,cardmarket,912040,83.3,99.13,66.64
+2027-01-01,Mesmerism | Arthurian Legends | Standard,cardmarket,912042,19.7,17.49,18.16
+2027-01-01,Mesmerism | Arthurian Legends | Foil,cardmarket,912042,114.43,124.87,106.87
+2027-01-01,Morgana le Fay | Arthurian Legends | Standard,cardmarket,912045,77.84,74.97,73.43
+2027-01-01,Morgana le Fay | Arthurian Legends | Foil,cardmarket,912045,,349.86,
+2027-01-01,Nelly Longarms | Arthurian Legends | Standard,cardmarket,912047,17.02,19.98,17.83
+2027-01-01,Nelly Longarms | Arthurian Legends | Foil,cardmarket,912047,66.64,58.31,66.64
+2027-01-01,Peasant Revolt | Arthurian Legends | Standard,cardmarket,912050,4.61,4.37,4.66
+2027-01-01,Peasant Revolt | Arthurian Legends | Foil,cardmarket,912050,24.16,41.65,15.27
+2027-01-01,Pendragon Legacy | Arthurian Legends | Standard,cardmarket,912053,11.46,10.83,10.95
+2027-01-01,Pendragon Legacy | Arthurian Legends | Foil,cardmarket,912053,45.81,58.31,45.81
+2027-01-01,Questing Beast | Arthurian Legends | Standard,cardmarket,912063,16.13,15.83,17.08
+2027-01-01,Questing Beast | Arthurian Legends | Foil,cardmarket,912063,62.47,55.81,62.47
+2027-01-01,Rebecks | Arthurian Legends | Standard,cardmarket,912064,5.51,5.0,5.68
+2027-01-01,Rebecks | Arthurian Legends | Foil,cardmarket,912064,24.98,29.15,31.24
+2027-01-01,Rhitta Gawr of Snowdonia | Arthurian Legends | Standard,cardmarket,912069,4.29,4.55,4.76
+2027-01-01,Rhitta Gawr of Snowdonia | Arthurian Legends | Foil,cardmarket,912069,37.48,20.82,37.48
+2027-01-01,Rhongomyniad | Arthurian Legends | Standard,cardmarket,912070,5.61,5.0,5.46
+2027-01-01,Rhongomyniad | Arthurian Legends | Foil,cardmarket,912070,37.48,39.98,41.65
+2027-01-01,Ring of Morrigan | Arthurian Legends | Standard,cardmarket,912072,140.38,133.27,146.32
+2027-01-01,Ring of Morrigan | Arthurian Legends | Foil,cardmarket,912072,670.99,749.7,627.52
+2027-01-01,Sir Agravaine | Arthurian Legends | Standard,cardmarket,912085,0.22,0.08,0.36
+2027-01-01,Sir Agravaine | Arthurian Legends | Foil,cardmarket,912085,8.03,7.49,8.02
+2027-01-01,Sir Balin | Arthurian Legends | Standard,cardmarket,912087,0.08,0.07,0.23
+2027-01-01,Sir Balin | Arthurian Legends | Foil,cardmarket,912087,8.4,7.48,7.23
+2027-01-01,Sir Bedivere | Arthurian Legends | Standard,cardmarket,912088,0.25,0.07,0.19
+2027-01-01,Sir Bedivere | Arthurian Legends | Foil,cardmarket,912088,5.03,4.17,4.92
+2027-01-01,Sir Bors the Younger | Arthurian Legends | Standard,cardmarket,912089,0.11,0.08,0.27
+2027-01-01,Sir Bors the Younger | Arthurian Legends | Foil,cardmarket,912089,,8.33,
+2027-01-01,Sir Gaheris | Arthurian Legends | Standard,cardmarket,912090,0.1,0.07,0.22
+2027-01-01,Sir Gaheris | Arthurian Legends | Foil,cardmarket,912090,4.59,4.0,4.42
+2027-01-01,Sir Gareth | Arthurian Legends | Standard,cardmarket,912092,2.27,1.66,2.17
+2027-01-01,Sir Gareth | Arthurian Legends | Foil,cardmarket,912092,20.82,28.32,24.99
+2027-01-01,Sir Ironside | Arthurian Legends | Standard,cardmarket,912094,0.1,0.08,0.2
+2027-01-01,Sir Ironside | Arthurian Legends | Foil,cardmarket,912094,3.99,2.92,3.99
+2027-01-01,Sir Lamorak | Arthurian Legends | Standard,cardmarket,912096,0.11,0.07,0.27
+2027-01-01,Sir Lamorak | Arthurian Legends | Foil,cardmarket,912096,7.49,8.33,7.49
+2027-01-01,Sir Pelleas | Arthurian Legends | Standard,cardmarket,912100,0.38,0.12,0.27
+2027-01-01,Sir Pelleas | Arthurian Legends | Foil,cardmarket,912100,8.34,8.31,8.33
+2027-01-01,Sir Pellinore | Arthurian Legends | Standard,cardmarket,912101,5.08,4.57,5.74
+2027-01-01,Sir Pellinore | Arthurian Legends | Foil,cardmarket,912101,33.32,24.98,33.32
+2027-01-01,Sir Priamus | Arthurian Legends | Standard,cardmarket,912103,0.38,0.07,0.25
+2027-01-01,Sir Priamus | Arthurian Legends | Foil,cardmarket,912103,7.55,7.5,7.36
+2027-01-01,Sir Tom Thumb | Arthurian Legends | Standard,cardmarket,912104,0.22,0.08,0.2
+2027-01-01,Sir Tom Thumb | Arthurian Legends | Foil,cardmarket,912104,6.33,5.83,6.05
+2027-01-01,Sir Yvain | Arthurian Legends | Standard,cardmarket,912106,4.36,3.55,4.46
+2027-01-01,Sir Yvain | Arthurian Legends | Foil,cardmarket,912106,45.81,34.99,45.81
+2027-01-01,Tawny | Arthurian Legends | Standard,cardmarket,912121,0.44,0.12,0.32
+2027-01-01,The Black Plague | Arthurian Legends | Standard,cardmarket,912126,12.59,12.49,13.91
+2027-01-01,The Black Plague | Arthurian Legends | Foil,cardmarket,912126,57.78,49.97,49.95
+2027-01-01,The Faerie Queene | Arthurian Legends | Standard,cardmarket,912127,3.91,3.33,3.98
+2027-01-01,The Faerie Queene | Arthurian Legends | Foil,cardmarket,912127,,41.61,
+2027-01-01,The Great Drowning of Men | Arthurian Legends | Standard,cardmarket,912128,4.53,3.61,4.32
+2027-01-01,The Great Drowning of Men | Arthurian Legends | Foil,cardmarket,912128,15.89,33.32,17.88
+2027-01-01,The Great Famine | Arthurian Legends | Standard,cardmarket,912129,17.52,17.49,18.6
+2027-01-01,The Great Famine | Arthurian Legends | Foil,cardmarket,912129,45.81,66.64,45.81
+2027-01-01,The Green Knight | Arthurian Legends | Standard,cardmarket,912130,22.76,19.58,20.65
+2027-01-01,The Green Knight | Arthurian Legends | Foil,cardmarket,912130,99.96,99.95,99.96
+2027-01-01,The Lady of the Lake | Arthurian Legends | Standard,cardmarket,912132,6.24,5.41,6.25
+2027-01-01,The Lady of the Lake | Arthurian Legends | Foil,cardmarket,912132,49.98,79.13,49.98
+2027-01-01,The Ninth Legion | Arthurian Legends | Standard,cardmarket,912133,4.24,3.37,3.87
+2027-01-01,The Ninth Legion | Arthurian Legends | Foil,cardmarket,912133,29.15,41.64,29.15
+2027-01-01,The Round Table | Arthurian Legends | Standard,cardmarket,912136,4.07,3.32,5.13
+2027-01-01,The Round Table | Arthurian Legends | Foil,cardmarket,912136,37.48,24.99,37.48
+2027-01-01,Tintagel | Arthurian Legends | Standard,cardmarket,912140,26.04,24.99,23.42
+2027-01-01,Tintagel | Arthurian Legends | Foil,cardmarket,912140,124.95,141.57,118.7
+2027-01-01,Tithe | Arthurian Legends | Standard,cardmarket,912141,20.32,20.82,21.94
+2027-01-01,Tithe | Arthurian Legends | Foil,cardmarket,912141,49.98,49.98,45.81
+2027-01-01,Vivien the Enchantress | Arthurian Legends | Standard,cardmarket,912157,7.29,7.49,7.36
+2027-01-01,Vivien the Enchantress | Arthurian Legends | Foil,cardmarket,912157,62.47,74.97,62.47
+2027-01-01,White Hart | Arthurian Legends | Standard,cardmarket,912163,6.28,5.83,6.07
+2027-01-01,White Hart | Arthurian Legends | Foil,cardmarket,912163,,62.47,
+2027-01-01,Wormelow Tump | Arthurian Legends | Standard,cardmarket,912168,9.55,8.32,9.43
+2027-01-01,Wormelow Tump | Arthurian Legends | Foil,cardmarket,912168,49.97,54.14,49.56
+2027-01-01,Year of the Blaze | Arthurian Legends | Standard,cardmarket,912170,4.02,4.08,4.07
+2027-01-01,Year of the Blaze | Arthurian Legends | Foil,cardmarket,912170,36.09,41.61,22.18
+2027-01-01,Adtonitum | Dragonlord | Standard,cardmarket,912838,21.96,41.65,28.18
+2027-01-01,Adtonitum | Dragonlord | Foil,cardmarket,912838,,166.59,
+2027-01-01,Caelestis | Dragonlord | Standard,cardmarket,912839,15.74,19.99,17.28
+2027-01-01,Caelestis | Dragonlord | Foil,cardmarket,912839,,238.24,
+2027-01-01,Cradle of Etherrum | Dragonlord | Standard,cardmarket,912840,16.22,16.65,15.82
+2027-01-01,Cradle of Etherrum | Dragonlord | Foil,cardmarket,912840,,138.28,
+2027-01-01,Draco Corvus | Dragonlord | Standard,cardmarket,912841,31.36,24.99,24.99
+2027-01-01,Draco Corvus | Dragonlord | Foil,cardmarket,912841,,141.61,
+2027-01-01,Dragonlord's Lair | Dragonlord | Standard,cardmarket,912843,17.33,20.8,18.73
+2027-01-01,Ignis Rex | Dragonlord | Standard,cardmarket,912844,25.13,24.99,27.37
+2027-01-01,Kairos the Archivist | Dragonlord | Standard,cardmarket,912845,15.82,15.83,17.49
+2027-01-01,Kairos the Archivist | Dragonlord | Foil,cardmarket,912845,,333.2,
+2027-01-01,Moonsong Talagelum | Dragonlord | Standard,cardmarket,912846,32.15,37.48,31.23
+2027-01-01,Shrine of the Dragonlord | Dragonlord | Standard,cardmarket,912847,99.95,74.14,101.83
+2027-01-01,Shrine of the Dragonlord | Dragonlord | Foil,cardmarket,912847,416.5,733.04,416.5
+2027-01-01,Talamh Dreig | Dragonlord | Standard,cardmarket,912856,40.43,39.15,43.17
+2027-01-01,Talamh Dreig | Dragonlord | Foil,cardmarket,912856,,229.07,
+2027-01-01,Vatn Draconis | Dragonlord | Standard,cardmarket,912861,34.47,33.32,39.86
+2027-01-01,Xeraphine Konrul | Dragonlord | Standard,cardmarket,912862,24.75,24.99,26.23
+2027-01-01,Xeraphine Konrul | Dragonlord | Foil,cardmarket,912862,87.46,,89.55
+2027-01-01,MTG | Field Marshal | Secret Lair 1168 | Standard | frazetta | 1/2576/456567 | 1/688272,cardmarket,688272,6.61,3.33,5.8
+2027-01-01,MTG | Field Marshal | Secret Lair 1168 | Foil | frazetta | 1/2576/456567 | 1/688272,cardmarket,688272,4.62,3.33,5.15
+2027-01-01,MTG | Temporal Manipulation | Secret Lair 1169 | Standard | frazetta | 1/2576/456565 | 1/688277,cardmarket,688277,9.54,8.13,10.65
+2027-01-01,MTG | Temporal Manipulation | Secret Lair 1169 | Foil | frazetta | 1/2576/456565 | 1/688277,cardmarket,688277,13.41,10.81,12.47
+2027-01-01,MTG | Dark Ritual | Secret Lair 1170 | Standard | frazetta | 1/2576/456562 | 1/688249,cardmarket,688249,94.91,82.47,88.35
+2027-01-01,MTG | Dark Ritual | Secret Lair 1170 | Foil | frazetta | 1/2576/456562 | 1/688249,cardmarket,688249,155.01,120.78,127.99
+2027-01-01,MTG | Midnight Reaper | Secret Lair 1171 | Standard | frazetta | 1/2576/456561 | 1/688244,cardmarket,688244,16.52,14.98,16.49
+2027-01-01,MTG | Midnight Reaper | Secret Lair 1171 | Foil | frazetta | 1/2576/456561 | 1/688244,cardmarket,688244,22.78,20.78,20.48
+2027-01-01,MTG | Seize the Day | Secret Lair 1172 | Standard | frazetta | 1/2576/456558 | 1/688331,cardmarket,688331,18.99,13.97,20.19
+2027-01-01,MTG | Seize the Day | Secret Lair 1172 | Foil | frazetta | 1/2576/456558 | 1/688331,cardmarket,688331,22.12,19.95,22.16
+2027-01-01,MTG | Lightning Strike | Secret Lair 724 | Standard | frazetta | 1/2576/477319 | 1/701170,cardmarket,701170,4.9,3.74,4.95
+2027-01-01,MTG | Lightning Strike | Secret Lair 724 | Foil | frazetta | 1/2576/477319 | 1/701170,cardmarket,701170,5.58,4.57,5.45
+2027-01-01,MTG | Deadly Dispute | Secret Lair 1980 | Standard | frazetta | 1/2576/637703 | 1/829806,cardmarket,829806,7.06,5.81,6.28
+2027-01-01,MTG | Deadly Dispute | Secret Lair 1980 | Foil | frazetta | 1/2576/637704 | 1/829806,cardmarket,829806,7.29,6.16,7.27
+2027-01-01,MTG | Murderous Rider | Secret Lair 1981 | Standard | frazetta | 1/2576/637707 | 1/829807,cardmarket,829807,3.19,2.31,3.21
+2027-01-01,MTG | Murderous Rider | Secret Lair 1981 | Foil | frazetta | 1/2576/637708 | 1/829807,cardmarket,829807,2.88,2.31,3.16
+2027-01-01,MTG | Zulaport Cutthroat | Secret Lair 1982 | Standard | frazetta | 1/2576/637709 | 1/829808,cardmarket,829808,13.97,13.33,13.93
+2027-01-01,MTG | Zulaport Cutthroat | Secret Lair 1982 | Foil | frazetta | 1/2576/637710 | 1/829808,cardmarket,829808,16.49,14.99,16.44
+2027-01-01,MTG | Aggravated Assault | Secret Lair 1983 | Standard | frazetta | 1/2576/637701 | 1/829809,cardmarket,829809,16.33,14.15,14.98
+2027-01-01,MTG | Aggravated Assault | Secret Lair 1983 | Foil | frazetta | 1/2576/637702 | 1/829809,cardmarket,829809,16.91,14.95,16.21
+2027-01-01,MTG | Desperate Ritual | Secret Lair 1984 | Standard | frazetta | 1/2576/637705 | 1/829810,cardmarket,829810,13.13,10.83,12.25
+2027-01-01,MTG | Desperate Ritual | Secret Lair 1984 | Foil | frazetta | 1/2576/637706 | 1/829810,cardmarket,829810,15.86,13.33,16.13
+2027-01-01,Sorcery | Death Dealer | Alpha | Standard | alpha/frazetta -beta | 77/23335/521562 | 25/910843,cardmarket,910843,,394.84,
+2027-01-01,Sorcery | Death Dealer | Alpha | Foil | alpha/frazetta -beta | 77/23335/521665 | 25/910843,cardmarket,910843,,4165.0,
+2027-01-01,Sorcery | Courtesan Thaïs | Alpha | Standard | alpha/frazetta -beta | 77/23335/522109 | 25/910831,cardmarket,910831,,312.38,
+2027-01-01,Sorcery | Ruler of Thul | Alpha | Standard | alpha/frazetta -beta | 77/23335/522301 | 25/911374,cardmarket,911374,,286.55,
+2027-01-01,Sorcery | Ruler of Thul | Alpha | Foil | alpha/frazetta -beta | 77/23335/522302 | 25/911374,cardmarket,911374,,2914.67,
+2027-01-01,Sorcery | Vile Imp | Alpha | Standard | alpha/frazetta -beta | 77/23335/522446 | 25/911463,cardmarket,911463,6.29,5.79,5.51
+2027-01-01,Sorcery | Vile Imp | Alpha | Foil | alpha/frazetta -beta | 77/23335/522451 | 25/911463,cardmarket,911463,,562.27,
+2027-01-01,Sorcery | Headless Haunt | Promo (Buy-a-Box) | Foil | frazetta/promo | 77/23336/528811 | 25/912790,cardmarket,912790,3.99,3.29,4.02
+2027-01-01,Sorcery | Occult Ritual | Promo (Kickstarter) | Standard | frazetta/kickstarter/pledge | 77/23335/530297 | 25/912797,cardmarket,912797,,49.14,
+2027-01-01,Sorcery | Witherwing Hero | Promo (Alpha Investments) | Foil | frazetta/promo | 77/23336/528833 | 25/912837,cardmarket,912837,,832.17,
+2027-01-01,Romance Dawn | OP01 | Romance Dawn | 68/3188/557280 | 18/691244,cardmarket,691244,946.51,708.04,
+2027-01-01,Paramount War | OP02 | Paramount War | 68/17698/455866 | 18/696241,cardmarket,696241,275.31,266.56,
+2027-01-01,Pillars of Strength | OP03 | Pillars of Strength | 68/22890/477176 | 18/714443,cardmarket,714443,244.35,233.24,
+2027-01-01,Kingdoms of Intrigue | OP04 | Kingdoms of Intrigue | 68/23024/485833 | 18/714444,cardmarket,714444,246.51,224.91,
+2027-01-01,Awakening of the New Era | OP05 | Awakening of the New Era | 68/23213/498734 | 18/725745,cardmarket,725745,538.96,520.62,
+2027-01-01,Wings of the Captain | OP06 | Wings of the Captain | 68/23272/515080 | 18/741105,cardmarket,741105,225.08,216.58,
+2027-01-01,500 Years in the Future | OP07 | 500 Years in the Future / 500 Years into the Future | 68/23387/532106 | 18/750069,cardmarket,750069,172.23,166.6,
+2027-01-01,Two Legends | OP08 | Two Legends | 68/23462/542504 | 18/753001,cardmarket,753001,136.05,129.94,
+2027-01-01,Emperors in the New World | OP09 | Emperors in the New World | 68/23589/563834 | 18/768727,cardmarket,768727,281.71,232.41,
+2027-01-01,Royal Blood | OP10 | Royal Blood | 68/23766/586671 | 18/802153,cardmarket,802153,127.05,129.11,
+2027-01-01,A Fist of Divine Speed | OP11 | Fist of Divine Speed | 68/24241/620180 | 18/812462,cardmarket,812462,280.42,191.59,
+2027-01-01,Legacy of the Master | OP12 | Legacy of the Master | 68/24302/628346 | 18/830647,cardmarket,830647,163.29,149.92,
+2027-01-01,Carrying On His Will | OP13 | Carrying On His Will | 68/24303/628352 | 18/830651,cardmarket,830651,261.05,222.4,
+2027-01-01,The Azure Sea's Seven | OP14 | Azure Sea's Seven / Azure Seas Seven | 68/24537/665598 | 18/864452,cardmarket,864452,143.09,133.19,
+2027-01-01,Adventure on Kami's Island | OP15 | Adventure on Kami's Island / Kamis Island | 68/24637/682057 | 18/867939,cardmarket,867939,145.71,129.11,
+2027-01-01,The Time of Battle | OP16 | Time of Battle | 68/24664/689336 | 18/867938,cardmarket,867938,135.57,124.12,
+2027-01-01,The World's Strongest Warriors | OP17 | World's Strongest Warriors / Worlds Strongest Warriors | 68/24736/704752 | 18/873067,cardmarket,873067,156.67,141.61,
+2027-01-01,The Dominance of God | OP18 | Dominance of God | 68/24833/712901 | 18/910146,cardmarket,910146,112.06,99.96,
+2027-01-01,Memorial Collection | EB01 | Memorial Collection | 68/23333/521161 | 18/750063,cardmarket,750063,430.29,374.85,
+2027-01-01,Anime 25th Collection | EB02 | Anime 25th Collection | 68/23834/594069 | 18/809496,cardmarket,809496,406.8,299.88,
+2027-01-01,One Piece Heroines Edition | EB03 | Heroines Edition -vol | 68/24545/666891 | 18/867331,cardmarket,867331,177.72,162.43,
+2027-01-01,One Piece Heroines Edition Vol. 2 | EB05 | Heroines Edition Vol 2 / Heroines Edition Vol2 / Heroines Vol 2 / Heroines Vol2 | 68/24820/711385 | 18/884761,cardmarket,884761,132.86,104.12,
+2027-01-01,Premium Booster -The Best- | PRB01 | Premium Booster / The Best -vol | 68/23496/545399 | 18/776438,cardmarket,776438,441.9,283.22,
+2027-01-01,Premium Booster -The Best- Vol. 2 | PRB02 | Premium Booster Vol 2 / Premium Booster Vol2 / The Best Vol 2 / The Best Vol2 | 68/24305/628452 | 18/840415,cardmarket,840415,192.41,145.78,
